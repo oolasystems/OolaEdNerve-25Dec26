@@ -17,6 +17,7 @@ import { setAccessTokenProvider } from "@/config/api";
 import { getPostAuthRoute } from "@/utils/auth-navigation";
 
 import { authService } from "@/services/auth-service";
+import { resetQueryClient } from "@/lib/query";
 import type {
   AuthUser,
   LoginResponse,
@@ -165,6 +166,7 @@ export const AuthProvider = ({ children }: AuthProviderProps) => {
           currentUser.institution_id === null
         ) {
           await clearStoredSession();
+          resetQueryClient();
           if (!cancelled) setIsLoading(false);
           return;
         }
@@ -189,6 +191,7 @@ export const AuthProvider = ({ children }: AuthProviderProps) => {
 
             try {
               await clearStoredSession();
+              resetQueryClient();
             } catch (storageError) {
               console.warn(
                 "[Auth] Could not clear stored session.",
@@ -301,6 +304,7 @@ export const AuthProvider = ({ children }: AuthProviderProps) => {
       setToken(null);
       setPostAuthRoute(null);
       await clearStoredSession();
+      resetQueryClient();
     }
   }, [token]);
 

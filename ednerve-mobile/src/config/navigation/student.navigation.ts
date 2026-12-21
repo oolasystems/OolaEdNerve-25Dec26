@@ -210,7 +210,7 @@ export const studentNavigation: NavigationAreaConfig[] = [
             label: "Certificates & Documents",
             icon: "file-badge",
             route: "/documents",
-            description: "Request and access student certificates and documents.",
+            description: "Request certificates, transcripts and receipt copies, and track their status.",
             accountTypes: ["student"],
           },
           {

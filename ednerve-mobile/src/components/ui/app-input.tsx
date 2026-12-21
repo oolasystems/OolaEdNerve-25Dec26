@@ -23,7 +23,6 @@ export function AppInput(props: TextInputProps) {
       placeholderTextColor={props.placeholderTextColor ?? colors.textMuted}
       selectionColor={colors.primary}
       style={[
-        props.style,
         {
           color: colors.text,
           backgroundColor: colors.surface,
@@ -34,6 +33,8 @@ export function AppInput(props: TextInputProps) {
           fontSize: 16,
         },
         webStyle,
+        // Screen-specific layout (e.g. icon insets) must win over defaults.
+        props.style,
       ]}
     />
   );

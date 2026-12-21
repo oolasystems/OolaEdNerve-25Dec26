@@ -12,6 +12,7 @@ import {
 } from "expo-router";
 
 import { GestureHandlerRootView } from "react-native-gesture-handler";
+import { QueryClientProvider } from "@tanstack/react-query";
 
 import {
   SafeAreaProvider,
@@ -20,6 +21,7 @@ import {
 
 import { AuthProvider, useAuth } from "@/contexts/auth-context";
 import AppHeader from "@/components/ui/app-header";
+import AccessDenied from "@/components/access-denied";
 
 import { TAB_ITEMS } from "@/constants/TAB_ITEMS";
 
@@ -28,10 +30,14 @@ import { ThemeProvider } from "@/contexts/theme-context";
 import TabBar from "@/components/tab-bar";
 import CustomDrawer from "@/components/custom-drawer";
 import { AppDialogHost } from "@/components/ui/app-dialog";
+import { SplashBrand } from "@/components/ui/splash-brand";
 
 import {
   PUBLIC_ROUTES,
 } from "@/constants/PUBLIC_ROUTES";
+
+import { queryClient } from "@/lib/query";
+import { canAccessRoute } from "@/lib/routes";
 
 import {
   useStyles,
@@ -201,6 +207,7 @@ function AppShell() {
   const isPublicExperiencePath = isLandingPath;
 
   const role = getRoleName(user?.active_role_assignments?.[0]?.role);
+  const canAccess = canAccessRoute(user, pathname);
 
   const headerTitle = useMemo(
     () => getRouteTitle(pathname, role),
@@ -275,19 +282,7 @@ function AppShell() {
   ---------------------------------------------------- */
 
   if (isLoading) {
-    return (
-      <SafeAreaView
-        style={styles.safeArea}
-        edges={["top", "bottom"]}
-      >
-        <View style={styles.center}>
-          <ActivityIndicator
-            size="large"
-            color={styles.welcome.color}
-          />
-        </View>
-      </SafeAreaView>
-    );
+    return <SplashBrand />;
   }
 
   /* ----------------------------------------------------
@@ -353,26 +348,32 @@ function AppShell() {
      PUBLIC EXPERIENCE FOR AUTHENTICATED USERS
   ---------------------------------------------------- */
 
-  if (isPublicExperiencePath) {
-    /**
-     * Do not render AppHeader, authenticated TabBar,
-     * or CustomDrawer here.
-     *
-     * Public landing screens provide their own navigation.
-     */
-    return (
-      <SafeAreaView
-        style={styles.safeArea}
-        edges={["top", "bottom"]}
-      >
-        <Slot />
-      </SafeAreaView>
-    );
+  if (
+    isPublicExperiencePath ||
+    (
+      isAuthenticated &&
+      !isAuthRoute &&
+      !isPublicPath &&
+      !canAccess
+    )
+  ) {
+    if (isPublicExperiencePath) {
+      return (
+        <SafeAreaView
+          style={styles.safeArea}
+          edges={["top", "bottom"]}
+        >
+          <Slot />
+        </SafeAreaView>
+      );
+    }
+
+    return <AccessDenied />;
   }
 
   /* ----------------------------------------------------
      AUTHENTICATED APPLICATION
-  ---------------------------------------------------- */
+---------------------------------------------------- */
 
   return (
     <SafeAreaView
@@ -406,19 +407,21 @@ function AppShell() {
 
 export default function RootLayout() {
   return (
-    <GestureHandlerRootView style={ROOT_CONTAINER_STYLE}>
-      <SafeAreaProvider>
-        <AuthProvider>
-          <ThemeProvider>
-            <>
-              <AppShell />
-              <AppDialogHost visible={false} onClose={() => {}}>
-                <View />
-              </AppDialogHost>
-            </>
-          </ThemeProvider>
-        </AuthProvider>
-      </SafeAreaProvider>
-    </GestureHandlerRootView>
+    <QueryClientProvider client={queryClient}>
+      <GestureHandlerRootView style={ROOT_CONTAINER_STYLE}>
+        <SafeAreaProvider>
+          <AuthProvider>
+            <ThemeProvider>
+              <>
+                <AppShell />
+                <AppDialogHost visible={false} onClose={() => {}}>
+                  <View />
+                </AppDialogHost>
+              </>
+            </ThemeProvider>
+          </AuthProvider>
+        </SafeAreaProvider>
+      </GestureHandlerRootView>
+    </QueryClientProvider>
   );
 }

@@ -4,7 +4,6 @@ import { Outlet, useLocation, useNavigate } from "react-router-dom";
 import { useAuth } from "../../contexts/AuthContext";
 
 import GlobalHeader from "../../shared/layout/GlobalHeader";
-import PrimaryNavigation from "../../shared/layout/PrimaryNavigation";
 import ContextualSidebar from "../../shared/layout/ContextualSidebar";
 import Workspace from "../../shared/layout/Workspace";
 
@@ -96,7 +95,6 @@ const PlatformAdminLayout = () => {
       />
 
       <div className="app-body">
-        <PrimaryNavigation navigation={platformAdminNavigation} />
         <ContextualSidebar navigation={platformAdminNavigation} />
 
         <Workspace
@@ -155,7 +153,6 @@ const PlatformAdminLayout = () => {
             </div>
 
             <div className="mobile-drawer-content">
-              <PrimaryNavigation navigation={platformAdminNavigation} />
               <ContextualSidebar navigation={platformAdminNavigation} />
             </div>
           </div>

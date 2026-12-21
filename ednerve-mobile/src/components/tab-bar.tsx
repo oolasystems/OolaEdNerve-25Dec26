@@ -10,6 +10,7 @@ import { usePathname, useRouter } from "expo-router";
 import { TAB_ITEMS } from "@/constants/TAB_ITEMS";
 import { useAuth } from "@/contexts/auth-context";
 import { useAppColors } from "@/hooks/use-app-colors";
+import { canAccessRoute } from "@/lib/routes";
 import { IconSymbol } from "@/components/ui/icon-symbol";
 import { useStyles } from "@/styles/styles";
 
@@ -73,13 +74,14 @@ const TabBar: React.FC<Props> = ({ onMenuPress }) => {
     () =>
       (TAB_ITEMS as readonly TabBarItem[])
         .filter((item) =>
-          item.roles.some((allowedRole) => String(allowedRole) === role)
+          item.roles.some((allowedRole) => String(allowedRole) === role) &&
+          (!user?.student_profile || canAccessRoute(user, item.name))
         )
         .map((item) => ({
           ...item,
           title: getItemTitle(item, role),
         })),
-    [role],
+    [role, user],
   );
 
   const isRouteActive = useCallback(

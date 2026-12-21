@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { Modal, Pressable, ScrollView, StyleSheet, TextInput, View, useWindowDimensions } from "react-native";
 import { useTheme, ACCENT_PALETTES } from "@/contexts/theme-context";
 import { AppText } from "@/components/ui/app-text";
@@ -19,14 +19,17 @@ export const ThemeSettingsPanel: React.FC<Props> = ({ visible, onClose }) => {
   const { width } = useWindowDimensions();
   const [customValue, setCustomValue] = useState(accentColor);
 
+  useEffect(() => {
+    if (visible) setCustomValue(accentColor);
+  }, [visible, accentColor]);
 
-  const panelWidth = Math.min(340, Math.max(280, width - 24));
+  const panelWidth = Math.min(560, width - 28);
 
   return (
     <Modal transparent visible={visible} animationType="fade" onRequestClose={onClose} statusBarTranslucent>
       <View style={styles.overlay}>
         <Pressable style={styles.backdrop} onPress={onClose} accessibilityRole="button" accessibilityLabel="Close appearance settings" />
-        <View style={[styles.panel, { width: panelWidth, backgroundColor: colors.card, borderColor: colors.border }]}>
+        <View style={[styles.panel, { width: panelWidth, backgroundColor: colors.surface, borderColor: colors.border }]}>
           <View style={[styles.header, { borderBottomColor: colors.border }]}>
             <View style={[styles.headerIcon, { backgroundColor: colors.accent }]}>
               <IconSymbol name="palette" size={19} color={colors.primary} />
@@ -103,29 +106,29 @@ export const ThemeSettingsPanel: React.FC<Props> = ({ visible, onClose }) => {
 };
 
 const styles = StyleSheet.create({
-  overlay: { flex: 1, backgroundColor: "rgba(2,12,20,0.28)", alignItems: "flex-end", justifyContent: "flex-start", paddingTop: 72, paddingRight: 12 },
-  backdrop: { ...StyleSheet.absoluteFillObject },
-  panel: { maxHeight: "86%", borderRadius: 10, borderWidth: 1, overflow: "hidden", elevation: 18, shadowColor: "#000", shadowOffset: { width: 0, height: 8 }, shadowOpacity: 0.25, shadowRadius: 18 },
-  header: { flexDirection: "row", alignItems: "center", padding: 16, borderBottomWidth: 1, gap: 12 },
-  headerIcon: { width: 40, height: 40, borderRadius: 9, alignItems: "center", justifyContent: "center" },
+  overlay: { flex: 1, backgroundColor: "rgba(2,12,20,0.42)", alignItems: "center", justifyContent: "flex-start", paddingTop: 78, paddingHorizontal: 12, paddingBottom: 18 },
+  backdrop: { ...StyleSheet.absoluteFill },
+  panel: { maxHeight: "84%", borderRadius: 14, borderWidth: 1, overflow: "hidden", elevation: 20, shadowColor: "#000", shadowOffset: { width: 0, height: 8 }, shadowOpacity: 0.28, shadowRadius: 20 },
+  header: { flexDirection: "row", alignItems: "center", paddingHorizontal: 18, paddingVertical: 17, borderBottomWidth: 1, gap: 13 },
+  headerIcon: { width: 46, height: 46, borderRadius: 10, alignItems: "center", justifyContent: "center" },
   headerText: { flex: 1 },
-  headerTitle: { fontSize: 17, fontWeight: "800" },
-  headerSubtitle: { fontSize: 12, marginTop: 2 },
-  closeButton: { width: 30, height: 30, alignItems: "center", justifyContent: "center" },
-  content: { padding: 16, paddingBottom: 20 },
-  section: { marginBottom: 22 },
-  sectionLabel: { fontSize: 12, fontWeight: "800", letterSpacing: 0.5, marginBottom: 11 },
-  modeOptions: { flexDirection: "row", gap: 8 },
-  modeOption: { flex: 1, minHeight: 70, borderRadius: 8, borderWidth: 1, alignItems: "center", justifyContent: "center", gap: 7, paddingVertical: 9 },
-  modeLabel: { fontSize: 12, fontWeight: "600" },
-  paletteGrid: { flexDirection: "row", flexWrap: "wrap", gap: 8 },
-  swatch: { width: "31.5%", minHeight: 58, borderWidth: 1, borderRadius: 8, padding: 8, flexDirection: "row", alignItems: "center", gap: 7 },
-  swatchDot: { width: 23, height: 23, borderRadius: 12, alignItems: "center", justifyContent: "center" },
-  swatchLabel: { flex: 1, fontSize: 10, fontWeight: "600" },
-  customRow: { minHeight: 48, borderWidth: 1, borderRadius: 8, flexDirection: "row", alignItems: "center", paddingHorizontal: 10, gap: 10 },
-  customSwatch: { width: 27, height: 27, borderRadius: 4, borderWidth: 1, borderColor: "rgba(120,140,150,0.4)" },
-  customInput: { flex: 1, paddingVertical: 9, fontSize: 13, fontWeight: "600" },
-  applyButton: { paddingHorizontal: 12, paddingVertical: 8, borderRadius: 6 },
-  hexHint: { fontSize: 10, marginTop: 5 },
-  note: { fontSize: 11, lineHeight: 16, marginTop: 2 },
+  headerTitle: { fontSize: 19, fontWeight: "800" },
+  headerSubtitle: { fontSize: 13, marginTop: 3 },
+  closeButton: { width: 34, height: 34, alignItems: "center", justifyContent: "center" },
+  content: { paddingHorizontal: 18, paddingTop: 20, paddingBottom: 22 },
+  section: { marginBottom: 24 },
+  sectionLabel: { fontSize: 13, fontWeight: "800", letterSpacing: 0.55, marginBottom: 13 },
+  modeOptions: { flexDirection: "row", gap: 9 },
+  modeOption: { flex: 1, minHeight: 86, borderRadius: 10, borderWidth: 1.5, alignItems: "center", justifyContent: "center", gap: 9, paddingVertical: 10 },
+  modeLabel: { fontSize: 13, fontWeight: "700" },
+  paletteGrid: { flexDirection: "row", flexWrap: "wrap", justifyContent: "space-between", rowGap: 9 },
+  swatch: { width: "31.8%", minHeight: 68, borderWidth: 1.5, borderRadius: 10, paddingHorizontal: 10, paddingVertical: 9, flexDirection: "row", alignItems: "center", gap: 8 },
+  swatchDot: { width: 25, height: 25, borderRadius: 13, alignItems: "center", justifyContent: "center" },
+  swatchLabel: { flex: 1, fontSize: 11, fontWeight: "700" },
+  customRow: { minHeight: 56, borderWidth: 1, borderRadius: 9, flexDirection: "row", alignItems: "center", paddingHorizontal: 12, gap: 11 },
+  customSwatch: { width: 34, height: 34, borderRadius: 5, borderWidth: 1, borderColor: "rgba(120,140,150,0.4)" },
+  customInput: { flex: 1, paddingVertical: 10, fontSize: 14, fontWeight: "700" },
+  applyButton: { paddingHorizontal: 15, paddingVertical: 10, borderRadius: 7 },
+  hexHint: { fontSize: 11, marginTop: 7 },
+  note: { fontSize: 12, lineHeight: 18, marginTop: 3 },
 });

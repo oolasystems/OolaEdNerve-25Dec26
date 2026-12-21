@@ -5,7 +5,6 @@ import { useAuth } from "../../contexts/AuthContext";
 import { isStudentOnly, toRbacSubject, canAccess } from "../../shared/lib/rbac";
 
 import GlobalHeader from "../../shared/layout/GlobalHeader";
-import PrimaryNavigation from "../../shared/layout/PrimaryNavigation";
 import ContextualSidebar from "../../shared/layout/ContextualSidebar";
 import Workspace from "../../shared/layout/Workspace";
 
@@ -133,7 +132,6 @@ const InstitutionLayout = () => {
       />
 
       <div className="app-body">
-        <PrimaryNavigation navigation={activeNavigation} />
         <ContextualSidebar navigation={activeNavigation} />
 
         <Workspace
@@ -192,7 +190,6 @@ const InstitutionLayout = () => {
             </div>
 
             <div className="mobile-drawer-content">
-              <PrimaryNavigation navigation={activeNavigation} />
               <ContextualSidebar navigation={activeNavigation} />
             </div>
           </div>

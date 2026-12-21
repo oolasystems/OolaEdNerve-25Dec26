@@ -7,6 +7,12 @@ import {
 } from "axios";
 import Constants from "expo-constants";
 
+import {
+  ApiError,
+  getApiErrorMessage,
+  getRetryAfterSeconds,
+} from "@/lib/api-error";
+
 /* ======================================================
    BASE URL
 ====================================================== */
@@ -68,6 +74,15 @@ api.interceptors.request.use(
   (error: AxiosError) => Promise.reject(error),
 );
 
+function normalizeApiError(error: AxiosError): ApiError {
+  return new ApiError(getApiErrorMessage(error), {
+    status: error.response?.status,
+    code: error.code,
+    details: error.response?.data,
+    retryAfterSeconds: getRetryAfterSeconds(error),
+  });
+}
+
 /* ======================================================
    RESPONSE INTERCEPTOR
 ====================================================== */
@@ -75,19 +90,11 @@ api.interceptors.request.use(
 api.interceptors.response.use(
   (response) => response,
   (error: AxiosError) => {
-    if (error.response) {
-      console.log(
-        "[API] Error:",
-        error.response.status,
-        error.config?.method?.toUpperCase(),
-        error.config?.url,
-        JSON.stringify(error.response.data, null, 2),
-      );
-    } else {
-      console.log("[API] Network error:", error.message);
+    if (error instanceof ApiError) {
+      return Promise.reject(error);
     }
 
-    return Promise.reject(error);
+    return Promise.reject(normalizeApiError(error));
   },
 );
 

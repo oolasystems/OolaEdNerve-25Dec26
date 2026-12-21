@@ -5,9 +5,11 @@ import {
   StyleProp,
   StyleSheet,
   Text,
+  View,
   ViewStyle,
 } from "react-native";
 import { useAppColors } from "@/hooks/use-app-colors";
+import { IconSymbol } from "@/components/ui/icon-symbol";
 
 type Props = {
   title: string;
@@ -17,6 +19,7 @@ type Props = {
   variant?: "primary" | "small" | "circular" | "otp";
   style?: StyleProp<ViewStyle>;
   titleColor?: string;
+  icon?: string;
 };
 
 export function AppButton({
@@ -26,6 +29,7 @@ export function AppButton({
   disabled = false,
   style,
   titleColor,
+  icon,
 }: Props) {
   const colors = useAppColors();
   const inactive = disabled || loading;
@@ -45,15 +49,24 @@ export function AppButton({
       {loading ? (
         <ActivityIndicator color={titleColor ?? colors.primaryForeground} />
       ) : (
-        <Text
-          allowFontScaling
-          style={[
-            styles.title,
-            { color: titleColor ?? colors.primaryForeground },
-          ]}
-        >
-          {title}
-        </Text>
+        <View style={styles.content}>
+          {icon ? (
+            <IconSymbol
+              name={icon}
+              size={18}
+              color={titleColor ?? colors.primaryForeground}
+            />
+          ) : null}
+          <Text
+            allowFontScaling
+            style={[
+              styles.title,
+              { color: titleColor ?? colors.primaryForeground },
+            ]}
+          >
+            {title}
+          </Text>
+        </View>
       )}
     </Pressable>
   );
@@ -73,5 +86,11 @@ const styles = StyleSheet.create({
     fontWeight: "800",
     textAlign: "center",
     includeFontPadding: true,
+  },
+  content: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "center",
+    gap: 8,
   },
 });

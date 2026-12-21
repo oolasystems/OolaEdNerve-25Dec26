@@ -13,7 +13,7 @@ export const institutionNavigation: NavigationAreaConfig[] = [
   // 1. OVERVIEW / DASHBOARD
   {
     id: "dashboard",
-    label: "Dashboard",
+    label: "Overview",
     icon: "layout-dashboard",
     route: "/dashboard",
     accountTypes: ["institution"],

@@ -1,5 +1,9 @@
 
 import { Platform, useColorScheme } from "react-native";
+import {
+  getReadableForeground,
+  mixHex,
+} from "@/lib/color";
 
 /* ======================================================
    THEME MODE
@@ -194,19 +198,12 @@ export const getColorsWithAccent = (
     return base;
   }
 
-  /* Derive a readable foreground for the accent colour. */
+  /* Derive a readable foreground for the accent colour. The foreground must
+   contrast with the accent itself (the filled button background), not with
+   the page surface; otherwise light accents such as teal get an invisible
+   label in dark mode. */
+  const foreground = getReadableForeground(accentColor, accentColor);
   const isDark = mode === "dark";
-  const surface = isDark ? "#0C2136" : "#FFFFFF";
-  const anchor = isDark ? "#FFFFFF" : "#081A2E";
-
-  let foreground = anchor;
-  for (let weight = 0; weight <= 1; weight += 0.05) {
-    const candidate = mixHex(accentColor, anchor, weight);
-    if (contrastRatio(candidate, surface) >= 4.5) {
-      foreground = candidate;
-      break;
-    }
-  }
 
   return {
     ...base,
@@ -223,48 +220,6 @@ export const getColorsWithAccent = (
 /* ------------------------------------------------------------------ */
 /* HELPERS (ported from web ThemeProvider for accent contrast math)   */
 /* ------------------------------------------------------------------ */
-
-const parseHexLocal = (hex: string): [number, number, number] => {
-  const value = hex.replace("#", "");
-  return [
-    parseInt(value.slice(0, 2), 16),
-    parseInt(value.slice(2, 4), 16),
-    parseInt(value.slice(4, 6), 16),
-  ] as [number, number, number];
-};
-
-const mixHexLocal = (source: string, target: string, weight: number): string => {
-  const a = parseHexLocal(source);
-  const b = parseHexLocal(target);
-  const channel = (index: number) =>
-    Math.round(a[index] * (1 - weight) + b[index] * weight);
-  return `#${[0, 1, 2]
-    .map((index) => channel(index).toString(16).padStart(2, "0"))
-    .join("")}`;
-};
-
-const relativeLuminanceLocal = (hex: string): number => {
-  const [r, g, b] = parseHexLocal(hex).map((channel) => {
-    const value = channel / 255;
-    return value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4;
-  });
-  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
-};
-
-const contrastRatioLocal = (a: string, b: string): number => {
-  const first = relativeLuminanceLocal(a);
-  const second = relativeLuminanceLocal(b);
-  return (Math.max(first, second) + 0.05) / (Math.min(first, second) + 0.05);
-};
-
-const mixHex = (
-  source: string,
-  target: string,
-  weight: number,
-): string => mixHexLocal(source, target, weight);
-
-const contrastRatio = (a: string, b: string): number =>
-  contrastRatioLocal(a, b);
 
 /**
  * Backward-compatible navigation colors.

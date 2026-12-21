@@ -47,6 +47,7 @@ import {
   Bell,
   Settings,
   UserRound,
+  CircleUserRound,
   ClipboardCheck,
   MessageSquare,
   FileBadge,
@@ -62,7 +63,13 @@ import {
   Monitor,
   Info,
   ArrowUpRight,
-  ChevronRight} from "lucide-react-native";
+  ChevronRight,
+  Mail,
+  LockKeyhole,
+  AlertCircle,
+  X,
+  Plus,
+  Minus} from "lucide-react-native";
 
 const ICON_MAP: Record<string, LucideIcon> = {
   "book.fill": BookOpen,
@@ -119,6 +126,7 @@ const ICON_MAP: Record<string, LucideIcon> = {
   "bell": Bell,
   "settings": Settings,
   "user-round": UserRound,
+  "circle-user-round": CircleUserRound,
   "clipboard-check": ClipboardCheck,
   "message-square": MessageSquare,
   "file-badge": FileBadge,
@@ -135,6 +143,12 @@ const ICON_MAP: Record<string, LucideIcon> = {
   "info": Info,
   "arrow-up-right": ArrowUpRight,
   "chevron-right": ChevronRight,
+  "mail": Mail,
+  "lock-keyhole": LockKeyhole,
+  "alert-circle": AlertCircle,
+  "x": X,
+  "plus": Plus,
+  "minus": Minus,
 };
 
 export function IconSymbol({
