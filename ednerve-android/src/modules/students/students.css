@@ -1,0 +1,623 @@
+/* Students module — directory and profile-dialog presentation. */
+
+.students-directory-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.students-directory-error {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.students-directory-error button {
+  margin-left: auto;
+}
+
+.students-modal-footer-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.students-status-select {
+  min-width: 160px;
+}
+
+.students-profile-content {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.students-profile-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-width: 0;
+}
+
+.students-profile-name {
+  color: var(--text-primary);
+  font-size: 18px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.students-profile-heading .institution-mono {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px;
+  overflow-wrap: anywhere;
+}
+
+.students-profile-loading {
+  margin: 0;
+  color: var(--text-secondary);
+}
+
+@media (max-width: 600px) {
+  .students-directory-toolbar {
+    align-items: stretch;
+  }
+
+  .students-directory-toolbar > * {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .students-profile-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .students-modal-footer-actions {
+    width: 100%;
+  }
+
+  .students-status-select {
+    flex: 1 1 180px;
+  }
+}
+
+
+/* =========================================================
+   Phase 3 — Student Management visual refinement
+   Semantic tokens ensure all theme/accent combinations work.
+   ========================================================= */
+
+.students-directory-toolbar {
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: color-mix(in srgb, var(--surface) 90%, var(--background));
+}
+
+.students-directory-toolbar .search-input {
+  min-height: 42px;
+  border-color: var(--border);
+  background: var(--card);
+}
+
+.students-directory-toolbar .filter-select,
+.students-status-select {
+  min-height: 42px;
+}
+
+.students-directory-error {
+  padding: 12px 14px;
+  border: 1px solid var(--danger-border);
+  border-radius: var(--radius-sm);
+  background: var(--danger-bg);
+  color: var(--danger-text);
+}
+
+.students-directory-error button {
+  color: var(--text-accent);
+  font-weight: var(--font-weight-semibold);
+}
+
+.students-directory-toolbar + .data-table-container {
+  margin-top: var(--space-4);
+}
+
+/* Student identity cells */
+.students-directory-toolbar ~ .data-table-container .institution-avatar {
+  border: 1px solid color-mix(in srgb, var(--border-accent) 34%, transparent);
+  background: var(--brand-teal-light);
+  color: var(--text-accent);
+}
+
+.students-directory-toolbar ~ .data-table-container .institution-name-cell strong {
+  color: var(--text-primary);
+  font-weight: var(--font-weight-semibold);
+}
+
+.students-directory-toolbar ~ .data-table-container .institution-name-cell .institution-mono {
+  color: var(--text-muted);
+}
+
+/* Profile dialog */
+.students-profile-content {
+  gap: var(--space-4);
+}
+
+.students-profile-heading {
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: linear-gradient(145deg, var(--card), color-mix(in srgb, var(--surface-accent) 28%, var(--card)));
+}
+
+.students-profile-name {
+  color: var(--text-primary);
+  font-size: clamp(18px, 2.5vw, 22px);
+  letter-spacing: -.025em;
+}
+
+.students-profile-heading .institution-mono {
+  margin-top: 6px;
+  color: var(--text-muted);
+  line-height: var(--line-height-relaxed);
+}
+
+.institution-admin-detail-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 14px;
+  margin: 0;
+  padding: 4px 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--card);
+}
+
+.institution-admin-detail-list > div {
+  min-width: 0;
+  padding: 13px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.institution-admin-detail-list > div:nth-last-child(-n + 2) {
+  border-bottom: 0;
+}
+
+.institution-admin-detail-list dt {
+  margin: 0 0 5px;
+  color: var(--text-muted);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: .025em;
+}
+
+.institution-admin-detail-list dd {
+  margin: 0;
+  color: var(--text-primary);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--line-height-relaxed);
+  overflow-wrap: anywhere;
+}
+
+.students-modal-footer-actions {
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--border);
+}
+
+.students-status-select {
+  min-width: 170px;
+}
+
+.students-profile-loading {
+  padding: 28px 16px;
+  color: var(--text-secondary);
+  text-align: center;
+}
+
+@media (max-width: 640px) {
+  .students-directory-toolbar {
+    padding: 10px;
+  }
+
+  .students-directory-toolbar > * {
+    flex: 1 1 100%;
+  }
+
+  .students-directory-toolbar .search-input {
+    min-width: 0;
+    width: 100%;
+  }
+
+  .institution-admin-detail-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .institution-admin-detail-list > div,
+  .institution-admin-detail-list > div:nth-last-child(-n + 2) {
+    border-bottom: 1px solid var(--border);
+  }
+
+  .institution-admin-detail-list > div:last-child {
+    border-bottom: 0;
+  }
+
+  .students-modal-footer-actions {
+    align-items: stretch;
+  }
+
+  .students-modal-footer-actions > * {
+    flex: 1 1 auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .students-directory-toolbar *,
+  .students-profile-content * {
+    scroll-behavior: auto;
+  }
+}
+
+
+/* Student 360 workspace */
+.students-360 {
+  gap: var(--space-4);
+}
+
+.students-360-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  margin-top: 9px;
+  color: var(--text-muted);
+  font-size: var(--font-size-xs);
+}
+
+.students-360-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 6px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+}
+
+.students-360-tabs button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 38px;
+  padding: 8px 13px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--text-secondary);
+  font: inherit;
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  cursor: pointer;
+}
+
+.students-360-tabs button:hover {
+  border-color: var(--border);
+  color: var(--text-primary);
+}
+
+.students-360-tabs button.is-active {
+  border-color: var(--border-accent);
+  background: var(--surface-accent);
+  color: var(--text-accent);
+}
+
+.students-360-overview,
+.students-360-section {
+  display: grid;
+  gap: var(--space-4);
+  min-width: 0;
+}
+
+.students-360-stat-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.students-360-stat {
+  display: grid;
+  gap: 5px;
+  min-width: 0;
+  padding: 15px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--card);
+}
+
+.students-360-stat > span {
+  color: var(--text-muted);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+}
+
+.students-360-stat > strong {
+  color: var(--text-primary);
+  font-size: 23px;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+}
+
+.students-360-stat > small {
+  color: var(--text-secondary);
+  font-size: var(--font-size-xs);
+}
+
+.students-360-section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 3px;
+}
+
+.students-360-section-heading h3 {
+  margin: 0;
+  color: var(--text-primary);
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-semibold);
+}
+
+.students-360-section-heading p {
+  margin: 4px 0 0;
+  color: var(--text-muted);
+  font-size: var(--font-size-xs);
+}
+
+.students-360-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--card);
+}
+
+.students-360-table {
+  width: 100%;
+  min-width: 650px;
+  border-collapse: collapse;
+  color: var(--text-primary);
+  font-size: var(--font-size-sm);
+}
+
+.students-360-table th,
+.students-360-table td {
+  padding: 11px 13px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  vertical-align: middle;
+}
+
+.students-360-table th {
+  background: var(--surface);
+  color: var(--text-muted);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: .025em;
+  white-space: nowrap;
+}
+
+.students-360-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.students-360-table td strong,
+.students-360-table td small {
+  display: block;
+}
+
+.students-360-table td small {
+  margin-top: 3px;
+  color: var(--text-muted);
+  font-size: var(--font-size-xs);
+}
+
+.students-360-empty {
+  padding: 26px 16px;
+  border: 1px dashed var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--text-muted);
+  text-align: center;
+}
+
+.students-360-recent-list {
+  display: grid;
+  gap: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--card);
+}
+
+.students-360-recent-list > div {
+  display: grid;
+  grid-template-columns: 110px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 13px;
+  border-bottom: 1px solid var(--border);
+}
+
+.students-360-recent-list > div:last-child {
+  border-bottom: 0;
+}
+
+.students-360-recent-list > div > span {
+  color: var(--text-muted);
+  font-size: var(--font-size-xs);
+  font-variant-numeric: tabular-nums;
+}
+
+.students-360-recent-list > div > strong {
+  min-width: 0;
+  color: var(--text-primary);
+  font-size: var(--font-size-sm);
+  overflow-wrap: anywhere;
+}
+
+.students-360-gpa-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px;
+  border: 1px solid var(--border-accent);
+  border-radius: var(--radius-sm);
+  background: color-mix(in srgb, var(--surface-accent) 45%, var(--card));
+  color: var(--text-accent);
+}
+
+.students-360-gpa-banner > div {
+  display: grid;
+  gap: 4px;
+}
+
+.students-360-gpa-banner span,
+.students-360-gpa-banner small {
+  color: var(--text-secondary);
+  font-size: var(--font-size-xs);
+}
+
+.students-360-gpa-banner strong {
+  color: var(--text-primary);
+  font-size: 28px;
+  line-height: 1.2;
+}
+
+.students-360-semester {
+  display: grid;
+  gap: 10px;
+}
+
+.students-360-semester > div:first-child {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.students-360-semester > div:first-child > strong {
+  color: var(--text-primary);
+}
+
+.students-360-semester > div:first-child > span {
+  color: var(--text-muted);
+  font-size: var(--font-size-xs);
+}
+
+.students-360-method-note {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: var(--font-size-xs);
+  line-height: var(--line-height-relaxed);
+}
+
+@media (max-width: 760px) {
+  .students-360-stat-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .students-360-tabs button {
+    flex: 1 1 calc(50% - 8px);
+  }
+}
+
+@media (max-width: 520px) {
+  .students-360-stat-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .students-360-recent-list > div {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .students-360-recent-list > div > span {
+    grid-column: 1 / -1;
+  }
+
+  .students-360-tabs button {
+    flex-basis: 100%;
+  }
+}
+
+
+.students-360-heading-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+@media print {
+  body * {
+    visibility: hidden !important;
+  }
+
+  .students-360,
+  .students-360 * {
+    visibility: visible !important;
+  }
+
+  .students-360 {
+    position: absolute !important;
+    inset: 0 auto auto 0 !important;
+    width: 100% !important;
+    padding: 16px !important;
+    background: #fff !important;
+    color: #111 !important;
+  }
+
+  .students-360-tabs,
+  .students-modal-footer-actions,
+  .students-360-heading-actions button {
+    display: none !important;
+  }
+
+  .students-360-table-wrap,
+  .students-360-stat,
+  .institution-admin-detail-list,
+  .students-360-gpa-banner {
+    break-inside: avoid;
+    background: #fff !important;
+    color: #111 !important;
+  }
+
+  .students-360-table th,
+  .students-360-table td,
+  .students-360-table td strong,
+  .students-360-table td small,
+  .students-360-section-heading h3,
+  .students-360-stat > strong {
+    color: #111 !important;
+  }
+}
+.students-360-artifact-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+  margin: 0.75rem 0 1rem;
+}
+
+.students-360-artifact-form input,
+.students-360-artifact-form select {
+  min-width: 10rem;
+  max-width: 100%;
+  padding: 0.55rem 0.65rem;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--text-primary);
+}

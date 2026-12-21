@@ -1,0 +1,212 @@
+/*
+ * EdNerve embedded applicant portal.
+ * Oola Systems owns the outer header, navigation, background and footer.
+ * These rules are restricted to embedded mode and do not affect standalone EdNerve.
+ */
+
+html.ednerve-embedded,
+html.ednerve-embedded body,
+body.ednerve-embedded {
+  width: 100%;
+  min-width: 0;
+  min-height: 0 !important;
+  height: auto !important;
+  margin: 0;
+  background: transparent !important;
+}
+
+body.ednerve-embedded {
+  overflow-x: hidden;
+  overflow-y: visible;
+}
+
+body.ednerve-embedded #root {
+  width: 100%;
+  min-width: 0;
+  min-height: 0 !important;
+  height: auto !important;
+  overflow: visible !important;
+  background: transparent !important;
+}
+
+.ednerve-embedded .public-portal,
+.ednerve-embedded .applicant-portal {
+  width: 100%;
+  min-height: 0 !important;
+  height: auto !important;
+  background: transparent !important;
+}
+
+/* The parent Oola Systems page supplies its own header and footer. */
+.ednerve-embedded .public-portal-brand,
+.ednerve-embedded .applicant-brand,
+.ednerve-embedded .public-footer,
+.ednerve-embedded .applicant-portal-header,
+.ednerve-embedded .applicant-workspace-nav {
+  display: none !important;
+}
+
+.ednerve-embedded .public-portal-container {
+  width: 100%;
+  max-width: none !important;
+  min-height: 0 !important;
+  margin: 0;
+  padding: clamp(18px, 3vw, 34px) clamp(16px, 3.5vw, 48px) 38px;
+}
+
+.ednerve-embedded .applicant-auth-page {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  width: 100%;
+  min-height: 0 !important;
+  height: auto !important;
+  padding: clamp(20px, 3.5vw, 42px) clamp(16px, 3.5vw, 48px) 48px;
+  background: transparent !important;
+}
+
+.ednerve-embedded .applicant-auth-wrap {
+  width: min(100%, 960px);
+  margin: 0 auto;
+}
+
+.ednerve-embedded .applicant-auth-card {
+  width: 100%;
+  padding: clamp(24px, 3.5vw, 48px);
+  border: 1px solid rgba(53, 208, 186, .20);
+  border-radius: var(--radius-sm);
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(53, 208, 186, .075), transparent 58%),
+    linear-gradient(155deg, #1b1d1c, #141615);
+  color: #f7fbfa;
+  box-shadow: 0 22px 60px rgba(0, 0, 0, .22);
+}
+
+.ednerve-embedded .public-portal-eyebrow {
+  color: #35d0ba;
+  letter-spacing: .12em;
+}
+
+.ednerve-embedded .public-portal-title {
+  color: #fff;
+  font-size: clamp(2rem, 4vw, 2.7rem);
+  letter-spacing: -.035em;
+}
+
+.ednerve-embedded .public-portal-subtitle {
+  color: #bfcac7;
+  font-size: 1rem;
+}
+
+.ednerve-embedded .applicant-auth-form {
+  gap: 18px;
+  margin-top: 26px;
+}
+
+.ednerve-embedded .applicant-auth-form .form-label {
+  color: #dce5e2 !important;
+  font-size: .9rem;
+  font-weight: 600;
+}
+
+.ednerve-embedded .applicant-auth-form input,
+.ednerve-embedded .applicant-auth-form .form-control {
+  width: 100%;
+  min-width: 0;
+  min-height: 54px;
+  border: 1px solid #46514e !important;
+  border-radius: var(--radius-sm) !important;
+  background: #202523 !important;
+  color: #f7fbfa !important;
+  box-shadow: none !important;
+}
+
+.ednerve-embedded .applicant-auth-form input::placeholder {
+  color: #84918d;
+}
+
+.ednerve-embedded .applicant-auth-form input:focus,
+.ednerve-embedded .applicant-auth-form .form-control:focus {
+  border-color: #35d0ba !important;
+  outline: 0;
+  background: #202523 !important;
+  color: #fff !important;
+  box-shadow: 0 0 0 3px rgba(53, 208, 186, .15) !important;
+}
+
+.ednerve-embedded .applicant-auth-form button[type="submit"],
+.ednerve-embedded .applicant-auth-form .btn-primary {
+  min-height: 54px;
+  border: 1px solid #35d0ba !important;
+  border-radius: var(--radius-sm) !important;
+  background: #35d0ba !important;
+  color: #071411 !important;
+  font-weight: 700;
+}
+
+.ednerve-embedded .applicant-auth-form button[type="submit"]:hover,
+.ednerve-embedded .applicant-auth-form .btn-primary:hover {
+  border-color: #27bda8 !important;
+  background: #27bda8 !important;
+}
+
+.ednerve-embedded .applicant-password-toggle {
+  color: #9fb7b0;
+}
+
+.ednerve-embedded .applicant-auth-links,
+.ednerve-embedded .applicant-auth-links p {
+  color: #91a19b;
+}
+
+.ednerve-embedded .applicant-auth-links a,
+.ednerve-embedded .applicant-auth-recovery a {
+  color: #35d0ba !important;
+  font-weight: 650;
+}
+
+.ednerve-embedded .applicant-auth-security {
+  color: #84958e;
+}
+
+.ednerve-embedded .applicant-auth-security svg {
+  color: #35d0ba;
+}
+
+/* Applicant workspace pages, should users navigate there inside the frame. */
+.ednerve-embedded .applicant-portal-main {
+  width: 100%;
+  max-width: none !important;
+  min-height: 0 !important;
+  height: auto !important;
+  margin: 0;
+  padding: 24px clamp(16px, 3.5vw, 48px) 44px;
+}
+
+.ednerve-embedded,
+.ednerve-embedded * {
+  box-sizing: border-box;
+}
+
+.ednerve-embedded img,
+.ednerve-embedded input,
+.ednerve-embedded select,
+.ednerve-embedded textarea {
+  max-width: 100%;
+}
+
+@media (max-width: 640px) {
+  .ednerve-embedded .applicant-auth-page {
+    padding: 16px 12px 30px;
+  }
+
+  .ednerve-embedded .applicant-auth-card {
+    padding: 22px 18px;
+    border-radius: var(--radius-sm);
+  }
+
+  .ednerve-embedded .public-portal-container,
+  .ednerve-embedded .applicant-portal-main {
+    padding: 16px 12px 30px;
+  }
+}

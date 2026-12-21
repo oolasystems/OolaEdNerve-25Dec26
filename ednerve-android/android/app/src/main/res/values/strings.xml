@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">OolaEdNerve ERP</string>
+    <string name="title_activity_main">OolaEdNerve ERP</string>
+    <string name="package_name">com.oolasystems.ednerve</string>
+    <string name="custom_url_scheme">com.oolasystems.ednerve</string>
+</resources>

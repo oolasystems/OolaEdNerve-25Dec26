@@ -1,0 +1,348 @@
+import "../examinations.css";
+import { useState } from "react";
+import { BookOpenCheck, Plus, Pencil, Archive, ChevronDown, ChevronUp } from "lucide-react";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { toast } from "sonner";
+
+import { questionBankService } from "../question-bank-api";
+import type { BankQuestion, QuestionDifficulty, QuestionType, QuestionStatus } from "../question-bank-api";
+
+import { examinationService } from "../api";
+import { getApiErrorMessage } from "../../../shared/lib/api-error";
+import {
+  Alert,
+  Badge,
+  Button,
+  FormField,
+  Input,
+  Modal,
+  Spinner,
+} from "../../../shared/ui";
+
+const DIFFICULTY_TONE: Record<QuestionDifficulty, "success" | "info" | "danger"> = {
+  easy: "success",
+  medium: "info",
+  hard: "danger",
+};
+
+const TYPE_LABEL: Record<QuestionType, string> = {
+  mcq: "MCQ",
+  short: "Short",
+  long: "Long",
+  numerical: "Numerical",
+};
+
+const emptyForm = {
+  subject_id: "" as string | number,
+  unit: "",
+  difficulty: "medium" as QuestionDifficulty,
+  type: "long" as QuestionType,
+  marks: 10,
+  question_text: "",
+  model_answer: "",
+  tags: "",
+  status: "active" as QuestionStatus,
+};
+
+const QuestionBankPage = () => {
+  const qc = useQueryClient();
+
+  const [subjectId, setSubjectId] = useState<number | "">("");
+  const [difficulty, setDifficulty] = useState<"" | QuestionDifficulty>("");
+  const [type, setType] = useState<"" | QuestionType>("");
+  const [statusFilter, setStatusFilter] = useState<"" | QuestionStatus>("active");
+  const [search, setSearch] = useState("");
+
+  const subjectsQuery = useQuery({
+    queryKey: ["examinations", "reference-data"],
+    queryFn: () => examinationService.getReferenceData(),
+  });
+
+  const questionsQuery = useQuery({
+    queryKey: ["question-bank", "questions", subjectId, difficulty, type, statusFilter, search],
+    queryFn: () =>
+      questionBankService.getQuestions({
+        subject_id: subjectId === "" ? undefined : Number(subjectId),
+        difficulty: difficulty || undefined,
+        type: type || undefined,
+        status: statusFilter || undefined,
+        q: search.trim() || undefined,
+      }),
+  });
+
+  const questions = questionsQuery.data?.questions ?? [];
+  const subjects = subjectsQuery.data?.subjects ?? [];
+
+  const [expandedId, setExpandedId] = useState<number | null>(null);
+  const [modalOpen, setModalOpen] = useState(false);
+  const [editing, setEditing] = useState<BankQuestion | null>(null);
+  const [form, setForm] = useState(emptyForm);
+  const [error, setError] = useState("");
+  const [saving, setSaving] = useState(false);
+
+  const openAdd = () => {
+    setEditing(null);
+    setError("");
+    setForm(emptyForm);
+    setModalOpen(true);
+  };
+
+  const openEdit = (question: BankQuestion) => {
+    setEditing(question);
+    setError("");
+    setForm({
+      subject_id: question.subject_id,
+      unit: question.unit ?? "",
+      difficulty: question.difficulty,
+      type: question.type,
+      marks: Number(question.marks),
+      question_text: question.question_text,
+      model_answer: question.model_answer,
+      tags: question.tags ?? "",
+      status: question.status,
+    });
+    setModalOpen(true);
+  };
+
+  const saveQuestion = async () => {
+    setError("");
+    if (form.subject_id === "") { setError("Select a subject."); return; }
+    if (!form.question_text.trim() || !form.model_answer.trim()) {
+      setError("Question text and model answer are required.");
+      return;
+    }
+    setSaving(true);
+    const payload = {
+      subject_id: Number(form.subject_id),
+      unit: form.unit.trim() || undefined,
+      difficulty: form.difficulty,
+      type: form.type,
+      marks: Number(form.marks),
+      question_text: form.question_text.trim(),
+      model_answer: form.model_answer.trim(),
+      tags: form.tags.trim() || undefined,
+      status: form.status,
+    };
+    try {
+      if (editing) {
+        await questionBankService.updateQuestion(editing.id, payload);
+        toast.success("Question updated.");
+      } else {
+        await questionBankService.createQuestion(payload);
+        toast.success("Question added to the bank.");
+      }
+      await qc.invalidateQueries({ queryKey: ["question-bank"] });
+      setModalOpen(false);
+    } catch (e) {
+      setError(getApiErrorMessage(e, "Unable to save the question."));
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  const archiveQuestion = async (question: BankQuestion) => {
+    if (!window.confirm("Archive this question? Papers already printed keep their questions.")) return;
+    try {
+      await questionBankService.archiveQuestion(question.id);
+      await qc.invalidateQueries({ queryKey: ["question-bank"] });
+      toast.success("Question archived.");
+    } catch (e) {
+      toast.error(getApiErrorMessage(e, "Unable to archive."));
+    }
+  };
+
+  return (
+    <>
+      <div className="institution-directory-toolbar exam-question-bank-toolbar">
+        <select className="filter-select" value={subjectId} onChange={(e) => setSubjectId(e.target.value === "" ? "" : Number(e.target.value))} aria-label="Filter by subject">
+          <option value="">All subjects</option>
+          {subjects.map((s) => (
+            <option key={s.id} value={s.id}>{s.code} — {s.name}</option>
+          ))}
+        </select>
+        <select className="filter-select" value={difficulty} onChange={(e) => setDifficulty(e.target.value as "" | QuestionDifficulty)} aria-label="Difficulty">
+          <option value="">All difficulties</option>
+          {(["easy", "medium", "hard"] as QuestionDifficulty[]).map((d) => <option key={d} value={d}>{d}</option>)}
+        </select>
+        <select className="filter-select" value={type} onChange={(e) => setType(e.target.value as "" | QuestionType)} aria-label="Type">
+          <option value="">All types</option>
+          {(Object.keys(TYPE_LABEL) as QuestionType[]).map((t) => <option key={t} value={t}>{TYPE_LABEL[t]}</option>)}
+        </select>
+        <select className="filter-select" value={statusFilter} onChange={(e) => setStatusFilter(e.target.value as "" | QuestionStatus)} aria-label="Status">
+          <option value="active">Active</option>
+          <option value="draft">Draft</option>
+          <option value="archived">Archived</option>
+          <option value="">All statuses</option>
+        </select>
+        <input
+          type="text"
+          className="filter-select"
+          placeholder="Search tags / unit..."
+          value={search}
+          onChange={(e) => setSearch(e.target.value)}
+          aria-label="Search question bank"
+        />
+        <Button onClick={openAdd}>
+          <Plus size={16} /> Add question
+        </Button>
+      </div>
+
+      {questionsQuery.isError && (
+        <Alert tone="error">
+          Unable to load the question bank right now — the API may be warming up.
+          <button type="button" onClick={() => void questionsQuery.refetch()}>Retry</button>
+        </Alert>
+      )}
+      <div className="institution-admin-panel">
+        <h3>
+          <BookOpenCheck size={17} className="exam-heading-icon" /> Question bank — {questions.length} question{questions.length === 1 ? "" : "s"}
+        </h3>
+        {questionsQuery.isLoading ? (
+          <Spinner size={20} />
+        ) : questions.length === 0 ? (
+          <p className="exam-question-bank-empty">No questions match. Add the first one — encrypted at rest, visible only to administrators and examination officers.</p>
+        ) : (
+          <table className="exam-question-bank-table">
+            <thead>
+              <tr>
+                <th className="exam-question-bank-table-heading">Subject</th>
+                <th className="exam-question-bank-table-heading">Unit</th>
+                <th className="exam-question-bank-table-heading">Difficulty</th>
+                <th className="exam-question-bank-table-heading">Type</th>
+                <th className="exam-question-bank-table-heading">Marks</th>
+                <th className="exam-question-bank-table-heading">Question preview</th>
+                <th className="exam-question-bank-table-heading">Status</th>
+                <th className="exam-question-bank-table-heading"></th>
+              </tr>
+            </thead>
+            <tbody>
+              {questions.map((q) => {
+                const expanded = expandedId === q.id;
+                return (
+                  <FragmentRow
+                    key={q.id}
+                    question={q}
+                    expanded={expanded}
+                    onToggle={() => setExpandedId(expanded ? null : q.id)}
+                    onEdit={() => openEdit(q)}
+                    onArchive={() => void archiveQuestion(q)}
+                  />
+                );
+              })}
+            </tbody>
+          </table>
+        )}
+      </div>
+
+      <Modal
+        open={modalOpen}
+        title={editing ? "Edit question" : "Add question"}
+        onClose={() => setModalOpen(false)}
+        footer={
+          <>
+            <Button variant="secondary" onClick={() => setModalOpen(false)}>Cancel</Button>
+            <Button onClick={saveQuestion} disabled={saving}>{saving ? "Saving..." : editing ? "Save changes" : "Add question"}</Button>
+          </>
+        }
+      >
+        {error && <div className="institution-form-alert" role="alert">{error}</div>}
+
+        <div className="institution-form-grid">
+          <FormField label="Subject" htmlFor="qb-subject" required>
+            <select id="qb-subject" className="filter-select" value={form.subject_id}
+              onChange={(e) => setForm((c) => ({ ...c, subject_id: e.target.value }))}>
+              <option value="">Select subject...</option>
+              {subjects.map((s) => (
+                <option key={s.id} value={s.id}>{s.code} — {s.name}</option>
+              ))}
+            </select>
+          </FormField>
+          <FormField label="Unit" htmlFor="qb-unit">
+            <Input id="qb-unit" placeholder="Graphs / SQL / Synchronization" value={form.unit}
+              onChange={(e) => setForm((c) => ({ ...c, unit: e.target.value }))} />
+          </FormField>
+        </div>
+
+        <div className="institution-form-grid">
+          <FormField label="Difficulty" htmlFor="qb-difficulty">
+            <select id="qb-difficulty" className="filter-select" value={form.difficulty}
+              onChange={(e) => setForm((c) => ({ ...c, difficulty: e.target.value as QuestionDifficulty }))}>
+              {["easy", "medium", "hard"].map((d) => <option key={d} value={d}>{d}</option>)}
+            </select>
+          </FormField>
+          <FormField label="Type" htmlFor="qb-type">
+            <select id="qb-type" className="filter-select" value={form.type}
+              onChange={(e) => setForm((c) => ({ ...c, type: e.target.value as QuestionType }))}>
+              {(Object.keys(TYPE_LABEL) as QuestionType[]).map((t) => <option key={t} value={t}>{TYPE_LABEL[t]}</option>)}
+            </select>
+          </FormField>
+          <FormField label="Marks" htmlFor="qb-marks">
+            <Input id="qb-marks" type="number" step="0.5" min={0.5} value={form.marks}
+              onChange={(e) => setForm((c) => ({ ...c, marks: Number(e.target.value) }))} />
+          </FormField>
+        </div>
+
+        <FormField label="Question text" htmlFor="qb-text" required>
+          <textarea id="qb-text" className="filter-select exam-question-bank-textarea"
+            value={form.question_text} onChange={(e) => setForm((c) => ({ ...c, question_text: e.target.value }))} />
+        </FormField>
+
+        <FormField label="Model answer" htmlFor="qb-answer" required>
+          <textarea id="qb-answer" className="filter-select exam-question-bank-textarea"
+            value={form.model_answer} onChange={(e) => setForm((c) => ({ ...c, model_answer: e.target.value }))} />
+        </FormField>
+
+        <FormField label="Tags (comma separated)" htmlFor="qb-tags">
+          <Input id="qb-tags" placeholder="graphs, complexity" value={form.tags}
+            onChange={(e) => setForm((c) => ({ ...c, tags: e.target.value }))} />
+        </FormField>
+      </Modal>
+    </>
+  );
+};
+
+const FragmentRow = ({
+  question, expanded, onToggle, onEdit, onArchive,
+}: {
+  question: BankQuestion;
+  expanded: boolean;
+  onToggle: () => void;
+  onEdit: () => void;
+  onArchive: () => void;
+}) => (
+  <>
+    <tr>
+      <td className="exam-question-bank-table-cell">{question.subject?.code ?? "—"}</td>
+      <td className="exam-question-bank-table-cell">{question.unit ?? "—"}</td>
+      <td className="exam-question-bank-table-cell"><Badge tone={DIFFICULTY_TONE[question.difficulty]}>{question.difficulty}</Badge></td>
+      <td className="exam-question-bank-table-cell">{TYPE_LABEL[question.type]}</td>
+      <td className="exam-question-bank-table-cell">{Number(question.marks)}</td>
+      <td className="exam-question-bank-table-cell exam-question-bank-preview-cell">
+        <div className="exam-question-bank-preview">{question.question_text}</div>
+      </td>
+      <td className="exam-question-bank-table-cell"><Badge tone={question.status === "active" ? "success" : question.status === "draft" ? "info" : "danger"}>{question.status}</Badge></td>
+      <td className="exam-question-bank-table-cell">
+        <button type="button" className="timetable-icon-btn" onClick={onToggle} aria-label={expanded ? "Collapse" : "Expand"}>
+          {expanded ? <ChevronUp size={13} /> : <ChevronDown size={13} />}
+        </button>
+        <button type="button" className="timetable-icon-btn" onClick={onEdit} aria-label="Edit">
+          <Pencil size={13} />
+        </button>
+        <button type="button" className="timetable-icon-btn" onClick={onArchive} aria-label="Archive">
+          <Archive size={13} />
+        </button>
+      </td>
+    </tr>
+    {expanded && (
+      <tr>
+        <td colSpan={8} className="exam-question-bank-expanded-cell">
+          <div className="exam-question-bank-answer-label">Model answer</div>
+          <div className="exam-question-bank-answer">{question.model_answer}</div>
+        </td>
+      </tr>
+    )}
+  </>
+);
+
+
+export default QuestionBankPage;

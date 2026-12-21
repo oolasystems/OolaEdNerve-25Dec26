@@ -1,0 +1,475 @@
+.bulk-data-panel {
+  border: 1px solid var(--border-color, #d7dce2);
+  border-radius: var(--radius-sm);
+  margin: 0 0 var(--space-4, 16px);
+  background: var(--surface, #fff);
+  color: var(--text-primary, inherit);
+}
+.bulk-data-toggle {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-3, 12px) var(--space-4, 14px);
+  border: 0;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  height: 44px;
+  line-height: 1;
+}
+.bulk-data-toggle > span:first-child {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3, 10px);
+}
+.bulk-data-toggle small {
+  opacity: 0.65;
+  font-size: 12px;
+}
+.bulk-data-content {
+  border-top: 1px solid var(--border-color, #d7dce2);
+  padding: var(--space-4, 14px);
+  display: grid;
+  gap: var(--space-4, 14px);
+}
+.bulk-data-actions,
+.bulk-data-upload,
+.bulk-data-history-head,
+.bulk-data-counts {
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.bulk-data-panel label {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1, 4px);
+  font-size: 12px;
+  line-height: 1.4;
+  min-width: 120px;
+}
+/* ---- Shared control sizing: consistent 44px controls ---- */
+.bulk-data-panel input:not([type="checkbox"]):not([type="radio"]),
+.bulk-data-panel select,
+.bulk-data-panel textarea {
+  min-height: 44px;
+  box-sizing: border-box;
+  padding: 0 12px;
+  border: 1px solid var(--border-color, #cbd2da);
+  border-radius: var(--radius-sm);
+  background: var(--surface-input, transparent);
+  color: var(--text-primary, inherit);
+  font: inherit;
+  font-size: 14px;
+  line-height: 1.4;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.bulk-data-panel input:not([type="checkbox"]):not([type="radio"]),
+.bulk-data-panel select {
+  height: 44px;
+}
+
+.bulk-data-panel input[type="file"] {
+  width: min(400px, 100%);
+  height: 44px;
+  min-height: 44px;
+  padding: 5px 8px;
+  line-height: 1;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-align: left;
+}
+
+.bulk-data-panel input[type="file"]::file-selector-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  height: 30px;
+  margin: 0;
+  padding: 0 12px;
+  border: 1px solid var(--border-color, #cbd2da);
+  border-radius: var(--radius-sm);
+  vertical-align: middle;
+  background: var(--surface-secondary, transparent);
+  color: var(--text-primary, inherit);
+  font: inherit;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.bulk-data-panel input:not([type="checkbox"]):not([type="radio"]):hover:not(:disabled),
+.bulk-data-panel select:hover:not(:disabled),
+.bulk-data-panel textarea:hover:not(:disabled) {
+  border-color: var(--border-accent, #86dcd2);
+}
+
+.bulk-data-panel input:not([type="checkbox"]):not([type="radio"]):focus,
+.bulk-data-panel select:focus,
+.bulk-data-panel textarea:focus {
+  border-color: var(--primary, #0BE0E7);
+  outline: none;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--brand-teal) 17%, transparent);
+}
+
+.bulk-data-panel input:disabled,
+.bulk-data-panel select:disabled,
+.bulk-data-panel textarea:disabled {
+  opacity: 0.68;
+  cursor: not-allowed;
+}
+
+.bulk-data-panel input::placeholder,
+.bulk-data-panel textarea::placeholder {
+  color: var(--text-muted);
+  opacity: 1;
+}
+
+/* Buttons within the control strip */
+.bulk-data-panel button:not(.bulk-data-toggle) {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2, 6px);
+  padding: 0 var(--space-4, 11px);
+  height: 44px;
+  min-height: 44px;
+  border: 1px solid var(--border-color, #cbd2da);
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--text-primary);
+  font-size: 14px;
+  font-weight: var(--font-weight-medium, 500);
+  cursor: pointer;
+  transition: border-color 0.18s ease, background-color 0.18s ease;
+  white-space: nowrap;
+}
+.bulk-data-panel button:not(.bulk-data-toggle):hover:not(:disabled) {
+  border-color: var(--border-accent, #86dcd2);
+  background: var(--surface-secondary, #edf4f6);
+}
+.bulk-data-panel button:not(.bulk-data-toggle):focus-visible {
+  border-color: var(--primary, #0BE0E7);
+  outline: none;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--brand-teal) 17%, transparent);
+}
+.bulk-data-panel button:not(.bulk-data-toggle):disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.bulk-data-preview {
+  display: grid;
+  gap: 10px;
+}
+.bulk-data-preview h4 {
+  margin: 0;
+}
+.bulk-data-counts span {
+  display: inline-flex;
+  align-items: center;
+  padding: var(--space-1, 3px) var(--space-2, 6px);
+  border: 1px solid var(--border-color, #ddd);
+  border-radius: var(--radius-sm);
+  font-size: 12px;
+  line-height: 1;
+  margin-left: var(--space-1, 4px);
+}
+.bulk-data-counts .good {
+  color: var(--success, #16834a);
+}
+.bulk-data-counts .bad {
+  color: var(--danger, #bd3434);
+}
+.bulk-data-errors {
+  max-height: 200px;
+  overflow: auto;
+  padding: var(--space-4, 14px);
+  border: 1px solid color-mix(in srgb, var(--danger, #dca2a2) 80%, transparent);
+  border-radius: var(--radius-sm);
+  background: color-mix(in srgb, var(--danger, #dca2a2) 5%, var(--surface, #fff));
+  font-size: 12px;
+}
+.bulk-data-errors p {
+  margin: var(--space-2, 6px) 0;
+  line-height: 1.4;
+}
+.bulk-data-preview-table {
+  max-height: 300px;
+  overflow: auto;
+  font-size: 12px;
+}
+.bulk-data-preview-table table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.bulk-data-preview-table th,
+.bulk-data-preview-table td {
+  padding: var(--space-2, 6px) var(--space-3, 7px);
+  border-bottom: 1px solid var(--border-color, #ddd);
+  text-align: left;
+  vertical-align: top;
+  font-size: 12px;
+}
+.bulk-data-preview-table th {
+  font-weight: var(--font-weight-semibold, 600);
+  color: var(--text-secondary);
+  border-bottom-width: 2px;
+}
+.bulk-data-preview-table td:last-child {
+  max-width: 650px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.bulk-data-history-head {
+  align-items: center;
+}
+.bulk-data-history-head strong {
+  margin-right: auto;
+}
+.bulk-data-history {
+  display: grid;
+  gap: 6px;
+}
+.bulk-data-history > div {
+  display: grid;
+  grid-template-columns: minmax(150px, 2fr) 1fr minmax(180px, 2fr);
+  gap: 10px;
+  padding: 8px;
+  border-bottom: 1px solid var(--border-color, #ddd);
+  font-size: 12px;
+}
+.bulk-data-note {
+  margin: 0;
+  font-size: 12px;
+  opacity: 0.7;
+}
+
+.bulk-data-pdf-import {
+  display: grid;
+  gap: var(--space-4, 12px);
+}
+.bulk-data-pdf-workflow {
+  display: grid;
+  gap: 14px;
+}
+.bulk-data-pdf-programme {
+  max-width: 520px;
+}
+.bulk-data-pdf-card {
+  display: grid;
+  gap: 14px;
+  padding: 16px;
+  border: 1px solid var(--border-color, #cbd2da);
+  border-radius: var(--radius-sm);
+  background: var(--surface-muted, rgba(127, 127, 127, 0.04));
+}
+.bulk-data-pdf-heading h3 {
+  margin: 0 0 5px;
+  font-size: 15px;
+}
+.bulk-data-pdf-heading p {
+  margin: 0;
+  max-width: 900px;
+  font-size: 13px;
+  line-height: 1.55;
+  opacity: 0.75;
+}
+.bulk-data-pdf-upload-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.bulk-data-pdf-file {
+  position: relative;
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  min-width: 260px;
+  padding: 0 12px;
+  border: 1px dashed var(--border-color, #aeb8c4);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+}
+.bulk-data-pdf-file span {
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+.bulk-data-pdf-file input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+.bulk-data-panel .bulk-data-pdf-primary {
+  min-height: 40px;
+  padding: 8px 14px;
+  border-color: var(--accent-color, #64748b);
+  background: var(--accent-color, #334155);
+  color: #fff;
+}
+.bulk-data-pdf-settings {
+  display: flex;
+  align-items: end;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.bulk-data-pdf-settings label {
+  min-width: 160px;
+}
+.bulk-data-pdf-settings input {
+  width: 180px;
+  max-width: 100%;
+  height: 44px;
+}
+.bulk-data-pdf-settings > span {
+  font-size: 13px;
+  opacity: 0.75;
+  padding-bottom: 8px;
+}
+
+.bulk-data-panel .bulk-data-pdf-secondary {
+  min-height: 40px;
+  padding: 8px 14px;
+  border: 1px solid var(--border-color, #cbd5e1);
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--text-primary, inherit);
+  cursor: pointer;
+}
+
+/* Unified programme course-structure import controls and editable preview */
+.bulk-data-programme-target {
+  display: grid;
+  gap: 5px;
+  max-width: 620px;
+}
+.bulk-data-programme-target select {
+  height: auto;
+  min-height: 96px;
+  padding: 6px 10px;
+  line-height: 1.45;
+}
+
+.bulk-data-programme-target select option {
+  padding: 3px 2px;
+}
+.bulk-data-programme-target small {
+  font-size: 12px;
+  opacity: 0.7;
+}
+.bulk-data-upload > label {
+  width: min(400px, 100%);
+}
+
+.bulk-data-upload input[type="file"] {
+  width: 100%;
+  min-width: 0;
+}
+.bulk-data-editable-table {
+  max-height: 520px;
+  overflow: auto;
+  border: 1px solid var(--border-color, #cbd2da);
+  border-radius: var(--radius-sm);
+}
+.bulk-data-editable-table table {
+  min-width: 1100px;
+  font-size: 12px;
+}
+.bulk-data-editable-table thead {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--surface, #fff);
+}
+.bulk-data-editable-table th {
+  white-space: nowrap;
+  font-weight: 650;
+}
+.bulk-data-editable-table td {
+  min-width: 125px;
+}
+.bulk-data-editable-table td:first-child {
+  min-width: 48px;
+}
+.bulk-data-editable-table td:nth-child(2) {
+  min-width: 170px;
+  max-width: 230px;
+}
+.bulk-data-editable-table input,
+.bulk-data-editable-table select {
+  width: 100%;
+  min-width: 95px;
+  box-sizing: border-box;
+  padding: 6px 7px;
+  border: 1px solid var(--border-color, #cbd2da);
+  border-radius: var(--radius-sm);
+  background: var(--surface, #fff);
+  color: inherit;
+}
+.bulk-data-row-valid {
+  color: #16834a;
+  font-weight: 600;
+}
+.bulk-data-row-invalid {
+  color: #bd3434;
+  font-weight: 600;
+}
+.bulk-data-editable-table tr.is-invalid {
+  background: rgba(189, 52, 52, 0.045);
+}
+.bulk-data-pdf-filename {
+  font-size: 13px;
+  opacity: 0.75;
+  overflow-wrap: anywhere;
+  max-width: 420px;
+}
+
+
+/* PDF extraction progress: full-width, consistently aligned indicator */
+.bulk-data-pdf-card progress {
+  display: block;
+  width: 100%;
+  height: 8px;
+  margin-top: 8px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  accent-color: var(--primary, #0BE0E7);
+}
+
+.bulk-data-pdf-card .bulk-data-note p {
+  margin: 0 0 6px;
+  line-height: 1.45;
+}
+
+/* Keep controls aligned and usable on narrow screens. */
+@media (max-width: 640px) {
+  .bulk-data-actions,
+  .bulk-data-upload {
+    align-items: stretch;
+  }
+
+  .bulk-data-actions > label,
+  .bulk-data-upload > label {
+    width: 100%;
+  }
+
+  .bulk-data-actions select,
+  .bulk-data-upload input[type="file"] {
+    width: 100%;
+  }
+
+  .bulk-data-history > div {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,483 @@
+/* Public applicant portal — self-contained styling */
+.public-portal {
+  min-height: 100vh;
+  background: var(--brand-navy);
+  color: var(--text-inverse);
+  font-family: var(--font-sans);
+}
+
+.public-portal-container {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 28px 20px 64px;
+}
+
+.public-portal-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 0 0;
+  margin-bottom: 18px;
+}
+
+.public-portal-brand img {
+  height: 34px;
+  width: auto;
+}
+
+.public-portal-card {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: var(--radius-sm);
+  padding: 28px;
+  backdrop-filter: blur(2px);
+}
+
+.public-portal-eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: var(--font-size-xs);
+  color: var(--brand-teal);
+  font-weight: var(--font-weight-bold);
+}
+
+.public-portal-title {
+  font-size: 30px;
+  line-height: 1.15;
+  margin: 12px 0 8px;
+  color: #ffffff;
+}
+
+.public-portal-subtitle {
+  color: #b9cbd9;
+  font-size: var(--font-size-md);
+  max-width: 640px;
+}
+
+.public-intake-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: var(--space-4);
+  margin-top: var(--space-6);
+}
+
+.public-intake-card {
+  border: 1px solid rgba(11, 224, 231, 0.25);
+  background: rgba(4, 14, 28, 0.55);
+  border-radius: var(--radius-sm);
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.public-intake-card h3 {
+  margin: 0;
+  color: #ffffff;
+  font-size: var(--font-size-lg);
+}
+
+.public-intake-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  color: #9fb4c4;
+  font-size: var(--font-size-sm);
+}
+
+.public-intake-meta span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.public-apply-button {
+  margin-top: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: none;
+  cursor: pointer;
+  padding: 10px 16px;
+  border-radius: var(--radius-sm);
+  background: var(--brand-teal);
+  color: var(--brand-navy);
+  font-weight: var(--font-weight-bold);
+  font-size: var(--font-size-md);
+}
+
+.public-apply-button:hover {
+  background: var(--brand-teal-hover);
+}
+
+.public-field-full {
+  grid-column: 1 / -1;
+}
+
+.public-form-error {
+  margin-top: 16px;
+}
+
+.public-submit-button {
+  margin-top: 20px;
+  padding: 14px 24px;
+  font-size: 16px;
+}
+
+.public-apply-button:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 3px;
+}
+
+.public-apply-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.65;
+}
+
+.public-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4);
+}
+
+@media (max-width: 720px) {
+  .public-form-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.public-form-section {
+  margin-top: var(--space-6);
+  padding-top: var(--space-5);
+  border-top: 1px solid rgba(255, 255, 255, 0.09);
+}
+
+.public-form-section h2 {
+  margin: 0 0 var(--space-4);
+  color: var(--brand-teal);
+  font-size: var(--font-size-md);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.public-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.public-field label {
+  font-size: var(--font-size-xs);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #9fb4c4;
+}
+
+.public-field input,
+.public-field select,
+.public-field textarea {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: var(--radius-sm);
+  color: #ffffff;
+  padding: 11px 12px;
+  font-size: var(--font-size-md);
+  font-family: var(--font-sans);
+}
+
+.public-field input:focus,
+.public-field select:focus,
+.public-field textarea:focus {
+  outline: 2px solid var(--brand-teal);
+  outline-offset: 1px;
+}
+
+.public-field .error {
+  color: #fca5a5;
+  font-size: var(--font-size-xs);
+}
+
+.public-footer {
+  margin-top: 36px;
+  color: #5f7586;
+  font-size: var(--font-size-xs);
+  text-align: center;
+}
+
+.public-success-card {
+  background: rgba(11, 224, 231, 0.12);
+  border: 1px solid rgba(11, 224, 231, 0.4);
+  border-radius: var(--radius-sm);
+  padding: 32px;
+  text-align: center;
+}
+
+.public-application-number {
+  display: inline-block;
+  margin: 18px auto;
+  padding: 12px 22px;
+  border-radius: var(--radius-sm);
+  background: var(--brand-teal);
+  color: var(--brand-navy);
+  font-family: var(--font-mono);
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+
+.public-status-hero {
+  border-radius: var(--radius-sm);
+  padding: 24px;
+  margin-top: var(--space-5);
+}
+
+.public-status-hero.status-new,
+.public-status-hero.status-under_review,
+.public-status-hero.status-offered { background: rgba(56, 189, 248, 0.14); }
+.public-status-hero.status-shortlisted { background: rgba(74, 222, 128, 0.18); }
+.public-status-hero.status-waitlisted { background: rgba(251, 191, 36, 0.18); }
+.public-status-hero.status-rejected { background: rgba(248, 113, 113, 0.16); }
+.public-status-hero.status-admitted,
+.public-status-hero.status-enrolled { background: rgba(11, 224, 231, 0.18); }
+
+
+/* Application status lookup and result */
+.public-status-lookup-form {
+  display: flex;
+  gap: 12px;
+  margin-top: 24px;
+  flex-wrap: wrap;
+}
+.public-status-application-field { flex: 1 1 220px; }
+.public-status-dob-field { flex: 1 1 180px; }
+.public-status-submit-wrap { align-self: flex-end; }
+.public-status-submit-button { padding: 11px 22px; }
+.public-status-error { margin-top: 20px; }
+.public-status-heading {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.public-status-title {
+  margin: 2px 0;
+  color: #ffffff;
+  text-transform: capitalize;
+}
+.public-status-details {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+  margin: 18px 0 0;
+}
+.public-status-detail-label {
+  color: #9fb4c4;
+  font-size: 12px;
+}
+.public-status-detail-value {
+  margin: 0;
+  color: #ffffff;
+}
+.public-status-application-number { font-family: var(--font-mono); }
+.public-status-timestamps {
+  color: #9fb4c4;
+  font-size: 13px;
+  margin-bottom: 0;
+}
+.public-status-congratulations {
+  color: #7de8e0;
+  margin-top: 14px;
+}
+.public-status-success-icon { vertical-align: -3px; }
+.public-status-back-link {
+  margin-top: 18px;
+  text-align: center;
+}
+.public-status-back-link-anchor { color: var(--brand-teal); }
+
+@media (max-width: 560px) {
+  .public-status-lookup-form { align-items: stretch; }
+  .public-status-submit-wrap { align-self: stretch; }
+  .public-status-submit-button { width: 100%; justify-content: center; }
+  .public-status-details { grid-template-columns: minmax(0, 1fr); }
+  .public-status-hero { padding: 18px; }
+}
+
+
+/* Public application submission and intake states */
+.public-success-title {
+  color: #ffffff;
+  margin-bottom: 6px;
+}
+.public-success-message { color: #b9cbd9; }
+.public-success-status-link { color: var(--brand-teal); }
+.public-no-open-intakes {
+  margin-top: 28px;
+  color: #ffb4a8;
+}
+
+
+
+/* =========================================================
+   Phase 4 — Public admission and application tracking
+   Institution-branded public surfaces use the same theme
+   tokens as the rest of the application.
+   ========================================================= */
+.public-portal {
+  background:
+    radial-gradient(ellipse at 50% 0%, color-mix(in srgb, var(--brand-teal) 10%, transparent), transparent 52%),
+    var(--background);
+  color: var(--text-primary);
+}
+.public-portal-brand { color: var(--text-primary); }
+.public-portal-card {
+  border-color: var(--border);
+  border-radius: var(--radius-sm);
+  background: linear-gradient(155deg, var(--card), color-mix(in srgb, var(--surface-accent) 22%, var(--card)));
+  color: var(--text-primary);
+  box-shadow: var(--shadow-md);
+}
+.public-portal-eyebrow { color: var(--text-accent); }
+.public-portal-title { color: var(--text-primary); }
+.public-portal-subtitle { color: var(--text-secondary); }
+.public-intake-card {
+  border-color: var(--border-accent);
+  background: var(--surface);
+}
+.public-intake-card h3 { color: var(--text-primary); }
+.public-intake-meta { color: var(--text-secondary); }
+.public-apply-button {
+  background: var(--brand-teal);
+  color: var(--primary-foreground);
+}
+.public-apply-button:hover { background: var(--brand-teal-hover); }
+.public-apply-button:focus-visible {
+  outline-color: var(--ring);
+}
+.public-form-section { border-top-color: var(--border); }
+.public-form-section h2 { color: var(--text-accent); }
+.public-field label { color: var(--text-secondary); }
+.public-field input,
+.public-field select,
+.public-field textarea {
+  border-color: var(--border-strong);
+  background: var(--surface);
+  color: var(--text-primary);
+}
+.public-field input::placeholder,
+.public-field textarea::placeholder { color: var(--text-muted); }
+.public-field input:focus,
+.public-field select:focus,
+.public-field textarea:focus {
+  outline: 2px solid var(--ring);
+}
+.public-field .error { color: var(--danger); }
+.public-footer { color: var(--text-muted); }
+.public-success-card {
+  border-color: var(--border-accent);
+  background: var(--success-bg);
+  color: var(--text-primary);
+}
+.public-success-title { color: var(--text-primary); }
+.public-success-message { color: var(--text-secondary); }
+.public-application-number {
+  background: var(--brand-teal);
+  color: var(--primary-foreground);
+}
+.public-status-title,
+.public-status-detail-value { color: var(--text-primary); }
+.public-status-detail-label,
+.public-status-timestamps { color: var(--text-secondary); }
+.public-status-hero {
+  border: 1px solid var(--border);
+  background: var(--surface-secondary);
+}
+.public-status-hero.status-new,
+.public-status-hero.status-under_review,
+.public-status-hero.status-offered { background: var(--info-bg); }
+.public-status-hero.status-shortlisted { background: var(--success-bg); }
+.public-status-hero.status-waitlisted { background: var(--warning-bg); }
+.public-status-hero.status-rejected { background: var(--danger-bg); }
+.public-status-hero.status-admitted,
+.public-status-hero.status-enrolled { background: var(--brand-teal-light); }
+.public-status-congratulations { color: var(--success-strong); }
+.public-status-back-link-anchor,
+.public-success-status-link { color: var(--text-accent); }
+.public-no-open-intakes { color: var(--warning); }
+@media (max-width: 600px) {
+  .public-portal-container { padding: 20px 16px 40px; }
+  .public-portal-card { padding: 21px; }
+}
+
+/* Public admission lookup: keep field labels and controls legible across themes. */
+.public-portal .public-field label {
+  color: var(--text-primary, #172033);
+  font-size: 13px;
+  font-weight: 650;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.public-portal .public-field input,
+.public-portal .public-field select,
+.public-portal .public-field textarea {
+  min-height: 44px;
+  color: var(--text-primary, #172033);
+  background: var(--surface, #fff);
+  border-color: var(--border-strong, #cbd5e1);
+}
+.public-portal .public-field input::placeholder,
+.public-portal .public-field textarea::placeholder {
+  color: var(--text-muted, #64748b);
+  opacity: 1;
+}
+.public-portal .public-field input:focus,
+.public-portal .public-field select:focus,
+.public-portal .public-field textarea:focus {
+  outline: 0;
+  border-color: var(--brand-teal, #0d9488);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--brand-teal, #0d9488) 17%, transparent);
+}
+
+
+/* Institution admissions entry page */
+.public-entry-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 24px;
+}
+.public-entry-secondary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 42px;
+  padding: 9px 13px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  color: var(--text-primary);
+  text-decoration: none;
+}
+.public-entry-secondary:hover {
+  border-color: var(--border-accent);
+  background: var(--surface-secondary);
+}
+.public-entry-intakes { margin-top: 32px; }
+.public-entry-section-heading h2 {
+  margin: 8px 0 0;
+  color: var(--text-primary);
+  font-size: 22px;
+}
+.public-entry-intakes .public-intake-card > p {
+  margin: 0;
+  color: var(--text-secondary);
+}
+.public-entry-intakes .public-intake-card .public-apply-button {
+  align-self: flex-start;
+  text-decoration: none;
+}
+.public-entry-intakes .public-intake-meta a {
+  color: var(--text-accent);
+}
+@media (max-width: 600px) {
+  .public-entry-actions { align-items: stretch; flex-direction: column; }
+  .public-entry-actions > a { justify-content: center; }
+}

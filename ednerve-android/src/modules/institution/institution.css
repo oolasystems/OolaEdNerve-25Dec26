@@ -1,0 +1,753 @@
+/* Institution Administration module styles. */
+
+
+
+
+/* ---------- Recent institution users card ---------- */
+
+.institution-user-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+.institution-user-row {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: var(--space-4);
+  align-items: center;
+  padding: var(--space-3) var(--space-2);
+  border-bottom: 1px solid var(--border);
+  transition: background 0.15s ease;
+}
+.institution-user-row:hover {
+  background: var(--accent);
+}
+.institution-user-row:last-child {
+  border-bottom: none;
+}
+.institution-user-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: 0.04em;
+  color: var(--brand-navy);
+  background: var(--brand-teal);
+  flex-shrink: 0;
+}
+.institution-user-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+.institution-user-name {
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-semibold);
+  color: var(--text-primary);
+  line-height: 1.35;
+}
+.institution-user-email {
+  font-size: var(--font-size-sm);
+  color: var(--text-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  line-height: 1.45;
+  margin-bottom: 3px;
+}
+.institution-user-no-role {
+  font-size: var(--font-size-xs);
+  color: var(--text-muted);
+  font-style: italic;
+  margin-top: 2px;
+}
+.institution-user-status {
+  justify-self: end;
+}
+@media (max-width: 640px) {
+  .institution-user-row {
+    grid-template-columns: auto 1fr;
+    grid-template-areas:
+      "avatar meta"
+      "status status";
+    row-gap: var(--space-2);
+  }
+
+  .institution-user-status {
+    grid-area: status;
+    justify-self: start;
+  }
+}
+
+
+/* ---------- Academic hierarchy ---------- */
+.academic-unit-hierarchy-note {
+  color: var(--text-secondary);
+  font-size: var(--font-size-xs);
+}
+.academic-unit-toolbar { gap: 12px; }
+.academic-unit-tabs {
+  display: flex;
+  flex: 0 1 auto;
+  align-items: stretch;
+  gap: 10px;
+  min-width: 0;
+}
+.academic-unit-tab {
+  display: inline-flex;
+  flex: 1 1 0;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  max-width: 210px;
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface-secondary);
+  color: var(--text-secondary);
+  cursor: pointer;
+  font-weight: 600;
+  font-size: var(--font-size-sm);
+  line-height: 1.25;
+  text-align: center;
+  white-space: normal;
+  overflow-wrap: break-word;
+  word-break: normal;
+  transition: color .16s ease, background-color .16s ease, border-color .16s ease, box-shadow .16s ease;
+}
+.academic-unit-tab:hover { border-color: var(--border-accent); color: var(--text-primary); }
+.academic-unit-tab.active { font-weight: 700; box-shadow: 0 0 0 1px color-mix(in srgb, currentColor 12%, transparent); }
+
+/* Each hierarchy level has its own consistent colour identity. */
+.academic-unit-tab--faculties {
+  border-color: color-mix(in srgb, var(--accent-teal) 48%, var(--border));
+  background: color-mix(in srgb, var(--accent-teal) 9%, var(--surface-secondary));
+}
+.academic-unit-tab--faculties.active {
+  color: #fff;
+  background: var(--accent-teal);
+  border-color: var(--accent-teal);
+}
+.academic-unit-tab--schools {
+  border-color: color-mix(in srgb, var(--info) 48%, var(--border));
+  background: color-mix(in srgb, var(--info) 9%, var(--surface-secondary));
+}
+.academic-unit-tab--schools.active {
+  color: #fff;
+  background: var(--info);
+  border-color: var(--info);
+}
+.academic-unit-tab--units {
+  border-color: color-mix(in srgb, var(--accent-amber) 52%, var(--border));
+  background: color-mix(in srgb, var(--accent-amber) 9%, var(--surface-secondary));
+}
+.academic-unit-tab--units.active {
+  color: #fff;
+  background: var(--accent-amber);
+  border-color: var(--accent-amber);
+}
+.academic-unit-search { margin-left: auto; min-width: 220px; }
+
+/* ---------- Institution role catalogue ---------- */
+.institution-roles-note-panel { margin-bottom: var(--space-4); }
+.institution-roles-note {
+  margin: 0;
+  color: var(--text-secondary);
+}
+.institution-roles-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+.institution-roles-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--font-size-sm);
+}
+.institution-roles-table-heading {
+  text-align: left;
+  padding: var(--space-2) var(--space-3);
+  border-bottom: 1px solid var(--border);
+  color: var(--text-muted);
+  font-size: var(--font-size-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.institution-roles-table-cell {
+  padding: var(--space-2) var(--space-3);
+  border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+}
+.institution-role-name {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+.institution-role-icon { color: var(--text-accent); }
+.institution-roles-description { color: var(--text-secondary); }
+
+@media (max-width: 900px) {
+  .academic-unit-toolbar { align-items: stretch; }
+  .academic-unit-tabs { flex: 1 1 100%; }
+ .academic-unit-tab { min-width: 0; }
+  .academic-unit-search {
+    flex: 1 1 100%;
+    margin-left: 0;
+    min-width: 0;
+  }
+  .institution-roles-table { min-width: 640px; }
+}
+
+
+/* ---------- Institution assignments ---------- */
+.institution-assignment-primary-toggle {
+  margin-bottom: var(--space-4);
+}
+
+/* ---------- Institution dashboard ---------- */
+.institution-dashboard-stat-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+.institution-dashboard-stat-value {
+  display: block;
+  font-size: var(--font-size-2xl);
+  line-height: 1.1;
+  color: var(--text-primary);
+}
+.institution-dashboard-stat-label {
+  color: var(--text-secondary);
+  font-size: var(--font-size-sm);
+}
+.institution-dashboard-stat-hint {
+  color: var(--text-muted);
+  font-size: var(--font-size-xs);
+}
+.institution-dashboard-empty { color: var(--text-muted); }
+.institution-dashboard-section-link {
+  margin-top: var(--space-4);
+}
+
+/* ---------- Institution profile ---------- */
+.institution-profile-details { max-width: 1060px; }
+.institution-profile-edit-action {
+  margin-left: auto;
+  align-self: center;
+}
+
+@media (max-width: 640px) {
+  .institution-profile-details { max-width: 100%; }
+  .institution-profile-edit-action {
+    margin-left: 0;
+    align-self: flex-start;
+  }
+}
+
+/* ---------- Institution profile detail view ---------- */
+.institution-profile-view {
+  width: 100%;
+  max-width: 1120px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.institution-profile-hero {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 24px;
+  border: 1px solid var(--border, rgba(148, 163, 184, 0.2));
+  border-radius: var(--radius-sm);
+  background: var(--surface-card, rgba(255, 255, 255, 0.035));
+  min-width: 0;
+}
+.institution-profile-hero-icon {
+  width: 64px;
+  height: 64px;
+  flex: 0 0 64px;
+  display: grid;
+  place-items: center;
+  border-radius: var(--radius-sm);
+  color: var(--text-accent, #12d6dc);
+  background: var(--accent-teal-bg, rgba(18, 214, 220, 0.12));
+}
+.institution-profile-hero-copy { min-width: 0; }
+.institution-profile-eyebrow {
+  margin-bottom: 5px;
+  color: var(--text-muted, #94a3b8);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+.institution-profile-hero-copy h2 {
+  margin: 0;
+  color: var(--text-primary);
+  font-size: clamp(20px, 2.2vw, 26px);
+  font-weight: 700;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+.institution-profile-identity {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin-top: 10px;
+  color: var(--text-secondary);
+  font-size: var(--font-size-sm, 13px);
+}
+.institution-profile-identity > span:first-child {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-weight: 600;
+}
+.institution-profile-type {
+  padding-left: 11px;
+  border-left: 1px solid var(--border, rgba(148, 163, 184, 0.25));
+  text-transform: capitalize;
+}
+.institution-profile-edit-action { margin-left: auto; flex: 0 0 auto; }
+.institution-profile-section {
+  overflow: hidden;
+  border: 1px solid var(--border, rgba(148, 163, 184, 0.2));
+  border-radius: var(--radius-sm);
+  background: var(--surface-card, rgba(255, 255, 255, 0.025));
+}
+.institution-profile-section-heading {
+  padding: 18px 22px 14px;
+  border-bottom: 1px solid var(--border, rgba(148, 163, 184, 0.16));
+}
+.institution-profile-section-heading h3 {
+  margin: 0;
+  color: var(--text-primary);
+  font-size: 16px;
+  font-weight: 650;
+  line-height: 1.4;
+}
+.institution-profile-section-heading p {
+  margin: 4px 0 0;
+  color: var(--text-muted);
+  font-size: var(--font-size-sm, 13px);
+  line-height: 1.5;
+}
+.institution-profile-data-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0;
+  margin: 0;
+  padding: 4px 22px;
+}
+.institution-profile-data-item {
+  min-width: 0;
+  padding: 15px 18px 15px 0;
+  border-bottom: 1px solid var(--border, rgba(148, 163, 184, 0.12));
+}
+.institution-profile-data-item:nth-last-child(-n + 2) { border-bottom: 0; }
+.institution-profile-data-item dt {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: 0 0 7px;
+  color: var(--text-muted);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.025em;
+  line-height: 1.4;
+}
+.institution-profile-data-item dt svg { color: var(--text-accent); flex: 0 0 auto; }
+.institution-profile-data-item dd {
+  margin: 0;
+  color: var(--text-primary);
+  font-size: 14px;
+  font-weight: 550;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+.institution-profile-data-item dd a {
+  color: var(--text-accent);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+.institution-profile-data-item dd a:hover { text-decoration: underline; }
+.institution-profile-data-item-wide { grid-column: 1 / -1; }
+.institution-profile-data-item-wide:nth-last-child(1) { border-bottom: 0; }
+@media (max-width: 720px) {
+  .institution-profile-view { gap: 14px; }
+  .institution-profile-hero { align-items: flex-start; flex-wrap: wrap; padding: 18px; gap: 14px; }
+  .institution-profile-hero-icon { width: 52px; height: 52px; flex-basis: 52px; }
+  .institution-profile-edit-action { width: 100%; margin-left: 0; }
+  .institution-profile-edit-action button { width: 100%; }
+  .institution-profile-data-grid { grid-template-columns: minmax(0, 1fr); padding: 4px 16px; }
+  .institution-profile-data-item,
+  .institution-profile-data-item:nth-last-child(-n + 2) { border-bottom: 1px solid var(--border, rgba(148, 163, 184, 0.12)); }
+  .institution-profile-data-item:last-child { border-bottom: 0; }
+  .institution-profile-data-item-wide { grid-column: auto; }
+  .institution-profile-section-heading { padding: 16px 16px 12px; }
+}
+
+
+/* =========================================================
+   Phase 2 — Institution Administration appearance refinement
+   All colours are semantic theme tokens; no business logic,
+   route, API or permission behaviour is changed.
+   ========================================================= */
+
+/* Shared institution panels */
+.institution-admin-panel {
+  position: relative;
+  border-color: color-mix(in srgb, var(--border-accent) 24%, var(--border));
+  border-radius: var(--radius-sm);
+  background: linear-gradient(155deg, var(--card), color-mix(in srgb, var(--surface-accent) 22%, var(--card)));
+  box-shadow: var(--shadow-sm);
+  transition: border-color .18s ease, box-shadow .18s ease, transform .18s ease;
+}
+
+.institution-admin-panel h3 {
+  letter-spacing: -.015em;
+}
+
+.institution-admin-grid {
+  gap: var(--space-4);
+}
+
+.institution-dashboard-stat-value {
+  font-size: clamp(25px, 3vw, 31px);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: -.035em;
+}
+
+.institution-dashboard-stat-header svg {
+  color: var(--text-accent);
+}
+
+.institution-dashboard-stat-label {
+  font-weight: var(--font-weight-medium);
+}
+
+.institution-dashboard-stat-hint {
+  line-height: var(--line-height-relaxed);
+}
+
+/* Directory toolbars and controls */
+.institution-directory-toolbar {
+  align-items: center;
+  gap: 10px;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: color-mix(in srgb, var(--surface) 88%, var(--background));
+}
+
+.institution-directory-toolbar .search-input {
+  min-width: min(260px, 100%);
+  min-height: 42px;
+  border-color: var(--border);
+  background: var(--card);
+}
+
+.institution-directory-toolbar .filter-select,
+.institution-directory-toolbar select.filter-select,
+.institution-form-grid .filter-select,
+.institution-admin-panel .filter-select {
+  min-height: 42px;
+}
+
+/* Profile identity and information sections */
+.institution-profile-hero {
+  position: relative;
+  overflow: hidden;
+  border-color: color-mix(in srgb, var(--border-accent) 35%, var(--border));
+  border-radius: var(--radius-sm);
+  background: linear-gradient(125deg, var(--card), color-mix(in srgb, var(--surface-accent) 42%, var(--card)));
+  box-shadow: var(--shadow-sm);
+}
+
+.institution-profile-hero::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 22px;
+  right: 22px;
+  height: 2px;
+  border-radius: 0 0 99px 99px;
+  background: var(--gradient-accent);
+  pointer-events: none;
+}
+
+.institution-profile-hero-icon {
+  color: var(--text-accent);
+  background: var(--brand-teal-light);
+  border: 1px solid color-mix(in srgb, var(--border-accent) 38%, transparent);
+}
+
+.institution-profile-eyebrow {
+  color: var(--text-accent);
+}
+
+.institution-profile-section {
+  border-color: var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--card);
+  box-shadow: var(--shadow-sm);
+}
+
+.institution-profile-section-heading {
+  background: color-mix(in srgb, var(--surface-secondary) 58%, var(--card));
+}
+
+.institution-profile-data-item dt svg {
+  color: var(--text-accent);
+}
+
+/* Role catalogue */
+.institution-roles-note-panel {
+  border-left: 3px solid var(--brand-teal);
+}
+
+.institution-roles-note a {
+  color: var(--text-accent);
+  font-weight: var(--font-weight-semibold);
+  text-decoration: none;
+}
+
+.institution-roles-note a:hover {
+  text-decoration: underline;
+}
+
+.institution-roles-table {
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.institution-roles-table-heading {
+  background: var(--surface-secondary);
+  color: var(--text-muted);
+}
+
+.institution-roles-table-cell {
+  border-bottom-color: var(--border);
+}
+
+.institution-roles-table tbody tr:last-child .institution-roles-table-cell {
+  border-bottom: 0;
+}
+
+.institution-roles-table tbody tr:hover {
+  background: var(--surface-accent);
+}
+
+.institution-role-icon {
+  color: var(--text-accent);
+}
+
+/* Academic hierarchy tabs */
+.academic-unit-tab {
+  min-height: 40px;
+  border-color: var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--text-secondary);
+  transition: color .18s ease, background .18s ease, border-color .18s ease, box-shadow .18s ease;
+}
+
+.academic-unit-tab:hover {
+  border-color: var(--border-accent);
+  color: var(--text-accent);
+}
+
+.academic-unit-tab.active {
+  border-color: var(--border-accent);
+  background: var(--accent);
+  color: var(--accent-foreground);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--brand-teal) 12%, transparent);
+}
+
+.academic-unit-hierarchy-note {
+  margin: 0 0 var(--space-4);
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface-secondary);
+  line-height: var(--line-height-relaxed);
+}
+
+/* User directory identity and role labels */
+.institution-avatar {
+  border: 1px solid color-mix(in srgb, var(--border-accent) 30%, transparent);
+  border-radius: var(--radius-sm);
+  background: var(--brand-teal-light);
+  color: var(--text-accent);
+}
+
+.institution-user-avatar {
+  background: var(--brand-teal-light);
+  color: var(--text-accent);
+  border: 1px solid color-mix(in srgb, var(--border-accent) 30%, transparent);
+}
+
+.institution-role-chip {
+  border-color: color-mix(in srgb, var(--brand-teal) 28%, var(--border));
+  background: var(--accent);
+  color: var(--accent-foreground);
+}
+
+.institution-role-chip.primary {
+  border-color: var(--border-accent);
+  background: var(--brand-teal-light);
+  color: var(--text-accent);
+}
+
+.institution-icon-button {
+  width: 36px;
+  height: 36px;
+  border-color: transparent;
+  border-radius: var(--radius-sm);
+}
+
+.institution-icon-button:hover {
+  border-color: var(--border-accent);
+}
+
+.institution-icon-button.danger:hover {
+  border-color: var(--danger-border);
+}
+
+/* Form feedback and selection controls */
+.institution-form-alert {
+  margin-bottom: var(--space-3);
+  padding: 11px 13px;
+  border: 1px solid var(--danger-border);
+  border-radius: var(--radius-sm);
+  background: var(--danger-bg);
+  color: var(--danger-text);
+  font-size: var(--font-size-sm);
+}
+
+.institution-toggle-row {
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface-secondary);
+}
+
+.institution-toggle-row label {
+  color: var(--text-primary);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+}
+
+.institution-toggle-row input[type="checkbox"] {
+  accent-color: var(--brand-teal);
+}
+
+.institution-directory-error {
+  border-radius: var(--radius-sm);
+}
+
+@media (max-width: 720px) {
+  .institution-directory-toolbar {
+    align-items: stretch;
+    padding: 10px;
+  }
+
+  .institution-directory-toolbar > * {
+    min-width: 0;
+  }
+
+  .institution-directory-toolbar .search-input {
+    flex: 1 1 100%;
+  }
+
+  .institution-profile-hero::before {
+    left: 16px;
+    right: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .institution-admin-panel,
+ .academic-unit-tab {
+    transition: none;
+  }
+}
+
+
+/* Institution Profile form layout — consistent field and action spacing.
+   Layout only: shared control appearance remains centralised in styles/ui.css. */
+.institution-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  width: 100%;
+}
+
+.institution-form > .institution-form-grid {
+  column-gap: 20px;
+  row-gap: 18px;
+}
+
+.institution-form > .form-group {
+  margin: 0;
+}
+
+.institution-form .form-group {
+  min-width: 0;
+}
+
+.institution-form .institution-details-section {
+  margin-top: 2px;
+}
+
+.institution-form .institution-details-section-heading {
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+.institution-form .institution-details-section-heading h3 {
+  margin: 0;
+}
+
+.institution-form .institution-details-section > .institution-form-grid {
+  margin-top: 16px;
+}
+
+.institution-form > .institution-form-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 2px;
+  padding: 16px 0 4px;
+  border-top: 1px solid var(--border);
+}
+
+.institution-form > .institution-form-actions button {
+  min-width: 120px;
+}
+
+@media (max-width: 640px) {
+  .institution-form { gap: 16px; }
+  .institution-form > .institution-form-grid {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 16px;
+  }
+  .institution-form > .institution-form-actions {
+    justify-content: stretch;
+  }
+  .institution-form > .institution-form-actions button {
+    flex: 1 1 auto;
+  }
+}

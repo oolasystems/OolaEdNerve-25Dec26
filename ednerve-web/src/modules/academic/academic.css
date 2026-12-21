@@ -1,0 +1,1134 @@
+/* Academic module styles — extracted from the former institution.css. Keep feature rules with their owning module. */
+
+/* =========================================================
+   Phase A — course structure, elective groups, syllabus
+   ========================================================= */
+
+.institution-syllabus-units {
+  display: grid;
+  gap: var(--space-3);
+  margin-top: var(--space-4);
+}
+.institution-syllabus-units__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.institution-syllabus-units__header h4 {
+  margin: 0;
+  font-size: var(--font-size-sm);
+  color: var(--text-primary);
+}
+.institution-syllabus-unit {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface-sunken, var(--surface));
+  padding: var(--space-3);
+  display: grid;
+  gap: var(--space-2);
+}
+.institution-form-grid--unit {
+  grid-template-columns: minmax(64px, 0.4fr) minmax(180px, 1.6fr) minmax(80px, 0.5fr) auto;
+}
+.institution-syllabus-unit__remove {
+  display: flex;
+  align-items: flex-end;
+  padding-bottom: var(--space-2);
+}
+.institution-syllabus-view pre {
+  background: var(--surface-sunken, rgba(0, 0, 0, 0.04));
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: var(--space-3);
+  white-space: pre-wrap;
+  font-family: var(--font-mono, monospace);
+  font-size: var(--font-size-xs, 12px);
+  margin: var(--space-2) 0;
+}
+.institution-syllabus-view h4 {
+  margin: var(--space-3) 0 var(--space-1);
+  color: var(--text-primary);
+}
+.institution-elective-attach {
+  display: flex;
+  gap: var(--space-2);
+  align-items: center;
+  margin-bottom: var(--space-3);
+}
+.institution-elective-attach .filter-select {
+  flex: 1;
+}
+.institution-elective-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--space-2);
+}
+.institution-elective-list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+.institution-component-kind {
+  display: inline-flex;
+  align-items: center;
+  min-width: 88px;
+  font-weight: var(--font-weight-medium);
+  text-transform: capitalize;
+}
+.institution-mini-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: var(--space-3);
+  font-size: var(--font-size-sm);
+}
+.institution-mini-table th,
+.institution-mini-table td {
+  padding: var(--space-2) var(--space-3);
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+}
+.institution-mini-table th {
+  color: var(--text-muted);
+  font-weight: var(--font-weight-medium);
+}
+
+
+/* Programme curriculum and course registration pages */
+.academic-programme-heading { margin-left: var(--space-4); }
+.academic-programme-add-action { margin-left: auto; }
+.academic-programme-empty-panel,
+.academic-programme-semester-panel { margin-top: var(--space-5); }
+.academic-programme-empty-copy {
+  color: var(--text-secondary);
+  margin: 0;
+}
+.academic-programme-course-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+.academic-programme-course-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface-secondary);
+}
+.academic-programme-course-meta { margin-top: 2px; }
+.academic-programme-course-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+.academic-registration-toolbar {
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.academic-registration-intro { margin-bottom: 12px; }
+.academic-registration-course-list {
+  display: grid;
+  gap: 8px;
+  max-height: 420px;
+  overflow: auto;
+}
+.academic-registration-course-option {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 10px;
+  align-items: start;
+  padding: 8px 10px;
+  border: 1px solid var(--border-color, #333);
+  border-radius: var(--radius-sm);
+}
+.academic-registration-course-checkbox { margin-top: 4px; }
+
+@media (max-width: 640px) {
+  .academic-programme-heading { margin-left: 0; min-width: 0; }
+  .academic-programme-course-row { align-items: flex-start; }
+  .academic-programme-course-actions { flex-shrink: 0; }
+}
+
+
+/* Academic calendar and session forms */
+.academic-form-toggle-row {
+  margin-bottom: var(--space-4);
+}
+
+
+/* Programme list – compact Manage Courses action */
+.academic-programme-manage-button {
+  min-height: 30px;
+  font-size: 12px;
+  padding: 0 10px;
+}
+
+
+/* =========================================================
+   Phase 3 — Academic Management visual refinement
+   Shared semantic tokens only; preserve existing workflows.
+   ========================================================= */
+
+/* Module listing pages: sessions, programmes, subjects, sections,
+   calendar, electives, workload, lessons and syllabi. */
+.institution-directory-toolbar,
+.academic-registration-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: color-mix(in srgb, var(--surface) 90%, var(--background));
+}
+
+.institution-directory-toolbar .search-input,
+.academic-registration-toolbar .search-input {
+  min-height: 42px;
+  border-color: var(--border);
+  background: var(--card);
+}
+
+.institution-directory-toolbar .filter-select,
+.academic-registration-toolbar .filter-select,
+.academic-registration-toolbar select {
+  min-height: 42px;
+}
+
+.institution-form-alert,
+.institution-form-alert {
+  border-color: var(--danger-border);
+  border-radius: var(--radius-sm);
+  background: var(--danger-bg);
+  color: var(--danger-text);
+}
+
+.institution-avatar,
+.institution-avatar {
+  border: 1px solid color-mix(in srgb, var(--border-accent) 34%, transparent);
+  background: var(--brand-teal-light);
+  color: var(--text-accent);
+}
+
+.institution-name-cell strong {
+  color: var(--text-primary);
+  font-weight: var(--font-weight-semibold);
+}
+
+.institution-name-cell .institution-mono,
+.institution-mono {
+  color: var(--text-muted);
+}
+
+.institution-icon-button {
+  border-radius: var(--radius-sm);
+  transition: background .16s ease, border-color .16s ease, color .16s ease;
+}
+
+.institution-icon-button:hover {
+  border-color: var(--border-accent);
+  background: var(--surface-accent);
+  color: var(--text-accent);
+}
+
+.institution-icon-button.danger:hover {
+  border-color: var(--danger-border);
+  background: var(--danger-bg);
+  color: var(--danger);
+}
+
+/* Reusable content panels and curriculum structures */
+.academic-programme-semester-panel,
+.academic-programme-empty-panel {
+  border-color: var(--border);
+  border-radius: var(--radius-sm);
+  background: linear-gradient(155deg, var(--card), color-mix(in srgb, var(--surface-accent) 22%, var(--card)));
+  box-shadow: var(--shadow-sm);
+}
+
+.academic-programme-course-row,
+.institution-syllabus-unit,
+.institution-elective-list li,
+.academic-registration-course-option {
+  border-color: var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface-secondary);
+  transition: border-color .16s ease, background .16s ease;
+}
+
+.academic-programme-course-row:hover,
+.institution-elective-list li:hover,
+.academic-registration-course-option:hover {
+  border-color: var(--border-accent);
+  background: var(--surface-accent);
+}
+
+.academic-programme-course-row strong,
+.institution-syllabus-unit__header h4,
+.institution-syllabus-view h4 {
+  color: var(--text-primary);
+}
+
+.academic-programme-course-meta,
+.academic-programme-empty-copy,
+.academic-registration-intro,
+.institution-syllabus-view {
+  color: var(--text-secondary);
+}
+
+.academic-programme-course-actions {
+  flex-wrap: wrap;
+}
+
+.academic-programme-manage-button {
+  border-radius: var(--radius-sm);
+}
+
+.institution-syllabus-units__header {
+  gap: var(--space-3);
+}
+
+.institution-syllabus-unit {
+  padding: var(--space-4);
+}
+
+.institution-syllabus-view pre {
+  overflow-x: auto;
+  border-color: var(--border);
+  background: var(--surface-secondary);
+  color: var(--text-primary);
+  line-height: var(--line-height-relaxed);
+}
+
+.institution-mini-table {
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+
+.institution-mini-table th {
+  background: var(--surface-secondary);
+  color: var(--text-muted);
+  font-weight: var(--font-weight-semibold);
+}
+
+.institution-mini-table td {
+  color: var(--text-primary);
+}
+
+.institution-mini-table tbody tr:hover {
+  background: var(--surface-accent);
+}
+
+/* Course registration selection workspace */
+.academic-registration-course-list {
+  padding: 3px;
+  scrollbar-color: var(--border-strong) transparent;
+}
+
+.academic-registration-course-option {
+  padding: 12px 14px;
+  color: var(--text-primary);
+  line-height: var(--line-height-normal);
+}
+
+.academic-registration-course-option:focus-within {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--brand-teal) 14%, transparent);
+}
+
+.academic-registration-course-checkbox {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--brand-teal);
+}
+
+.academic-registration-course-option input[type="checkbox"] {
+  accent-color: var(--brand-teal);
+}
+
+/* Academic period and status controls */
+.academic-form-toggle-row {
+  border-color: var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface-secondary);
+}
+
+.academic-form-toggle-row:focus-within {
+  border-color: var(--border-accent);
+}
+
+@media (max-width: 720px) {
+  .institution-directory-toolbar,
+  .academic-registration-toolbar {
+    align-items: stretch;
+    padding: 10px;
+  }
+
+  .institution-directory-toolbar > *,
+  .academic-registration-toolbar > * {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .institution-directory-toolbar .search-input,
+  .academic-registration-toolbar .search-input {
+    flex: 1 1 100%;
+  }
+
+  .academic-programme-course-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .academic-programme-course-actions {
+    justify-content: flex-start;
+  }
+
+  .institution-elective-attach {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .institution-elective-attach .filter-select {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .academic-programme-course-row,
+  .institution-elective-list li,
+  .academic-registration-course-option,
+  .institution-icon-button {
+    transition: none;
+  }
+}
+
+
+/* Full-page syllabus viewer and editor */
+.academic-syllabus-page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-width: 0;
+  color: var(--text-primary);
+}
+
+.academic-syllabus-page__toolbar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+
+.academic-syllabus-page__toolbar > div:first-of-type {
+  flex: 1 1 280px;
+}
+
+.academic-syllabus-page__toolbar h1 {
+  margin: 0;
+  color: var(--text-primary);
+  font-size: 1.35rem;
+}
+
+.academic-syllabus-page__toolbar p {
+  margin: 5px 0 0;
+  color: var(--text-secondary);
+}
+
+.academic-syllabus-metadata {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+}
+
+.academic-syllabus-editor-layout {
+  display: grid;
+  grid-template-columns: minmax(210px, 260px) minmax(0, 1fr);
+  min-height: 600px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  background: var(--surface);
+}
+
+.academic-syllabus-unit-nav {
+  padding: var(--space-3);
+  border-right: 1px solid var(--border);
+  background: var(--surface-secondary);
+}
+
+.academic-syllabus-unit-nav__header,
+.academic-syllabus-unit-workspace__heading,
+.academic-syllabus-content-field__heading,
+.academic-syllabus-editor-footer,
+.academic-syllabus-document__unit-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.academic-syllabus-unit-nav__header {
+  margin-bottom: var(--space-3);
+}
+
+.academic-syllabus-unit-nav__item {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  gap: 4px;
+  padding: 11px 12px;
+  margin-bottom: 6px;
+  text-align: left;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  color: var(--text-primary);
+  background: transparent;
+  cursor: pointer;
+}
+
+.academic-syllabus-unit-nav__item small {
+  color: var(--text-secondary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.academic-syllabus-unit-nav__item:hover,
+.academic-syllabus-unit-nav__item.is-active {
+  border-color: var(--border-accent);
+  background: var(--surface);
+}
+
+.academic-syllabus-unit-nav__item.is-active {
+  box-shadow: inset 3px 0 var(--brand-teal);
+}
+
+.academic-syllabus-unit-workspace {
+  min-width: 0;
+  padding: var(--space-5);
+}
+
+.academic-syllabus-unit-workspace__heading {
+  margin-bottom: var(--space-4);
+  flex-wrap: wrap;
+}
+
+.academic-syllabus-unit-workspace__heading h2 {
+  margin: 3px 0 0;
+}
+
+.academic-syllabus-eyebrow {
+  color: var(--text-muted);
+  font-size: 0.72rem;
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: .08em;
+}
+
+.academic-syllabus-unit-actions,
+.academic-syllabus-viewer-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.academic-syllabus-unit-fields {
+  display: grid;
+  grid-template-columns: minmax(100px, .7fr) minmax(180px, 2fr) minmax(110px, .7fr);
+  gap: var(--space-3);
+  margin-bottom: var(--space-5);
+}
+
+.academic-syllabus-content-field {
+  margin-top: var(--space-5);
+}
+
+.academic-syllabus-content-field__heading {
+  align-items: flex-start;
+  margin-bottom: var(--space-2);
+}
+
+.academic-syllabus-content-field__heading h3 {
+  margin: 0;
+}
+
+.academic-syllabus-content-field__heading p {
+  margin: 4px 0 0;
+  color: var(--text-secondary);
+  font-size: .85rem;
+}
+
+.academic-syllabus-markdown-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px;
+  margin-bottom: 6px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface-secondary);
+}
+
+.academic-syllabus-markdown-toolbar button {
+  display: inline-grid;
+  place-items: center;
+  width: 32px;
+  height: 30px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  color: var(--text-primary);
+  background: transparent;
+  cursor: pointer;
+}
+
+.academic-syllabus-markdown-toolbar button:hover {
+  border-color: var(--border);
+  background: var(--surface);
+}
+
+.academic-syllabus-markdown-preview {
+  padding: var(--space-3);
+  margin-top: var(--space-2);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--text-primary);
+  background: var(--surface-secondary);
+  font: inherit;
+  line-height: var(--line-height-relaxed);
+}
+
+.academic-syllabus-editor-footer {
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--border);
+}
+
+.academic-syllabus-editor-footer span {
+  color: var(--text-secondary);
+  font-size: .875rem;
+}
+
+.academic-syllabus-document {
+  max-width: 1000px;
+  width: 100%;
+  margin: 0 auto;
+  padding: clamp(20px, 4vw, 48px);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+}
+
+.academic-syllabus-document__header {
+  padding-bottom: var(--space-5);
+  border-bottom: 2px solid var(--border);
+}
+
+.academic-syllabus-document__brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: var(--space-4);
+  color: var(--text-secondary);
+  font-size: .75rem;
+  font-weight: var(--font-weight-bold);
+  letter-spacing: .12em;
+}
+
+.academic-syllabus-document__header h1 {
+  margin: var(--space-3) 0 5px;
+  font-size: clamp(1.5rem, 3vw, 2.2rem);
+  line-height: 1.2;
+}
+
+.academic-syllabus-document__subject {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 1.05rem;
+}
+
+.academic-syllabus-document__meta {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-3);
+  margin-top: var(--space-5);
+}
+
+.academic-syllabus-document__meta span {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  color: var(--text-primary);
+  overflow-wrap: anywhere;
+}
+
+.academic-syllabus-document__meta strong {
+  color: var(--text-muted);
+  font-size: .75rem;
+  font-weight: var(--font-weight-semibold);
+}
+
+.academic-syllabus-document__dates {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  margin-top: var(--space-4);
+  color: var(--text-secondary);
+  font-size: .85rem;
+}
+
+.academic-syllabus-document__dates span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.academic-syllabus-document__contents {
+  padding-top: var(--space-5);
+}
+
+.academic-syllabus-document__contents > h2 {
+  margin: 0 0 var(--space-4);
+}
+
+.academic-syllabus-document__unit {
+  padding: var(--space-4) 0;
+  border-bottom: 1px solid var(--border);
+  break-inside: avoid;
+}
+
+.academic-syllabus-document__unit-heading {
+  align-items: flex-start;
+}
+
+.academic-syllabus-document__unit-heading span {
+  color: var(--text-muted);
+  font-size: .7rem;
+  font-weight: var(--font-weight-bold);
+  letter-spacing: .1em;
+}
+
+.academic-syllabus-document__unit-heading h3 {
+  margin: 4px 0 0;
+}
+
+.academic-syllabus-document__unit-heading > strong {
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+.academic-syllabus-document__text {
+  margin-top: var(--space-3);
+}
+
+.academic-syllabus-document__text h4 {
+  margin: 0 0 6px;
+  color: var(--text-secondary);
+  font-size: .85rem;
+}
+
+.academic-syllabus-document__text pre {
+  margin: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  color: var(--text-primary);
+  font: inherit;
+  line-height: var(--line-height-relaxed);
+}
+
+.academic-syllabus-document__footer {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding-top: var(--space-4);
+  margin-top: var(--space-5);
+  border-top: 1px solid var(--border);
+  color: var(--text-muted);
+  font-size: .75rem;
+}
+
+@media (max-width: 900px) {
+  .academic-syllabus-metadata,
+  .academic-syllabus-document__meta {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 680px) {
+  .academic-syllabus-editor-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .academic-syllabus-unit-nav {
+    border-right: 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .academic-syllabus-unit-nav__item {
+    display: inline-flex;
+    width: calc(50% - 5px);
+    vertical-align: top;
+  }
+
+  .academic-syllabus-unit-fields,
+  .academic-syllabus-metadata,
+  .academic-syllabus-document__meta {
+    grid-template-columns: 1fr;
+  }
+
+  .academic-syllabus-unit-workspace {
+    padding: var(--space-3);
+  }
+
+  .academic-syllabus-page__toolbar {
+    align-items: flex-start;
+  }
+
+  .academic-syllabus-document__footer {
+    flex-direction: column;
+  }
+}
+
+@media print {
+  @page { margin: 16mm; }
+  body { background: #fff !important; }
+  .academic-syllabus-no-print,
+  .institution-sidebar,
+  .institution-header,
+  .institution-topbar,
+  .institution-directory-toolbar {
+    display: none !important;
+  }
+  .academic-syllabus-page { display: block; }
+  .academic-syllabus-document {
+    max-width: none;
+    border: 0;
+    border-radius: 0;
+    padding: 0;
+    margin: 0;
+    color: #000;
+    background: #fff;
+  }
+  .academic-syllabus-document__unit { break-inside: avoid; }
+}
+
+/* Programme course structure — screen and print/PDF layout */
+.course-structure-page { display: grid; gap: var(--space-4); }
+.course-structure-filter-group { display: grid; gap: 4px; min-width: 150px; }
+.course-structure-filter-group label { color: var(--text-secondary); font-size: var(--font-size-xs); }
+.course-structure-print-root {
+  background: #fff;
+  color: #172033;
+  border: 1px solid #d6dbe3;
+  border-radius: var(--radius-sm);
+  padding: 28px;
+  overflow-x: auto;
+}
+.course-structure-document-header {
+  text-align: center;
+  border-bottom: 2px solid #243247;
+  padding-bottom: 14px;
+  margin-bottom: 20px;
+}
+.course-structure-institution { font-size: 20px; font-weight: 750; letter-spacing: .02em; }
+.course-structure-document-title { margin-top: 8px; font-size: 15px; font-weight: 800; letter-spacing: .08em; }
+.course-structure-programme-name { margin-top: 6px; font-size: 17px; font-weight: 700; }
+.course-structure-programme-meta,
+.course-structure-curriculum-meta {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  margin-top: 8px;
+  font-size: 11px;
+}
+.course-structure-semester { margin: 18px 0 22px; break-inside: avoid; page-break-inside: avoid; }
+.course-structure-semester h2 {
+  margin: 0;
+  padding: 7px 9px;
+  background: #e9edf3;
+  border: 1px solid #9aa6b6;
+  border-bottom: 0;
+  color: #172033;
+  font-size: 13px;
+}
+.course-structure-table { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 10px; }
+.course-structure-table th,
+.course-structure-table td { border: 1px solid #8793a3; padding: 6px 5px; text-align: center; vertical-align: middle; overflow-wrap: anywhere; }
+.course-structure-table thead th { background: #f1f3f6; font-weight: 750; }
+.course-structure-table tbody td:nth-child(3) { text-align: left; }
+.course-structure-table tbody td small { display: block; margin-top: 2px; color: #586477; font-size: 8px; }
+.course-structure-table tfoot th { background: #edf0f4; font-weight: 750; }
+.course-structure-course-type { width: 9%; }
+.course-structure-course-code { width: 10%; }
+.course-structure-course-name { width: 25%; }
+.course-structure-code-cell { font-weight: 650; }
+.course-structure-summary { display: flex; flex-wrap: wrap; gap: 12px 28px; border: 1px solid #8793a3; padding: 10px; font-size: 11px; }
+.course-structure-summary strong { margin-right: auto; }
+.course-structure-legend { margin-top: 14px; font-size: 9px; line-height: 1.5; color: #344054; }
+
+@page course-structure { size: A4 landscape; margin: 10mm; }
+@media print {
+  html, body { background: #fff !important; margin: 0 !important; padding: 0 !important; }
+  body.course-structure-printing * { visibility: hidden !important; }
+  body.course-structure-printing .course-structure-print-root,
+  .course-structure-print-root * { visibility: visible !important; }
+  .course-structure-print-root {
+    page: course-structure;
+    position: absolute !important;
+    inset: 0 auto auto 0 !important;
+    width: 100% !important;
+    max-width: none !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    overflow: visible !important;
+    color: #000 !important;
+    background: #fff !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .course-structure-toolbar,
+  .course-structure-page > :not(.course-structure-print-root) { display: none !important; }
+  .course-structure-document-header { margin-bottom: 12px; }
+  .course-structure-semester { break-inside: avoid; page-break-inside: avoid; margin: 12px 0 16px; }
+  .course-structure-table { font-size: 9px; }
+  .course-structure-table th, .course-structure-table td { padding: 4px 3px; }
+  .course-structure-semester h2,
+  .course-structure-table thead th,
+  .course-structure-table tfoot th { background: #e9edf3 !important; }
+}
+
+.course-structure-row-actions { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+
+
+/* =========================================================
+   Programme list actions — accessible high-contrast colours
+   ========================================================= */
+
+.academic-programme-manage-button {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 38px;
+  padding: 8px 12px !important;
+  border: 1px solid transparent !important;
+  border-radius: var(--radius-sm) !important;
+  color: #ffffff !important;
+  font-size: 12px;
+  font-weight: 650;
+  line-height: 1.3;
+  white-space: nowrap;
+  text-decoration: none;
+  opacity: 1 !important;
+  cursor: pointer;
+  transition: background-color 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
+}
+
+/* Admissions — blue */
+.academic-programme-manage-button--intake {
+  background: #1d4ed8 !important;
+  border-color: #1d4ed8 !important;
+  color: #ffffff !important;
+}
+.academic-programme-manage-button--intake:hover:not(:disabled) {
+  background: #1e40af !important;
+  border-color: #1e40af !important;
+}
+
+/* Academic subjects — teal */
+.academic-programme-manage-button--subjects {
+  background: #0f766e !important;
+  border-color: #0f766e !important;
+  color: #ffffff !important;
+}
+.academic-programme-manage-button--subjects:hover:not(:disabled) {
+  background: #115e59 !important;
+  border-color: #115e59 !important;
+}
+
+/* Printed curriculum — purple */
+.academic-programme-manage-button--print {
+  background: #6d28d9 !important;
+  border-color: #6d28d9 !important;
+  color: #ffffff !important;
+}
+.academic-programme-manage-button--print:hover:not(:disabled) {
+  background: #5b21b6 !important;
+  border-color: #5b21b6 !important;
+}
+
+.academic-programme-manage-button:focus-visible,
+.institution-icon-button:focus-visible {
+  outline: 3px solid #f59e0b;
+  outline-offset: 2px;
+}
+
+/* Programme row icon actions */
+.institution-icon-button {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 1px solid #93c5fd !important;
+  border-radius: var(--radius-sm) !important;
+  background: #dbeafe !important;
+  color: #1d4ed8 !important;
+  opacity: 1 !important;
+  cursor: pointer;
+  transition: background-color 0.18s ease, border-color 0.18s ease;
+}
+.institution-icon-button:hover:not(:disabled) {
+  border-color: #60a5fa !important;
+  background: #bfdbfe !important;
+  color: #1e40af !important;
+}
+.institution-icon-button.danger {
+  border-color: #fca5a5 !important;
+  background: #fee2e2 !important;
+  color: #b91c1c !important;
+}
+.institution-icon-button.danger:hover:not(:disabled) {
+  border-color: #f87171 !important;
+  background: #fecaca !important;
+  color: #991b1b !important;
+}
+.institution-icon-button:disabled,
+.academic-programme-manage-button:disabled {
+  opacity: 0.55 !important;
+  cursor: not-allowed;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .academic-programme-manage-button,
+  .institution-icon-button {
+    transition: none;
+  }
+}
+
+
+/* Programme directory — clear department ownership label */
+.academic-programme-department {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  line-height: 1.4;
+}
+
+.academic-programme-department strong {
+  color: var(--text-primary);
+  font-weight: var(--font-weight-medium);
+}
+
+.academic-programme-department small {
+  color: var(--text-muted);
+  font-size: var(--font-size-xs);
+}
+
+
+/* Elective Group dialog — consistent, evenly spaced form layout */
+.academic-elective-form {
+  display: grid;
+  gap: 22px;
+  width: 100%;
+}
+.academic-elective-form-grid {
+  display: grid;
+  align-items: start;
+  gap: 20px 24px;
+  min-width: 0;
+}
+.academic-elective-form-grid--two {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.academic-elective-form-grid--three {
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr) minmax(0, 1.15fr);
+}
+.academic-elective-form .form-group {
+  min-width: 0;
+  margin: 0;
+}
+.academic-elective-form .form-group > label {
+  display: block;
+  margin-bottom: 9px;
+  line-height: 1.35;
+}
+.academic-elective-form .filter-select,
+.academic-elective-form input {
+  width: 100%;
+  min-width: 0;
+  min-height: 48px;
+  box-sizing: border-box;
+}
+.academic-elective-curriculum-note {
+  margin: 0;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface-secondary);
+}
+
+/* Programme actions — subtle outline treatment with readable accent text */
+.academic-programme-manage-button {
+  width: 100%;
+  min-width: 176px;
+  min-height: 42px;
+  padding: 9px 12px !important;
+  border-width: 1.5px !important;
+  border-style: solid !important;
+  background: color-mix(in srgb, currentColor 5%, var(--card)) !important;
+  font-size: 12px;
+  font-weight: 650;
+  white-space: nowrap;
+  box-shadow: none !important;
+}
+.academic-programme-manage-button--intake {
+  color: color-mix(in srgb, #2563eb 78%, var(--text-primary)) !important;
+  border-color: color-mix(in srgb, #2563eb 58%, var(--border)) !important;
+}
+.academic-programme-manage-button--intake:hover:not(:disabled) {
+  background: color-mix(in srgb, #2563eb 10%, var(--card)) !important;
+}
+.academic-programme-manage-button--subjects {
+  color: color-mix(in srgb, #0f8b83 82%, var(--text-primary)) !important;
+  border-color: color-mix(in srgb, #0f8b83 58%, var(--border)) !important;
+}
+.academic-programme-manage-button--subjects:hover:not(:disabled) {
+  background: color-mix(in srgb, #0f8b83 10%, var(--card)) !important;
+}
+.academic-programme-manage-button--print {
+  color: color-mix(in srgb, #7c3aed 82%, var(--text-primary)) !important;
+  border-color: color-mix(in srgb, #7c3aed 62%, var(--border)) !important;
+}
+.academic-programme-manage-button--print:hover:not(:disabled) {
+  background: color-mix(in srgb, #7c3aed 10%, var(--card)) !important;
+}
+@media (max-width: 720px) {
+  .academic-elective-form-grid--three { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 560px) {
+  .academic-elective-form-grid--two,
+  .academic-elective-form-grid--three { grid-template-columns: minmax(0, 1fr); }
+  .academic-elective-form { gap: 18px; }
+}

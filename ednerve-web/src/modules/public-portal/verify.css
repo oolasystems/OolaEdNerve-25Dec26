@@ -1,0 +1,157 @@
+.verify-page {
+  min-height: 100vh;
+  padding: 32px 16px;
+  background: linear-gradient(180deg, var(--background, #f7f8fa) 0%, var(--surface-secondary, #eef1f6) 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.verify-card {
+  width: 100%;
+  max-width: 760px;
+  background: var(--surface, #ffffff);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 28px;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.07);
+}
+
+.verify-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border-bottom: 2px solid var(--border);
+  padding-bottom: 16px;
+  margin-bottom: 16px;
+}
+
+.verify-school {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+  font-size: 15px;
+  color: var(--text-accent, #0f766e);
+}
+
+.verify-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: var(--radius-sm);
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: 0.07em;
+}
+
+.verify-badge-good { background: #d1fae5; color: #065f46; }
+.verify-badge-bad  { background: #fee2e2; color: #7f1d1d; }
+.verify-badge-neutral { background: #e5e7eb; color: #374151; }
+
+.verify-card h1 {
+  margin: 0 0 2px;
+  font-size: 22px;
+  letter-spacing: -0.01em;
+}
+
+.verify-number {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 14px;
+  margin: 0 0 18px;
+  color: var(--text-muted);
+}
+
+.verify-dl {
+  display: grid;
+  grid-template-columns: 180px 1fr;
+  gap: 8px 16px;
+  font-size: 14px;
+  margin: 0;
+}
+
+.verify-dl dt { color: var(--text-muted); text-transform: uppercase; font-size: 11px; letter-spacing: 0.06em; align-self: center; }
+.verify-dl dd { margin: 0; }
+
+.verify-results h2 { font-size: 15px; margin: 20px 0 8px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted); }
+
+.verify-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.verify-table th, .verify-table td { border-bottom: 1px solid var(--border); padding: 8px 6px; text-align: left; }
+.verify-table th { color: var(--text-muted); font-size: 11px; text-transform: uppercase; }
+
+.verify-sig { margin-top: 16px; padding: 10px 12px; background: var(--surface-secondary); border-radius: var(--radius-sm); font-size: 12px; color: var(--text-secondary); }
+
+.verify-revoked { margin-top: 8px; padding: 14px; border-radius: var(--radius-sm); background: #fee2e2; color: #7f1d1d; }
+
+.verify-footer { font-size: 12px; color: var(--text-muted); }
+.verify-footer a { color: var(--text-accent, #0f766e); text-decoration: none; }
+
+.verify-spin { animation: verify-spin 2s linear infinite; color: var(--text-accent, #0f766e); }
+@keyframes verify-spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+@media (max-width: 640px) {
+  .verify-dl { grid-template-columns: 1fr; }
+}
+
+
+
+/* Phase 4 — Public credential verification theme compatibility */
+.verify-page {
+  background:
+    radial-gradient(ellipse at 50% 0%, color-mix(in srgb, var(--brand-teal) 9%, transparent), transparent 54%),
+    var(--background);
+}
+.verify-card {
+  border-color: var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--card);
+  color: var(--text-primary);
+  box-shadow: var(--shadow-md);
+}
+.verify-header { border-bottom-color: var(--border); }
+.verify-school { color: var(--text-accent); }
+.verify-card h1 { color: var(--text-primary); }
+.verify-number,
+.verify-dl dt,
+.verify-results h2,
+.verify-table th,
+.verify-footer { color: var(--text-muted); }
+.verify-dl dd { color: var(--text-primary); }
+.verify-table th,
+.verify-table td { border-bottom-color: var(--border); }
+.verify-table td { color: var(--text-primary); }
+.verify-sig {
+  background: var(--surface-secondary);
+  color: var(--text-secondary);
+}
+.verify-badge-good { background: var(--success-bg); color: var(--success-strong); }
+.verify-badge-bad { background: var(--danger-bg); color: var(--danger); }
+.verify-badge-neutral { background: var(--surface-tertiary); color: var(--text-secondary); }
+.verify-revoked {
+  border: 1px solid var(--danger-border);
+  background: var(--danger-bg);
+  color: var(--danger);
+}
+.verify-footer a,
+.verify-spin { color: var(--text-accent); }
+
+/* Public credential verification readability and responsive polish. */
+.verify-card { line-height: 1.55; }
+.verify-school { color: var(--text-primary, #172033); }
+.verify-dl dt { font-weight: 700; }
+.verify-dl dd { overflow-wrap: anywhere; }
+.verify-table th,
+.verify-table td { padding: 11px 9px; }
+.verify-footer { text-align: center; }
+@media (max-width: 640px) {
+  .verify-page { padding: 20px 12px; }
+  .verify-card { padding: 20px 16px; }
+  .verify-header { align-items: flex-start; flex-direction: column; }
+  .verify-badge { align-self: flex-start; }
+  .verify-dl { grid-template-columns: minmax(0, 1fr); gap: 3px; }
+  .verify-dl dd { margin-bottom: 10px; }
+  .verify-table { display: block; overflow-x: auto; white-space: nowrap; }
+}
