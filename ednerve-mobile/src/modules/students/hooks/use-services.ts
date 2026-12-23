@@ -1,7 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 
 import { queryKeys } from "@/lib/query";
-import { studentApi } from "@/services/student-service";
+import { studentApi } from "@/modules/students/services/student-service";
 
 export function useServices() {
   return useQuery({

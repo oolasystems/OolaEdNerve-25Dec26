@@ -4,7 +4,7 @@ import { Printer, ArrowLeft, Eye, EyeOff } from "lucide-react";
 import { useQuery } from "@tanstack/react-query";
 import { useState, useCallback } from "react";
 
-import { questionBankService } from "../question-bank-api";
+import { questionBankService } from "../../../shared/services/question-bank-service";
 
 import { Button, Spinner } from "../../../shared/ui";
 

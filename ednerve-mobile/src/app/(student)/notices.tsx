@@ -1,7 +1,7 @@
 import React from "react";
 import { View } from "react-native";
 
-import StudentPage from "@/components/student/student-page";
+import StudentPage from "@/modules/students/components/student-page";
 import { AppText } from "@/components/ui/app-text";
 import {
   Card,
@@ -13,8 +13,8 @@ import {
   StudentLoading,
   formatDate,
   formatDateTime,
-} from "@/components/student/student-ui";
-import { useServices } from "@/hooks/use-services";
+} from "@/modules/students/components/student-ui";
+import { useServices } from "@/modules/students/hooks/use-services";
 import { useAppColors } from "@/hooks/use-app-colors";
 import { getApiErrorMessage } from "@/lib/api-error";
 

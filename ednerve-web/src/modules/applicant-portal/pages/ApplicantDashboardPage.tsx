@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState } from "react";
 import { ArrowRight, ClipboardList, FilePlus2, FileText, RefreshCw, UserRound } from "lucide-react";
 import { Link } from "react-router-dom";
 import { useApplicantAuth } from "../auth-context";
-import { applicantApi, type ApplicantApplication } from "../api";
+import { applicantApi, type ApplicantApplication } from "../../../shared/services/applicant-portal-service";
 import { getApplicantApiError } from "../api-error";
 import { Alert, Button, Card, LoadingState } from "../../../shared/ui";
 

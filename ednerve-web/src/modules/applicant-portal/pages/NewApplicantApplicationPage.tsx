@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { CheckCircle2, Circle, FilePlus2, Search } from "lucide-react";
-import { applicantApi, type AdmissionIntakeOption } from "../api";
+import { applicantApi, type AdmissionIntakeOption } from "../../../shared/services/applicant-portal-service";
 import { getApplicantApiError } from "../api-error";
 import { Alert, Button, Card, LoadingState } from "../../../shared/ui";
 

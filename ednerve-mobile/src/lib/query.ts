@@ -65,6 +65,8 @@ export const queryKeys = {
     examinations: ["student", "examinations"] as const,
     hallTicket: (examId: number) => ["student", "hall-ticket", examId] as const,
     finance: ["student", "finance"] as const,
+    revaluations: ["student", "revaluations"] as const,
+    paymentOrder: (id: number) => ["student", "payment-order", id] as const,
     services: ["student", "services"] as const,
     leave: ["student", "leave"] as const,
   },
@@ -72,7 +74,28 @@ export const queryKeys = {
     list: ["notifications", "list"] as const,
     notificationsList: (status: string, q: string) => ["notifications", "list", status, q] as const,
     preferences: ["notifications", "preferences"] as const,
+    preferencesSave: ["notifications", "preferences", "save"] as const,
   },
+  applicant: {
+    profile: ["applicant", "profile"] as const,
+    intakes: ["applicant", "intakes"] as const,
+    applications: ["applicant", "applications"] as const,
+    application: (id: number) => ["applicant", "applications", id] as const,
+    form: (id: number) => ["applicant", "form", id] as const,
+    offers: ["applicant", "offers"] as const,
+    qualifications: (id: number) => ["applicant", "applications", id, "qualifications"] as const,
+    entranceExams: (id: number) => ["applicant", "applications", id, "entrance-exams"] as const,
+  },
+  institution: {
+    profile: ["institution", "profile"] as const,
+    users: ["institution", "users"] as const,
+    user: (id: number) => ["institution", "users", id] as const,
+roles: ["institution", "roles"] as const,
+    assignments: ["institution", "assignments"] as const,
+    dashboard: ["institution", "dashboard"] as const,
+    mfa: ["institution", "mfa"] as const,
+    mfaTokens: ["institution", "mfa-tokens"] as const,
+  } as const,
 } as const;
 
 export function resetQueryClient(): void {

@@ -28,7 +28,75 @@ export const STUDENT_ROUTES = [
   "/subject-registration",
 ] as const;
 
+export const INSTITUTION_ROUTES = [
+  "/dashboard",
+  "/institution/profile",
+  "/institution/security",
+  "/academics/units",
+  "/academics/sessions",
+  "/academics/calendar",
+  "/academics/subjects",
+  "/academics/programmes",
+  "/academics/syllabi",
+  "/academics/elective-groups",
+  "/academics/sections",
+  "/academics/subject-registrations",
+  "/academics/faculty-workload",
+  "/academics/lesson-plans",
+  "/finance/structures",
+  "/finance/ledger",
+  "/finance/receipts",
+  "/finance/accounting",
+  "/finance/budgets",
+  "/finance/procurement",
+  "/finance/inventory",
+  "/finance/gst",
+  "/users",
+  "/users/students",
+  "/users/mentoring",
+  "/access/roles",
+  "/access/assignments",
+  "/access/security",
+  "/admissions/overview",
+  "/admissions/intakes",
+  "/admissions/applications",
+  "/admissions/merit",
+  "/examinations",
+  "/examinations/schemes",
+  "/examinations/ordinances",
+  "/examinations/bank",
+  "/examinations/paper-templates",
+  "/examinations/papers",
+  "/examinations/duty-roster",
+  "/examinations/my-duties",
+  "/examinations/hall-tickets",
+  "/examinations/marks",
+  "/examinations/results",
+  "/examinations/credentials",
+  "/notifications",
+  "/notifications/preferences",
+  "/notifications/templates",
+  "/notifications/deliveries",
+] as const;
+
+export const PLATFORM_ROUTES = [
+  "/platform/dashboard",
+  "/platform/institutions",
+  "/platform/users",
+  "/platform/security",
+  "/platform/notifications",
+  "/platform/access/permissions",
+  "/platform/access/roles",
+  "/platform/access/assignments",
+  "/platform/configuration/academic",
+  "/platform/configuration/system",
+  "/platform/administration/audit-logs",
+  "/platform/administration/system-health",
+] as const;
+
 export type StudentRoute = (typeof STUDENT_ROUTES)[number];
+export type InstitutionRoute = (typeof INSTITUTION_ROUTES)[number];
+export type PlatformRoute = (typeof PLATFORM_ROUTES)[number];
 
 function normalizeRoute(pathname: string): string {
   return pathname.replace(/\/+$/, "") || "/";
@@ -38,6 +106,24 @@ export function isStudentRoute(pathname: string): boolean {
   const normalized = normalizeRoute(pathname);
 
   return (STUDENT_ROUTES as readonly string[]).some(
+    (route) =>
+      normalized === route || normalized.startsWith(`${route}/`),
+  );
+}
+
+export function isInstitutionRoute(pathname: string): boolean {
+  const normalized = normalizeRoute(pathname);
+
+  return (INSTITUTION_ROUTES as readonly string[]).some(
+    (route) =>
+      normalized === route || normalized.startsWith(`${route}/`),
+  );
+}
+
+export function isPlatformRoute(pathname: string): boolean {
+  const normalized = normalizeRoute(pathname);
+
+  return (PLATFORM_ROUTES as readonly string[]).some(
     (route) =>
       normalized === route || normalized.startsWith(`${route}/`),
   );
@@ -61,11 +147,21 @@ export function canAccessRoute(
     return true;
   }
 
-  if (getActiveRoleCode(user) === ROLES.STUDENT) {
-    return isStudentRoute(pathname);
-  }
+  const role = getActiveRoleCode(user);
 
-  return false;
+  switch (role) {
+    case ROLES.STUDENT:
+      return isStudentRoute(pathname);
+    case ROLES.INSTITUTION_ADMIN:
+    case ROLES.DEPARTMENT_HEAD:
+    case ROLES.FACULTY:
+    case ROLES.ACCOUNTANT:
+      return isInstitutionRoute(pathname);
+    case ROLES.SUPER_ADMIN:
+      return isPlatformRoute(pathname) || isInstitutionRoute(pathname);
+    default:
+      return false;
+  }
 }
 
 export function getPostAuthRoute(
@@ -82,4 +178,21 @@ export function getPostAuthRoute(
   }
 
   return ROUTES.dashboard;
+}
+
+export function isInstitutionRole(role: RoleType | null): boolean {
+  if (!role) {
+    return false;
+  }
+
+  return [
+    ROLES.INSTITUTION_ADMIN,
+    ROLES.DEPARTMENT_HEAD,
+    ROLES.FACULTY,
+    ROLES.ACCOUNTANT,
+  ].includes(role as "institution_admin" | "department_head" | "faculty" | "accountant");
+}
+
+export function isPlatformRole(role: RoleType | null): boolean {
+  return role === ROLES.SUPER_ADMIN;
 }

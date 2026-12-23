@@ -16,6 +16,7 @@ import { IconSymbol } from "@/components/ui/icon-symbol";
 import { AppText } from "@/components/ui/app-text";
 import {
   institutionNavigation,
+  platformNavigation,
   studentNavigation,
 } from "@/config/navigation";
 import { canAccessRoute } from "@/lib/routes";
@@ -61,20 +62,32 @@ const CustomDrawer: React.FC<Props> = ({ onClose }) => {
   const role = getRoleName(user?.active_role_assignments?.[0]?.role);
   const permissions = useMemo(() => user?.permissions ?? [], [user?.permissions]);
   const permissionPayloadAvailable = Array.isArray(user?.permissions);
-  const areas = isStudent ? studentNavigation : institutionNavigation;
+  const isPlatform = role === "superadmin";
+  const areas = isStudent
+    ? studentNavigation
+    : isPlatform
+      ? platformNavigation
+      : institutionNavigation;
 
   const filteredAreas = useMemo(() => areas.map((area) => {
     if (!hasPermission(permissions, area.permissions, permissionPayloadAvailable)) return null;
     const sections = area.sections.map((section, sectionIndex) => {
-      const items = section.items.filter((item) =>
-        (!item.accountTypes?.length || item.accountTypes.includes(isStudent ? "student" : "institution")) &&
-        hasPermission(permissions, item.permissions, permissionPayloadAvailable) &&
-        (!isStudent || canAccessRoute(user, item.route))
-      );
+      const items = section.items.filter((item) => {
+        const accountType = isStudent
+          ? "student"
+          : isPlatform
+            ? "platform"
+            : "institution";
+        return (
+          (!item.accountTypes?.length || item.accountTypes.includes(accountType)) &&
+          hasPermission(permissions, item.permissions, permissionPayloadAvailable) &&
+          (!isStudent || canAccessRoute(user, item.route))
+        );
+      });
       return items.length ? { ...section, items } : null;
     }).filter((section): section is NavigationSection => section !== null);
     return sections.length ? { ...area, sections } : null;
-  }).filter((area): area is NavigationAreaConfig => area !== null), [areas, permissions, permissionPayloadAvailable, isStudent, user]);
+  }).filter((area): area is NavigationAreaConfig => area !== null), [areas, permissions, permissionPayloadAvailable, isStudent, isPlatform, user]);
 
   const routeMatches = useCallback((route: string) => {
     const normalized = normalizeRoute(route);
@@ -207,7 +220,7 @@ const CustomDrawer: React.FC<Props> = ({ onClose }) => {
 
 const styles = StyleSheet.create({
   overlay: { position: "absolute", left: 0, right: 0, flexDirection: "row", zIndex: 1000, elevation: 20 },
-  backdrop: { ...StyleSheet.absoluteFillObject, backgroundColor: "rgba(2, 12, 20, 0.48)" },
+  backdrop: { ...StyleSheet.absoluteFill, backgroundColor: "rgba(2, 12, 20, 0.48)" },
   container: { flex: 1, maxWidth: "88%", borderRightWidth: 1, elevation: 22, shadowColor: "#000", shadowOffset: { width: 3, height: 0 }, shadowOpacity: 0.25, shadowRadius: 14 },
   drawerHeader: { minHeight: 66, paddingHorizontal: 22, flexDirection: "row", alignItems: "center", justifyContent: "space-between", borderBottomWidth: StyleSheet.hairlineWidth },
   drawerTitle: { fontSize: 19, fontWeight: "800" },

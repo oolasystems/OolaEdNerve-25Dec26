@@ -88,7 +88,8 @@ export const institutionNavigation: NavigationAreaConfig[] = [
     icon: Building2,
     route: "/institution/profile",
     accountTypes: ["institution"],
-    permissions: ["institution.settings.view"],
+    // The area is a container for profile, people and access submodules.
+    // Each item remains individually permission-gated.
     defaultItemId: "institution-profile",
 
     sections: [
@@ -116,6 +117,65 @@ export const institutionNavigation: NavigationAreaConfig[] = [
             description: "Review privileged account security, sessions, MFA and audit integrity.",
             accountTypes: ["institution"],
             permissions: ["institution.settings.manage"],
+          },
+        ],
+      },
+      {
+        id: "people",
+        collapsible: true,
+        title: "PEOPLE",
+        items: [
+          {
+            id: "institution-users",
+            label: "Institution Users",
+            icon: Users,
+            route: "/institution/users",
+            description: "Manage institution user accounts, monitor account lifecycle, and review assigned roles and access coverage.",
+            accountTypes: ["institution"],
+            permissions: ["institution_users.view"],
+          },
+          {
+            id: "students",
+            label: "Students",
+            icon: GraduationCap,
+            route: "/institution/students",
+            description: "Review institution-scoped student profiles, academic history and GPA, verified documents, certificates, and enrolment status.",
+            accountTypes: ["institution"],
+            permissions: ["students.view"],
+          },
+          {
+            id: "student-mentoring",
+            label: "Student Mentoring",
+            icon: Handshake,
+            route: "/institution/mentoring",
+            description: "Manage mentor assignments, guardian contacts, mentoring follow-ups, interventions and activity reports.",
+            accountTypes: ["institution"],
+            permissions: ["mentoring.view"],
+          },
+        ],
+      },
+      {
+        id: "access",
+        collapsible: true,
+        title: "ROLES & ACCESS",
+        items: [
+          {
+            id: "access-roles",
+            label: "Role Catalogue",
+            icon: KeyRound,
+            route: "/institution/access/roles",
+            description: "Review institution roles available for assignment; platform administrators maintain the underlying role definitions.",
+            accountTypes: ["institution"],
+            permissions: ["roles.view"],
+          },
+          {
+            id: "access-assignments",
+            label: "Role Assignments",
+            icon: ClipboardList,
+            route: "/institution/access/assignments",
+            description: "Assign, review, and revoke institution-level roles for authorised staff and other institutional users.",
+            accountTypes: ["institution"],
+            permissions: ["role_assignments.view"],
           },
         ],
       },
@@ -377,112 +437,7 @@ export const institutionNavigation: NavigationAreaConfig[] = [
     ],
   },
 
-  // 6. PEOPLE
-  {
-    id: "users",
-    label: "People",
-    icon: Users,
-    route: "/institution/users",
-    accountTypes: ["institution"],
-    permissions: ["institution_users.view"],
-    defaultItemId: "institution-users",
-
-    sections: [
-      {
-        id: "users",
-        title: "PEOPLE",
-
-        items: [
-          {
-            id: "institution-users",
-            label: "Institution Users",
-            icon: Users,
-            route: "/institution/users",
-            description:
-              
-              "Manage institution user accounts, monitor account lifecycle, and review assigned roles and access coverage.",
-            accountTypes: ["institution"],
-            permissions: ["institution_users.view"],
-          },
-          {
-            id: "students",
-            label: "Students",
-            icon: GraduationCap,
-            route: "/institution/students",
-            description:
-              "Review institution-scoped student profiles, academic history and GPA, verified documents, certificates, and enrolment status.",
-            accountTypes: ["institution"],
-            permissions: ["students.view"],
-          },
-          {
-            id: "student-mentoring",
-            label: "Student Mentoring",
-            icon: Handshake,
-            route: "/institution/mentoring",
-            description:
-              "Manage mentor assignments, guardian contacts, mentoring follow-ups, interventions and activity reports.",
-            accountTypes: ["institution"],
-            permissions: ["mentoring.view"],
-          },
-        ],
-      },
-    ],
-  },
-
-  // 7. ACCESS
-  {
-    id: "access",
-    label: "Access",
-    icon: KeyRound,
-    route: "/institution/access/roles",
-    accountTypes: ["institution"],
-    // Keep the Access area visible to institution staff; each item below
-    // remains individually permission-gated.
-    defaultItemId: "access-roles",
-
-    sections: [
-      {
-        id: "access",
-        title: "ACCESS",
-
-        items: [
-          {
-            id: "access-roles",
-            label: "Role Catalogue",
-            icon: KeyRound,
-            route: "/institution/access/roles",
-            description:
-              
-              "Review institution roles available for assignment; platform administrators maintain the underlying role definitions.",
-            accountTypes: ["institution"],
-            permissions: ["roles.view"],
-          },
-          {
-            id: "access-assignments",
-            label: "Role Assignments",
-            icon: ClipboardList,
-            route: "/institution/access/assignments",
-            description:
-              
-              "Assign, review, and revoke institution-level roles for authorised staff and other institutional users.",
-            accountTypes: ["institution"],
-            permissions: ["role_assignments.view"],
-          },
-          {
-            id: "access-security",
-            label: "Security & MFA",
-            icon: ShieldCheck,
-            route: "/institution/security",
-            description:
-              "Manage your own authenticator setup, recovery codes and active sessions. Security audit tools remain restricted to institution administrators.",
-            accountTypes: ["institution"],
-            permissions: ["admissions.payments.adjust.approve"],
-          },
-        ],
-      },
-    ],
-  },
-  // 8. ADMISSIONS
+  // 6. ADMISSIONS
   {
     id: "admissions",
     label: "Admissions",
@@ -588,7 +543,7 @@ export const institutionNavigation: NavigationAreaConfig[] = [
     ],
   },
 
-  // 9. ATTENDANCE
+  // 7. ATTENDANCE
   {
     id: "attendance",
     label: "Attendance",
@@ -642,7 +597,7 @@ export const institutionNavigation: NavigationAreaConfig[] = [
     ],
   },
 
-  // 10. EXAMINATION
+  // 8. EXAMINATION
   {
     id: "examinations",
     label: "Examination",
@@ -792,6 +747,23 @@ export const institutionNavigation: NavigationAreaConfig[] = [
               "Generate student hall tickets for scheduled examinations after verifying applicable attendance and eligibility requirements.",
             accountTypes: ["institution"],
             permissions: ["examinations.view"],
+          },
+        ],
+      },
+      {
+        id: "external-examiner-management",
+        collapsible: true,
+        title: "EXTERNAL EXAMINER MANAGEMENT",
+        items: [
+          {
+            id: "external-examiner-management",
+            label: "External Examiners",
+            icon: Users,
+            route: "/institution/examinations/external-examiners",
+            description:
+              "Maintain examiner contacts, manage practical/project/viva assignments, invitations, scheduling and honorarium claims.",
+            accountTypes: ["institution"],
+            permissions: ["external_examiners.view"],
           },
         ],
       },

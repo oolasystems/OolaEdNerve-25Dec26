@@ -9,20 +9,16 @@ use Illuminate\Support\Facades\DB;
  * Synthetic merit-policy fixtures for local/staging demonstrations only.
  *
  * These values are examples of supported scoring modes, not institutional
- * regulations. The seeder is opt-in and must never be used in production.
+ * regulations. Execution requires the explicit SEED_DEMO_USERS opt-in.
  */
-class AdmissionMeritDemoSeeder extends Seeder
+class AdmissionMeritSeeder extends Seeder
 {
     private const MODES = ['qualifying_only', 'entrance_only', 'weighted', 'weighted', 'qualifying_only'];
 
     public function run(): void
     {
-        if (app()->environment('production')) {
-            throw new \RuntimeException('AdmissionMeritDemoSeeder is disabled in production.');
-        }
-
         if (!filter_var(config('seeding.seed_users', false), FILTER_VALIDATE_BOOLEAN)) {
-            $this->command?->warn('Skipped demo merit policies. Enable SEED_DEMO_USERS=true in a local/demo environment.');
+            $this->command?->warn('Skipped demo merit policies. Set SEED_DEMO_USERS=true and refresh Laravel configuration cache to enable this demo seeder.');
             return;
         }
 

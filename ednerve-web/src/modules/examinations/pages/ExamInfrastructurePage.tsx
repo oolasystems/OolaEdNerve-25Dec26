@@ -4,8 +4,8 @@ import { ListChecks, Plus, Pencil, Building2, Clock3, DoorOpen, Tag } from "luci
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
 
-import { examSetupService } from "../setup-api";
-import type { ExamCentre, ExamKind, ExamRoom, ExamSession } from "../setup-api";
+import { examSetupService } from "../../../shared/services/examination-setup-service";
+import type { ExamCentre, ExamKind, ExamRoom, ExamSession } from "../../../shared/services/examination-setup-service";
 
 import { useAuth } from "../../../contexts/AuthContext";
 import { isInstitutionAdmin } from "../../../shared/lib/rbac";

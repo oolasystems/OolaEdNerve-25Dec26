@@ -11,8 +11,8 @@ import { useState } from "react";
 import { useQuery, useQueryClient, useMutation } from "@tanstack/react-query";
 import { toast } from "sonner";
 
-import { questionBankService } from "../question-bank-api";
-import type { QuestionPaperTemplate } from "../question-bank-api";
+import { questionBankService } from "../../../shared/services/question-bank-service";
+import type { QuestionPaperTemplate } from "../../../shared/services/question-bank-service";
 
 import { useAuth } from "../../../contexts/AuthContext";
 import { isInstitutionAdmin, isExamOfficer } from "../../../shared/lib/rbac";

@@ -96,6 +96,8 @@ class PermissionSeeder extends Seeder
             ['code' => 'timetable.manage',           'name' => 'Manage timetable',          'module' => 'institution', 'description' => 'Create and edit timetable slots.'],
             ['code' => 'attendance.view',            'name' => 'View attendance',           'module' => 'institution', 'description' => 'View attendance registers and summaries.'],
             ['code' => 'attendance.mark',            'name' => 'Mark attendance',           'module' => 'institution', 'description' => 'Record attendance for assigned class periods.'],
+            ['code' => 'external_examiners.view', 'name' => 'View external examiners', 'module' => 'institution', 'description' => 'View examiner directory, assignments and claims.'],
+            ['code' => 'external_examiners.manage', 'name' => 'Manage external examiners', 'module' => 'institution', 'description' => 'Manage examiner records, invitations, assignments and claims.'],
             ['code' => 'examinations.view',          'name' => 'View examinations',         'module' => 'institution', 'description' => 'View examination schedules and results.'],
             ['code' => 'examinations.manage',        'name' => 'Manage examinations',       'module' => 'institution', 'description' => 'Create and edit examination schedules, components and hall duties.'],
             ['code' => 'examinations.record_marks',  'name' => 'Record examination marks',  'module' => 'institution', 'description' => 'Enter marks into examination components.'],
@@ -193,6 +195,8 @@ class PermissionSeeder extends Seeder
             'attendance.mark',
             'examinations.view',
             'examinations.manage',
+            'external_examiners.view',
+            'external_examiners.manage',
             'examinations.record_marks',
             'examinations.publish',
             'question_bank.view',
@@ -290,6 +294,7 @@ class PermissionSeeder extends Seeder
             'timetable.view',
             'attendance.view',
             'examinations.view',
+            'external_examiners.view',
             'notifications.view',
             'notifications.preferences.manage',
         ];
@@ -302,6 +307,8 @@ class PermissionSeeder extends Seeder
             'students.view',
             'examinations.view',
             'examinations.manage',
+            'external_examiners.view',
+            'external_examiners.manage',
             'examinations.record_marks',
             'examinations.publish',
             'question_bank.view',
@@ -316,6 +323,7 @@ class PermissionSeeder extends Seeder
     {
         return [
             'finance.view',
+            'external_examiners.view',
             'finance.record_payments',
             'finance.accounting.view',
             'finance.accounting.manage',

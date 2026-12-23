@@ -4,8 +4,8 @@ import { Layers3, Plus, Trash2, X } from "lucide-react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
 
-import { examSetupService } from "../setup-api";
-import type { AssessmentScheme, SchemeComponent } from "../setup-api";
+import { examSetupService } from "../../../shared/services/examination-setup-service";
+import type { AssessmentScheme, SchemeComponent } from "../../../shared/services/examination-setup-service";
 import { examinationService } from "../../../shared/services/examination-service";
 import type { Programme, Subject } from "../../../shared/types/academic";
 

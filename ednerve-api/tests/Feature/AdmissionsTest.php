@@ -654,6 +654,78 @@ class AdmissionsTest extends TestCase
         $this->assertDatabaseMissing('student_profiles', ['application_number' => $application->application_number]);
     }
 
+    public function test_admitting_verified_applicant_reuses_legacy_profile_and_sends_activation_email(): void
+    {
+        Notification::fake();
+
+        $admin = $this->makeInstitutionUser('admin.legacy-profile@test', $this->institutionA);
+        $intake = $this->openIntake($this->institutionA, $this->programme, $this->session);
+        $email = 'same.verified.applicant@test';
+
+        $applicant = AdmissionApplicant::create([
+            'institution_id' => $this->institutionA->id,
+            'full_name' => 'Same Verified Applicant',
+            'email' => $email,
+            'normalized_email' => $email,
+            'email_verified_at' => now(),
+            'mobile' => '9876543210',
+            'password' => Hash::make(self::PASSWORD),
+            'status' => 'active',
+        ]);
+
+        $user = User::create([
+            'account_type' => 'institution',
+            'institution_id' => $this->institutionA->id,
+            'name' => 'Same Verified Applicant',
+            'email' => $email,
+            'password' => Hash::make(self::PASSWORD),
+            'status' => 'pending_activation',
+        ]);
+
+        // Legacy profile has no application number, but its institution-scoped
+        // ERP user email exactly matches the applicant's verified email.
+        $profile = StudentProfile::create([
+            'institution_id' => $this->institutionA->id,
+            'user_id' => $user->id,
+            'application_number' => null,
+            'programme_id' => $this->programme->id,
+            'academic_session_id' => $this->session->id,
+            'enrollment_status' => 'withheld',
+        ]);
+
+        $application = $this->createTestApplication($intake, [
+            ...$this->applicationPayload($intake->id),
+            'email' => $email,
+        ]);
+        $application->update(['applicant_id' => $applicant->id]);
+
+        Sanctum::actingAs($admin);
+
+        $this->patchJson("/api/admissions/applications/{$application->id}/decision", [
+            'status' => 'admitted',
+        ])
+            ->assertOk()
+            ->assertJsonPath('application.status', 'admitted')
+            ->assertJsonPath('fee_preparation.prepared', true)
+            ->assertJsonPath('fee_preparation.activation_email_sent', true)
+            ->assertJsonPath('fee_preparation.student.user_id', $user->id);
+
+        $this->assertDatabaseHas('admission_applicants', [
+            'id' => $applicant->id,
+            'erp_user_id' => $user->id,
+        ]);
+        $this->assertDatabaseHas('applications', [
+            'id' => $application->id,
+            'pre_enrolment_user_id' => $user->id,
+        ]);
+        $this->assertDatabaseHas('student_profiles', [
+            'id' => $profile->id,
+            'user_id' => $user->id,
+        ]);
+
+        Notification::assertSentOnDemand(\App\Notifications\AccountActivationNotification::class);
+    }
+
     public function test_pending_student_account_activation_can_be_resent(): void
     {
         Notification::fake();

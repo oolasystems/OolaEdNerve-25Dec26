@@ -1,8 +1,9 @@
 import React, { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { Pressable, View } from "react-native";
+import { useRouter } from "expo-router";
 
-import StudentPage from "@/components/student/student-page";
+import StudentPage from "@/modules/students/components/student-page";
 import { AppButton } from "@/components/ui/app-button";
 import { useAppColors } from "@/hooks/use-app-colors";
 import {
@@ -14,13 +15,14 @@ import {
   StudentError,
   StudentLoading,
   formatDate,
-} from "@/components/student/student-ui";
+} from "@/modules/students/components/student-ui";
 import { getApiErrorMessage } from "@/lib/api-error";
 import { queryKeys } from "@/lib/query";
-import { studentApi } from "@/services/student-service";
+import { studentApi } from "@/modules/students/services/student-service";
 
 export default function ExaminationsScreen() {
   const colors = useAppColors();
+  const router = useRouter();
   const [expandedId, setExpandedId] = useState<number | null>(null);
   const [showHallTicket, setShowHallTicket] = useState(false);
 
@@ -116,6 +118,14 @@ export default function ExaminationsScreen() {
                       <DetailRow
                         label="Result details"
                         value={`${exam.result.total_obtained} / ${exam.result.total_max} (${exam.result.percentage}%) · Grade ${exam.result.grade ?? "—"} · ${exam.result.result_status}`}
+                      />
+                    ) : null}
+                    {exam.result ? (
+                      <AppButton
+                        title="Request revaluation"
+                        variant="small"
+                        onPress={() => (router.push as (path: string) => void)(`/student/revaluations/${exam.id}`)}
+                        style={{ marginTop: 10 }}
                       />
                     ) : null}
                     {exam.eligibility_blocked ? (

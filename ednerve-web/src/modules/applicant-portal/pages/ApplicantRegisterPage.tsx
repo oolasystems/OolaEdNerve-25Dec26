@@ -1,7 +1,7 @@
 import { useState, type FormEvent } from "react";
 import { Link, useParams } from "react-router-dom";
 import { ArrowRight, CheckCircle2, Mail, UserPlus } from "lucide-react";
-import { applicantApi } from "../api";
+import { applicantApi } from "../../../shared/services/applicant-portal-service";
 import { getApplicantApiError } from "../api-error";
 import { Alert, Button } from "../../../shared/ui";
 import { FormField, Input } from "../../../shared/ui";

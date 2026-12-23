@@ -60,6 +60,79 @@ describe("config/navigation/resolve", () => {
     expect(budgets?.item.permissions).toContain("finance.budgets.view");
   });
 
+  it("registers External Examiners as its own Examination submodule", () => {
+    const examination = institutionNavigation.find((area) => area.id === "examinations");
+    const examinerSection = examination?.sections.find(
+      (section) => section.id === "external-examiner-management"
+    );
+    const examinerItem = findItemByRoute(
+      "/institution/examinations/external-examiners"
+    );
+
+    expect(examinerSection?.title).toBe("EXTERNAL EXAMINER MANAGEMENT");
+    expect(examinerSection?.items).toHaveLength(1);
+    expect(examinerSection?.items[0].id).toBe("external-examiner-management");
+    expect(examinerItem?.area.id).toBe("examinations");
+    expect(examinerItem?.item.permissions).toContain("external_examiners.view");
+    expect(
+      examination?.sections
+        .find((section) => section.id === "exam-planning-setup")
+        ?.items.some((item) => item.id === "external-examiner-management")
+    ).toBe(false);
+    expect(
+      examination?.sections
+        .find((section) => section.id === "examination-operations")
+        ?.items.some((item) => item.id === "external-examiner-management")
+    ).toBe(false);
+  });
+
+  it("groups People and Access under the Institution main navigation option", () => {
+    const institution = institutionNavigation.find((area) => area.id === "institution");
+    const people = institution?.sections.find((section) => section.id === "people");
+    const access = institution?.sections.find((section) => section.id === "access");
+
+    expect(institutionNavigation.some((area) => area.id === "users")).toBe(false);
+    expect(institutionNavigation.some((area) => area.id === "access")).toBe(false);
+    expect(people?.title).toBe("PEOPLE");
+    expect(people?.items.map((item) => item.id)).toEqual([
+      "institution-users",
+      "students",
+      "student-mentoring",
+    ]);
+    expect(access?.title).toBe("ROLES & ACCESS");
+    expect(access?.items.map((item) => item.id)).toEqual([
+      "access-roles",
+      "access-assignments",
+    ]);
+
+    expect(findItemByRoute("/institution/users")?.area.id).toBe("institution");
+    expect(findItemByRoute("/institution/access/roles")?.area.id).toBe("institution");
+    expect(findItemByRoute("/institution/access/assignments")?.area.id).toBe("institution");
+    // The Institution container must not hide People/Access for users who lack
+    // the separate institution.settings.view permission.
+    expect(institution?.permissions).toBeUndefined();
+  });
+
+  it("keeps External Examiner Management as a separate Examination section", () => {
+    const examination = institutionNavigation.find((area) => area.id === "examinations");
+    const section = examination?.sections.find(
+      (candidate) => candidate.id === "external-examiner-management"
+    );
+    const item = findItemByRoute("/institution/examinations/external-examiners");
+
+    expect(section?.title).toBe("EXTERNAL EXAMINER MANAGEMENT");
+    expect(section?.items.map((entry) => entry.id)).toEqual([
+      "external-examiner-management",
+    ]);
+    expect(item?.area.id).toBe("examinations");
+    expect(item?.item.permissions).toContain("external_examiners.view");
+    expect(
+      examination?.sections
+        .find((candidate) => candidate.id === "examination-operations")
+        ?.items.some((entry) => entry.id === "external-examiner-management")
+    ).toBe(false);
+  });
+
   it("keeps the qualifying routes route registered in configuration", () => {
     const resolved = findItemByRoute(ROUTE_PATHS.institution.admissions.qualifyingRoutes);
     expect(resolved?.item.id).toBe("admissions-qualifying-routes");

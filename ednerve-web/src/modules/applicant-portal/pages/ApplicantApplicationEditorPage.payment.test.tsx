@@ -2,7 +2,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import { screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 
-vi.mock("../api", () => ({
+vi.mock("../../../shared/services/applicant-portal-service", () => ({
   applicantApi: {
     application: vi.fn(),
     applicationForm: vi.fn(),
@@ -51,7 +51,7 @@ vi.mock("sonner", () => ({
 import { useApplicantAuth } from "../auth-context";
 import ApplicantApplicationEditorPage from "./ApplicantApplicationEditorPage";
 import { renderWithRouter } from "@/test/utils";
-import { applicantApi } from "../api";
+import { applicantApi } from "../../../shared/services/applicant-portal-service";
 
 const mockedUseAuth = vi.mocked(useApplicantAuth);
 const mockedApplication = vi.mocked(applicantApi.application);

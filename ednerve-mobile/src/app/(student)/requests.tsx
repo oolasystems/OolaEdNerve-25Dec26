@@ -2,7 +2,7 @@ import React, { useState } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { View } from "react-native";
 
-import StudentPage from "@/components/student/student-page";
+import StudentPage from "@/modules/students/components/student-page";
 import { AppButton } from "@/components/ui/app-button";
 import { AppInput } from "@/components/ui/app-input";
 import { AppText } from "@/components/ui/app-text";
@@ -16,12 +16,12 @@ import {
   StudentError,
   StudentLoading,
   formatDate,
-} from "@/components/student/student-ui";
+} from "@/modules/students/components/student-ui";
 import { useAppColors } from "@/hooks/use-app-colors";
-import { useServices } from "@/hooks/use-services";
+import { useServices } from "@/modules/students/hooks/use-services";
 import { getApiErrorMessage } from "@/lib/api-error";
 import { queryKeys } from "@/lib/query";
-import { studentApi, type ServiceRequestInput } from "@/services/student-service";
+import { studentApi, type ServiceRequestInput } from "@/modules/students/services/student-service";
 
 const REQUEST_TYPES: { value: ServiceRequestInput["request_type"]; label: string }[] = [
   { value: "grievance", label: "Grievance" },

@@ -92,7 +92,7 @@ class AdmissionDemoApplicantsSeeder extends Seeder
         ],
         [
             'institution' => 'JSPM',
-            'email' => 'demo.admission.jspm02@example.test',
+            'email' => 'irshadahmd786@gmail.com',
             'first_name' => 'Rohan',
             'last_name' => 'Deshmukh',
             'dob' => '2006-08-13',

@@ -24,6 +24,7 @@ use App\Http\Controllers\Api\CredentialController;
 use App\Http\Controllers\Api\CurriculumPdfImportController;
 use App\Http\Controllers\Api\ElectiveGroupController;
 use App\Http\Controllers\Api\ExamDutyController;
+use App\Http\Controllers\Api\ExternalExaminerController;
 use App\Http\Controllers\Api\ExamDutySwapController;
 use App\Http\Controllers\Api\ExaminationController;
 use App\Http\Controllers\Api\ExamInfrastructureController;
@@ -605,6 +606,17 @@ Route::middleware(['auth:sanctum', 'institution.account'])->group(function () {
         Route::get('/attendance/leave-applications', [StudentLeaveController::class, 'staffIndex']);
         Route::get('/attendance/leave-applications/{id}/document', [StudentLeaveController::class, 'downloadDocument'])->whereNumber('id');
         Route::patch('/attendance/leave-applications/{id}/decision', [StudentLeaveController::class, 'decide'])->whereNumber('id');
+
+        // External Examiner Management
+        Route::get('/external-examiners', [ExternalExaminerController::class, 'index']);
+        Route::post('/external-examiners', [ExternalExaminerController::class, 'storeExaminer']);
+        Route::patch('/external-examiners/{id}', [ExternalExaminerController::class, 'updateExaminer'])->whereNumber('id');
+        Route::delete('/external-examiners/{id}', [ExternalExaminerController::class, 'deactivateExaminer'])->whereNumber('id');
+        Route::post('/external-examiner-assignments', [ExternalExaminerController::class, 'storeAssignment']);
+        Route::patch('/external-examiner-assignments/{id}', [ExternalExaminerController::class, 'updateAssignment'])->whereNumber('id');
+        Route::post('/external-examiner-assignments/{id}/respond', [ExternalExaminerController::class, 'respond'])->whereNumber('id');
+        Route::post('/external-examiner-assignments/{id}/{action}', [ExternalExaminerController::class, 'transition'])->whereNumber('id')->whereIn('action', ['invite','approve','complete','cancel','submit-claim']);
+        Route::patch('/external-examiner-assignments/{id}/claim', [ExternalExaminerController::class, 'updateClaim'])->whereNumber('id');
 
         // Examinations
         Route::get('/examinations/reference-data', [ExaminationController::class, 'referenceData']);

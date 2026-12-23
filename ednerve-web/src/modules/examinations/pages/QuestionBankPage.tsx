@@ -4,8 +4,8 @@ import { BookOpenCheck, Plus, Pencil, Archive, ChevronDown, ChevronUp } from "lu
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
 
-import { questionBankService } from "../question-bank-api";
-import type { BankQuestion, QuestionDifficulty, QuestionType, QuestionStatus } from "../question-bank-api";
+import { questionBankService } from "../../../shared/services/question-bank-service";
+import type { BankQuestion, QuestionDifficulty, QuestionType, QuestionStatus } from "../../../shared/services/question-bank-service";
 
 import { examinationService } from "../../../shared/services/examination-service";
 import { getApiErrorMessage } from "../../../shared/lib/api-error";

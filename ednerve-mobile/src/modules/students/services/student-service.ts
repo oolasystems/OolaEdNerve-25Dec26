@@ -242,6 +242,25 @@ export type HallTicket = {
   hall_ticket_number: string;
 };
 
+export type Revaluation = {
+  id: number;
+  examination_id: number;
+  examination_title: string;
+  subject_id: number;
+  subject_code: string | null;
+  subject_name: string;
+  reason: string;
+  status: string;
+  created_at: string;
+  processed_at: string | null;
+};
+
+export type RevaluationRequestInput = {
+  examination_id: number;
+  subject_id: number;
+  reason: string;
+};
+
 export type FeeHead = { id: number; code: string; name: string };
 export type FeeSession = { id: number; code: string; name: string };
 
@@ -313,6 +332,28 @@ export type FeeAdjustmentRequestInput = {
   reason: string;
 };
 
+export type FeePaymentOrder = {
+  id: number;
+  amount: number;
+  currency: string;
+  status: string;
+  razorpay_order_id: string | null;
+  receipt: string | null;
+  created_at: string;
+};
+
+export type PaymentOrderCreateInput = {
+  fee_due_id: number;
+  amount: number;
+};
+
+export type PaymentOrderVerifyInput = {
+  payment_order_id: number;
+  razorpay_payment_id: string;
+  razorpay_order_id: string;
+  razorpay_signature: string;
+};
+
 export type StudentServiceRequest = {
   id: number;
   request_number: string;
@@ -367,6 +408,28 @@ export type NotificationPage = {
   categories: { key: string; label: string; description: string; default_channels: Record<string, boolean> }[];
 };
 
+export type NotificationPreferenceChannel = {
+  in_app: boolean;
+  email: boolean;
+};
+
+export type NotificationPreferenceItem = {
+  category: string;
+  label: string;
+  description: string;
+  channels: NotificationPreferenceChannel;
+};
+
+export type NotificationPreferencesResponse = {
+  preferences: NotificationPreferenceItem[];
+  editable: boolean;
+};
+
+export type NotificationPreferenceUpdate = {
+  category: string;
+  channels: NotificationPreferenceChannel;
+};
+
 /* ======================================================
    STUDENT SERVICE
    ====================================================== */
@@ -415,6 +478,25 @@ class StudentService {
     return data;
   }
 
+  /* ----------------------------------------------------
+     Revaluation (Phase 5 — Examinations)
+     GET /examinations/revaluations
+     POST /examinations/revaluations
+  ---------------------------------------------------- */
+
+  async getRevaluations(): Promise<Revaluation[]> {
+    const { data } = await api.get<{ revaluations: Revaluation[] }>("/examinations/revaluations");
+    return data.revaluations ?? [];
+  }
+
+  async createRevaluation(input: RevaluationRequestInput): Promise<{ message: string; revaluation: Revaluation }> {
+    const { data } = await api.post<{ message: string; revaluation: Revaluation }>(
+      "/examinations/revaluations",
+      input,
+    );
+    return data;
+  }
+
   async getFinance(): Promise<FinanceResponse> {
     const { data } = await api.get<FinanceResponse>("/student-portal/finance");
     return data;
@@ -431,6 +513,32 @@ class StudentService {
   async createFeeAdjustmentRequest(input: FeeAdjustmentRequestInput) {
     const { data } = await api.post<{ message: string; request: FeeAdjustment }>(
       "/student-portal/finance/fee-adjustment-requests",
+      input,
+    );
+    return data;
+  }
+
+  /* ----------------------------------------------------
+     CREATE PAYMENT ORDER
+     POST /student-portal/finance/payment-orders
+  ---------------------------------------------------- */
+
+  async createPaymentOrder(input: PaymentOrderCreateInput): Promise<FeePaymentOrder> {
+    const { data } = await api.post<FeePaymentOrder>(
+      "/student-portal/finance/payment-orders",
+      input,
+    );
+    return data;
+  }
+
+  /* ----------------------------------------------------
+     VERIFY PAYMENT
+     POST /student-portal/finance/payment-orders/verify
+  ---------------------------------------------------- */
+
+  async verifyPaymentOrder(input: PaymentOrderVerifyInput): Promise<{ message: string }> {
+    const { data } = await api.post<{ message: string }>(
+      "/student-portal/finance/payment-orders/verify",
       input,
     );
     return data;
@@ -486,6 +594,29 @@ class StudentService {
   async markAllNotificationsRead() {
     const { data } = await api.post<{ message: string; updated: number; unread_count: number }>(
       "/notifications/read-all",
+    );
+    return data;
+  }
+
+  /* ----------------------------------------------------
+     NOTIFICATION PREFERENCES
+     GET /notifications/preferences
+     PUT /notifications/preferences
+  ---------------------------------------------------- */
+
+  async getNotificationPreferences(): Promise<NotificationPreferencesResponse> {
+    const { data } = await api.get<NotificationPreferencesResponse>(
+      "/notifications/preferences",
+    );
+    return data;
+  }
+
+  async updateNotificationPreferences(
+    preferences: NotificationPreferenceUpdate[],
+  ): Promise<NotificationPreferencesResponse> {
+    const { data } = await api.put<NotificationPreferencesResponse>(
+      "/notifications/preferences",
+      preferences,
     );
     return data;
   }

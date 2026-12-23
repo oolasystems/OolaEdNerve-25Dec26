@@ -1,6 +1,6 @@
 import { Navigate, Outlet, useLocation } from "react-router-dom";
 import { useApplicantAuth } from "./auth-context";
-import { applicantInstitutionCode } from "./api";
+import { applicantInstitutionCode } from "../../shared/services/applicant-portal-service";
 import { LoadingState } from "../../shared/ui";
 
 export default function ApplicantGuard() {

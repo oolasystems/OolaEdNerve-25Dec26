@@ -3,7 +3,7 @@
 **Document type:** Canonical product requirements and delivery-status register  
 **Product:** OolaEdNerve — AI-ready Higher Education ERP  
 **Owner:** Oola Systems  
-**Status baseline:** 20 December 2026  
+**Status baseline:** 23 December 2026 — External Examiner and External & Visiting Faculty scope update  
 **Scope:** Web application, Mobile application and the EdNerve API platform, including user-facing workflows, backend capabilities, integrations and planned institutional extensions.
 
 ---
@@ -265,16 +265,23 @@ Finance must use one authoritative fee ledger and allocation model. Student and 
 | 6 | Attendance/result alerts | Notify authorised guardians/mentors of approved events. | 90% [~] | Verify delivery, consent and acknowledgement. |
 | 7 | Mentoring reports | Provide authorised mentoring summaries. | 90% [~] | UAT and data reconciliation remain. |
 
-## 12. Web application — External examiner management
+## 12. Web application — External Examiner Management
+
+The current API/Web source snapshots contain an External Examiner profile/assignment foundation and an institution-side navigation/page entry. These are partial foundations, not a completed examiner portal or end-to-end post-examination workflow. External examiners must receive invitation-based, least-privilege access to their own assignments only.
 
 | # | Name | Description | Status (%) | Remark |
 |---:|---|---|---:|---|
-| 1 | Examiner directory | Maintain external examiner profiles and expertise. | 0% [ ] | New module; not implemented. |
-| 2 | Examiner selection | Nominate and approve examiners. | 0% [ ] | Define institution policy and separation of duties. |
-| 3 | Examiner assignment | Assign examiners to papers/subjects/exams. | 0% [ ] | Define scheduling and conflict rules. |
-| 4 | Honorarium and TA/DA | Calculate approved honorarium and travel allowances. | 0% [ ] | Finance integration required. |
-| 5 | Examiner billing/payment | Track claims, approval and payment status. | 0% [ ] | Integrate with Finance controls. |
-| 6 | Examiner reports | Provide workload, payment and assignment reports. | 0% [ ] | Depends on core workflows. |
+| 1 | Examiner directory and profile | Maintain identity, institution/department affiliation, qualifications, subject expertise, contact details, availability and status. | 25% [~] | API model/controller and Web management surface exist in the supplied snapshots; verify full CRUD, validation, document handling and UAT. |
+| 2 | Nomination, empanelment and approval | Nominate, verify eligibility, declare conflicts, approve and maintain appointment history. | 10% [~] | Workflow and separation-of-duties coverage remain to be completed. |
+| 3 | Examination assignment and scheduling | Assign examiners to practical/project/viva/paper assessments; prevent conflicts and over-allocation; maintain schedule and history. | 20% [~] | Assignment foundation exists; verify complete lifecycle and scheduling rules. |
+| 4 | Invitation and acceptance | Send secure invitations; accept/decline; manage expiry, reminders and replacement. | 15% [~] | Invitation response foundation exists; account provisioning and complete invitation lifecycle remain. |
+| 5 | External examiner login and workspace | Provision/activate a dedicated role and show only the examiner's own assignments, deadlines, documents and tasks. | 0% [ ] | Not implemented as a complete authenticated external portal in the supplied source snapshot. |
+| 6 | Examination attendance and joint verification | Record attendance/absentees and joint internal/external verification, with controlled corrections. | 0% [ ] | Add configurable institution/exam-type forms and evidence. |
+| 7 | Marks statement and verification | Freeze submitted marks, generate versioned statements, capture required signatures and external verification acknowledgement. | 0% [ ] | Integrate with marks/result workflow; post-signature changes must trigger re-verification. |
+| 8 | Post-examination document pack | Generate/upload attendance report, marks statement, duty certificate and examiner feedback/scrutiny report. | 0% [ ] | Institution-configurable templates, required documents and signature policy. |
+| 9 | Honorarium and TA/DA claims | Calculate configured rates, capture travel/allowances, attach evidence and submit claims. | 15% [~] | Basic claim/status foundation exists; rate engine, supporting documents and full workflow remain. |
+| 10 | Approval and Finance settlement | HoD/Exam Cell/authorised approver review; Accounts verification; duplicate-safe payable/payment posting and payment status. | 0% [ ] | Integrate with Finance; enforce maker-checker and no self-approval. |
+| 11 | Examiner reports and audit | Report workload, assignment status, pending documents, claims and payment; preserve immutable audit history. | 0% [ ] | Complete after workflow and Finance integration. |
 
 ## 13. Web application — Training and placement
 
@@ -1022,6 +1029,74 @@ Before updating any status, perform a three-way reconciliation:
 A database table, model, controller, route, sidebar item or test file alone is not sufficient evidence of a complete feature. Retain the existing status legend and release evidence register. Update the `tabular-checklist.md`, `plan.md`, `architecture.md`, `design.md` and test strategies when a newly approved module materially changes their scope or dependencies.
 
 
+## 40. Latest API and Web source reconciliation — 23 December 2026
+
+**Reviewed source archives:** `ednerve-api(1).zip` and `ednerve-web(4).zip`, supplied with this checklist. This is a static source review, not a fresh execution against the developer machine or MilesWeb production. No production status `[P]` is newly assigned by this review.
+
+### 40.1 API — current source status
+
+| Area | Latest source evidence | Updated assessment / remaining work |
+|---|---|---|
+| Platform, institution and organisation administration | Present in API routes/controllers/models/migrations. | Foundation exists. Complete transactional onboarding, scope/permission negative tests and production UAT. |
+| Identity, RBAC, MFA and account security | Auth, user/role/permission, session/MFA/security/audit components are present. | Substantial implementation. Re-run the full authorization matrix and verify recovery, activation, session revocation and tenant isolation. |
+| Admissions and applicant lifecycle | Registration/authentication, application, document extraction, qualifying routes, eligibility, merit, counselling, offers and payment components are present. | High coverage, but not closed: verify Admit → student account preparation → activation email, duplicate identity protection, applicant recovery/verification and end-to-end enrolment. Production mail delivery remains a UAT dependency. |
+| Academic core and bulk data | Academic sessions/units/sections/calendar, programmes/subjects/curriculum and reusable bulk-data services are present. | Foundation exists. Verify import preview/commit/rollback, duplicate handling, curriculum approval/versioning and reconciliation. |
+| Faculty, timetable, attendance and student records | Controllers and supporting models/migrations are present. | Verify complete staff/student lifecycle, timetable conflicts, attendance correction and service-request journeys. |
+| Examination and credentials | Examination scheduling/infrastructure/duty, question bank, paper workflow, assessment, results/revaluation and credential components are present. | Broad implementation. Finish complete exam-cycle regression, confidential-paper controls, moderation, examiner assignment and credential lifecycle/key-custody verification. |
+| Finance | Fee, payment/refund, accounting, periods, journals, budgets, finance operations and payment gateway components are present. | Foundation and substantial workflows exist. Reconcile student ledger/refunds/GL, test webhook idempotency and complete procurement, inventory and GST controls. |
+| Notifications, audit and operations | Notification/delivery/template, audit/checkpoint, health and security services are present. | Verify production queue execution, retry/failed-job operations, email deliverability, alerting, backup/restore and actionable observability. |
+| API contracts, documentation and compatibility | API routes and client-facing endpoints exist; no complete OpenAPI/contract evidence was established in this review. | Keep as an explicit platform work item: publish versioned OpenAPI, stable error/pagination conventions and Web/Mobile contract tests. |
+
+**Source inventory:** 77 API controller files, 131 migration files and 46 backend test files were found in the supplied archive. These counts demonstrate repository breadth only; they do not establish that all tests pass or that all routes are production-ready.
+
+**Test evidence:** Earlier project reports recorded successful API test runs (including a reported 316 passing tests / 2,257 assertions), but this review did not execute the current archive's PHP test suite. Treat that result as historical until rerun against this exact source snapshot and the target database configuration. Do not use `migrate:fresh` on production.
+
+### 40.2 Web — current source status
+
+| Area | Latest source evidence | Updated assessment / remaining work |
+|---|---|---|
+| Platform administration, institution settings and access | Navigation, pages and shared services exist for platform/institution administration, roles, permissions, security and audit. | Substantial UI coverage. Verify every route against API permissions and institution scope; finish production operational/health UAT. |
+| Admissions and applicant/public portals | Institution admissions, public portal and authenticated applicant pages/services/tests are present. | Broad coverage. Close applicant registration, recovery, activation, application submission, document upload/extraction, Admit/account activation and email regressions. |
+| Academic, faculty and student services | Academic, attendance, student and related shared-service areas are present. | Verify all CRUD and lifecycle screens against API contracts, empty/error/loading states and role-scoped actions. |
+| Examinations | Question bank, paper templates/papers, exam setup/infrastructure, schemes, ordinances, results/duty-related screens are present. | Broad UI coverage. Current bundled build log reports unresolved TypeScript service/type-export errors in examination pages; fix and rerun build before treating this area as release-ready. |
+| Finance | Finance configuration, fees, payments/refunds and accounting-related pages are present. | Substantial coverage. Complete refund workflow regression, ledger/GL reconciliation and procurement/inventory/GST integration tests. |
+| Notifications and shared UI | Shared notification, API client, form, navigation and design-system components are present. | Verify consistent API error handling, delivery visibility, accessible controls and mobile-responsive behaviour. |
+| Test coverage | 42 frontend test files are included in the archive. | Test inventory exists, but the bundled `result-test.txt` reports 34 files / 319 tests with 25 failures (294 passed). A more recent project report recorded 295/300 passing with five failures (two MFA clipboard tests and three Finance refund tests). These reports are inconsistent/stale relative to each other; rerun `npm test` on this exact archive and resolve the current failures. |
+| Build and static quality | The archive includes `result-build.txt`. | The bundled build log reports TypeScript errors, including missing `ApplicantProfile` export and missing/mismatched examination service type exports (`ExamKind`, `ExamCentre`, `ExamRoom`, `ExamSession`, `GradingBand`, `Ordinance`, `AssessmentScheme`, question-bank types). Reconcile service contracts and rerun `npm run build` and `npm run lint`. |
+
+**Source inventory:** 108 page `.ts/.tsx` files and 42 frontend test files were found in the supplied Web archive. These are source inventory counts, not proof of workflow completion.
+
+### 40.3 Cross-platform release blockers before declaring the current baseline stable
+
+1. **Web quality gate:** resolve the TypeScript errors in the bundled build log, then run `npm run build`, `npm run lint` and `npm test` against the exact current Web source. Record exact pass/fail totals and retain the logs.
+2. **Admissions account lifecycle:** verify that both the Admit action and the separate Prepare Account & Send Activation action safely create/reuse the correct student identity, set `pre_enrolment_user_id`, and send one activation email. Prevent one applicant/application from being linked to another applicant's account.
+3. **Production email:** verify the actual recipient, SMTP acceptance and inbox delivery for registration, verification, activation and password recovery. SMTP transport acceptance alone is not delivery confirmation. Check queue workers and failed jobs.
+4. **Demo seeder safety:** keep demo data explicitly opt-in. Run only the intended demo seeder with `SEED_DEMO_USERS=true`; do not run the entire `DatabaseSeeder` in production unless every invoked seeder has been reviewed for production safety.
+5. **API quality gate:** run the current PHP test suite and authorization/tenant-isolation tests in a safe test database. Record exact counts. Confirm migrations are safe and production-compatible; do not infer production readiness from source presence.
+6. **Integration regression:** exercise at least one complete institution journey across API and Web for applicant → admission decision → account activation → student record → fee ledger, plus one examination-to-result journey.
+
+### 40.4 Recommended next delivery — External Examiner Management and External & Visiting Faculty
+
+**Recommendation: deliver these as two coordinated capabilities sharing one secure external-person portal foundation**, after the release blockers in 40.3 are addressed. External Examiner Management remains under Examination. External & Visiting Faculty is an Academic faculty-engagement capability for CHB, visiting, adjunct and industry-expert engagements. They share identity, invitation, document-template, notification, audit and Finance services, but retain separate business workflows and permissions. This is not a revival of the deferred Training & Placement module.
+
+Suggested delivery sequence:
+
+| Order | Deliverable | Scope / acceptance |
+|---:|---|---|
+| 1 | Examiner master and directory | External examiner profile, institution/department affiliation, expertise, qualifications, contact verification, availability, conflict-of-interest declarations and status. |
+| 2 | Nomination and approval | Nomination by authorised department/exam officers, eligibility checks, maker-checker approval, duplicate/conflict prevention and audit trail. |
+| 3 | Examination/paper assignment | Assign approved examiners to programme/subject/exam/paper, define roles and deadlines, prevent conflicts and over-allocation, and maintain assignment history. |
+| 4 | Examiner workspace | Secure, time-bound access to assigned work only; task acknowledgement, document access, submission/status tracking and controlled communication. |
+| 5 | Honorarium and TA/DA | Institution-configured rates, eligible claims, supporting documents, calculation preview and approval. Keep policy/rate configuration institution-specific. |
+| 6 | Finance posting and payment tracking | Approved claims flow to Finance as payable/payment records; reconcile payment status and prevent duplicate posting. |
+| 7 | Reports and operational controls | Examiner workload, pending assignments, deadlines, conflicts, honorarium liabilities and payment status with permission-scoped exports. |
+
+**Implementation order:** API domain models/migrations, policies/permissions, validation and workflow services first; then Web directory/nomination/assignment/workspace/claims screens; then notifications, reports and integration tests. Keep the module in the existing Laravel modular monolith. Do not introduce microservices for this scope.
+
+**Definition of done:** tenant and organisation-unit isolation; separation of nomination/approval/payment duties; no self-approval; conflict-of-interest checks; time-limited least-privilege examiner access; immutable assignment/claim audit; duplicate-safe Finance posting; email/notification retry visibility; API and Web tests; and end-to-end UAT with a sample examination.
+
+**Subsequent module order (subject to pilot priorities):** HR & Employee Lifecycle/Payroll → Library → Hostel → Transport → Research & Grants → Alumni → Grievance/Student Welfare → Governance/Committees → LMS. Training & Placement remains explicitly deferred unless the product owner changes scope.
+
 # PART E — PROGRESSIVE WEB APP (PWA) DELIVERY REGISTER
 
 ## 40. PWA product definition and scope
@@ -1088,3 +1163,79 @@ The PWA is an installable, mobile-capable delivery mode of the existing React + 
 Deliver in dependency order: (1) repository and browser baseline audit; (2) manifest, icons and installability; (3) service worker and static app-shell caching; (4) responsive mobile shell; (5) safe connectivity and read-only offline support; (6) update/rollback and hardening; (7) optional camera, push and background capabilities; (8) individually approved offline workflows. Advanced capabilities must not delay the secure installable foundation.
 
 The PWA and Expo application may share API contracts, domain types and acceptance semantics, but platform-specific storage, navigation, push and device integration remain separate. Do not create duplicate PWA-specific implementations of domain rules. New paid providers, infrastructure or services require Product Owner approval.
+
+## 44. External & Visiting Faculty — CHB and academic engagement
+
+This capability manages visiting faculty, adjunct professors, Professors of Practice and industry experts engaged for clock-hour, course, module, workshop or other institution-approved academic assignments. It is distinct from External Examiner Management, although both use the shared external-person portal and common document services.
+
+### 44.1 Scope and online workflows
+
+| # | Capability | Product acceptance requirements | Status | Remarks |
+|---:|---|---|---:|---|
+| 1 | External/visiting faculty directory | Maintain profile, contact, expertise, affiliation, engagement category, availability and status. | 0% [ ] | Do not treat a short-term engagement as a permanent employee record. |
+| 2 | Requirement and justification | HoD creates a subject/skill-gap request with syllabus, proposed hours, period, rate basis and justification. | 0% [ ] | Route to Principal/Dean or configured authority for approval. |
+| 3 | Credentials and KYC | Collect CV, qualification/experience evidence, PAN and bank details through secure, access-controlled upload. | 0% [ ] | Aadhaar collection must be optional and only where a lawful, necessary institutional process requires it; mask/restrict sensitive identifiers. |
+| 4 | Appointment/invitation and acceptance | Generate institution-branded appointment letter with academic period, course, approved hours, rate and terms; capture acceptance. | 0% [ ] | Version and retain issued/accepted documents. |
+| 5 | Engagement and workload allocation | Assign faculty to programme, subject, section, batch, academic session and approved hours. | 0% [ ] | Prevent duplicate/overlapping allocations and exceedance of approved hours. |
+| 6 | Teaching/session plan | Enter topic-wise teaching plan mapped to syllabus and planned clock hours. | 0% [ ] | HoD review and plan revision history. |
+| 7 | Session-wise clock-hour log | Record date, start/end, actual hours, topic, class/batch and evidence; faculty submits and authorised coordinator/HoD verifies. | 0% [ ] | Derive duration; disallow overlapping sessions and unapproved excess hours. |
+| 8 | Student attendance linkage | Capture or link student attendance for the session and obtain required faculty/coordinator verification. | 0% [ ] | Reuse existing Attendance service; do not create a conflicting second attendance ledger. |
+| 9 | Course file and learning evidence | Upload/link lecture notes, slides, cases, assignments, question papers and evaluation evidence. | 0% [ ] | Apply private storage, versioning, retention and role-scoped access. |
+| 10 | Student feedback | Collect configured end-of-module/semester feedback and provide privacy-safe summaries to authorised reviewers. | 0% [ ] | Protect respondent identity where feedback policy requires anonymity. |
+| 11 | Consolidated clock-hour statement | Reconcile verified session logs with approved teaching plan, timetable and allocated hours. | 0% [ ] | HoD certifies; exceptions require reason and approval. |
+| 12 | Honorarium claim | Generate monthly/semester claim from verified hours and effective-dated rate rules; add approved conveyance/allowances. | 0% [ ] | Prevent claims for unverified or already settled hours. |
+| 13 | Approval and Finance settlement | Route claim through HoD/Principal/Accounts as configured; post approved payable and record payment/TDS references. | 0% [ ] | Finance remains authoritative for accounting and payment. |
+| 14 | Accreditation and audit reports | Export engagement, credentials, teaching hours, attendance, feedback, claims and payment evidence for authorised NAAC/NBA/audit use. | 0% [ ] | Report source, period, approval and document version; do not imply accreditation compliance automatically. |
+
+### 44.2 Shared external-person portal and roles
+
+- Use invitation-based account activation. Do not provide open public registration for these roles.
+- Define distinct least-privilege roles such as `external_examiner` and `visiting_faculty`. Adjunct Professor, Professor of Practice and Industry Expert should normally be engagement categories/profile classifications, not separate roles unless a real permission difference is required.
+- A person may hold both roles only through separately approved role assignments and scoped engagements. Do not create a multi-tenant user switcher; preserve the rule that one tenant is one institution.
+- External users see only their own profile, active engagements/assignments, required forms, submissions, notices and permitted claim/payment status.
+- Institution administrators create and revoke invitations/assignments; backend policies remain authoritative for every endpoint and file download.
+- Use MFA or appropriate step-up verification for sensitive actions, short-lived invitation links, account recovery, session revocation and complete access audit.
+
+### 44.3 Common forms and document-template service
+
+Provide versioned institution-configurable templates for requirement notes, profiles, appointment/acceptance letters, session logs, attendance/absentee reports, marks statements, duty certificates, feedback/scrutiny reports, clock-hour statements and honorarium/TA-DA claims. Each template must support configurable fields, required attachments, validation, generated PDF, signatures/acknowledgements, approval routing, effective dates, institution branding and archival.
+
+The online form is the primary data-entry record. Generated PDF is a controlled snapshot of the submitted/approved version, not a separate source of truth. Any material change after signature/approval creates a new version and invalidates affected sign-offs. Support electronic acknowledgement and uploaded/scanned signatures according to each institution's approved policy; do not assume every scanned signature is a legally valid digital signature.
+
+### 44.4 Recommended sidebar placement
+
+Use the existing role- and permission-driven institution sidebar:
+
+| Sidebar area | Expandable group | Menu item | Intended audience |
+|---|---|---|---|
+| Examination | External Examiner Management | External Examiners | Institution Examination Cell, authorised HoD/Dean and exam administrators. |
+| Academic | Faculty Engagement | External & Visiting Faculty | Institution Admin, HoD/Dean, authorised academic/HR/accounts staff. |
+| External-person workspace | Role-specific portal navigation after login | My Examination Assignments / My Teaching Engagements / My Documents / My Claims | External Examiner and Visiting Faculty; show only the applicable role's tasks. |
+
+The supplied Web navigation snapshot already contains a separate collapsible **EXTERNAL EXAMINER MANAGEMENT** group inside **Examination**, with the **External Examiners** item. Retain this placement as a separate group, not nested under Examination Operations. Add a new collapsible **FACULTY ENGAGEMENT** group under **Academic**, with **External & Visiting Faculty** as its first item. Keep it separate from the permanent Faculty Workload/Faculty records and from Training & Placement. The external person's portal should be a role-specific workspace, not an institution-admin sidebar entry exposed to every user.
+
+### 44.5 Delivery plan and dependencies
+
+| Phase | Shared foundation / External Examiner deliverables | External & Visiting Faculty deliverables | Exit criteria |
+|---:|---|---|---|
+| 0 — Baseline and design | Audit current API/Web code, permissions, roles, existing examiner models, routes and tests; define common external-person identity and engagement boundaries. | Confirm CHB/visiting categories, approval authority and institution policy variations. | Approved data model, route map, permission matrix and migration plan; preserve existing examiner data. |
+| 1 — Identity and portal | Invitation, activation, role assignment, profile, secure login, own-assignment workspace and access revocation. | Reuse portal; faculty engagement dashboard and profile completion. | Cross-tenant/IDOR tests, role isolation, invitation expiry/replay tests and working external login. |
+| 2 — Common forms and documents | Versioned form templates, uploads, generated PDFs, signatures/acknowledgements, notifications and audit. | Requirement note, credentials/KYC, appointment and acceptance forms. | Online forms work end-to-end; access, retention and document-version rules tested. |
+| 3 — Examination workflow | Nomination/approval, assignment, schedule, attendance, joint verification, marks statement and post-exam document pack. | — | Examiner can complete assigned workflow online; institution verifies and freezes final records. |
+| 4 — Academic engagement and CHB | — | Engagement approval, teaching plan, session log, attendance linkage, course-file evidence and feedback. | Verified hours reconcile with approved allocations and academic attendance. |
+| 5 — Claims and Finance | Examiner honorarium/TA-DA claim, approvals and Finance settlement. | Clock-hour statement, honorarium claim, approvals and Finance settlement. | Duplicate-safe Finance posting, maker-checker, payment/TDS references and audit reconciliation. |
+| 6 — Reports and rollout | Examiner workload, document completion, claims and payment reports; institution pilot/UAT. | CHB hours, faculty engagement, feedback and accreditation/audit evidence reports; institution pilot/UAT. | API/Web tests, role-based UAT, migration/rollback evidence and production sign-off. |
+
+### 44.6 Key business and security controls
+
+1. Institution-specific templates, rates, approval chains and document checklists; do not hard-code JSPM/SPPU policy as universal.
+2. Rate masters must be effective-dated and retain the exact rate/basis applied to each claim.
+3. Verified sessions/hours are the source for CHB claims; changes require reason, re-verification and audit.
+4. Separate academic verification, claim approval and payment execution. No user may approve their own claim or mark it paid without the authorised Finance action.
+5. Prevent duplicate claims, overlapping sessions, over-allocation and duplicate Finance posting using database constraints/idempotency where applicable.
+6. Sensitive KYC/bank records require encryption where supported, field masking, restricted access, access logging and retention/deletion policy. Do not expose PAN/Aadhaar/bank details to general academic users.
+7. Every assignment, form, document, signature, approval, claim and payment status change must record actor, timestamp, reason and version.
+8. Use existing Attendance, Notifications, Document Management, RBAC, Audit and Finance services rather than duplicating ledgers or creating microservices.
+9. External users must never gain access to other examiners/faculty, student records or institution-wide reports unless separately authorised for a specific task.
+10. Accreditation reports are evidence exports; they do not by themselves certify NAAC/NBA compliance.
+

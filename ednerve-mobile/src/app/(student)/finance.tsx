@@ -1,8 +1,9 @@
 import React, { useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { View } from "react-native";
+import { useRouter } from "expo-router";
 
-import StudentPage from "@/components/student/student-page";
+import StudentPage from "@/modules/students/components/student-page";
 import { AppButton } from "@/components/ui/app-button";
 import { AppInput } from "@/components/ui/app-input";
 import { AppText } from "@/components/ui/app-text";
@@ -18,10 +19,10 @@ import {
   StudentLoading,
   formatDateTime,
   formatMoney,
-} from "@/components/student/student-ui";
+} from "@/modules/students/components/student-ui";
 import { getApiErrorMessage } from "@/lib/api-error";
 import { queryKeys } from "@/lib/query";
-import { studentApi } from "@/services/student-service";
+import { studentApi } from "@/modules/students/services/student-service";
 import { useAppColors } from "@/hooks/use-app-colors";
 
 type RefundReasonCode =
@@ -54,6 +55,7 @@ const REFUND_REASONS: { value: RefundReasonCode; label: string }[] = [
 
 export default function FinanceScreen() {
   const colors = useAppColors();
+  const router = useRouter();
   const queryClient = useQueryClient();
   const [showRefundForm, setShowRefundForm] = useState(false);
   const [showAdjustmentForm, setShowAdjustmentForm] = useState(false);
@@ -194,6 +196,12 @@ export default function FinanceScreen() {
                 <DetailRow label="Paid" value={formatMoney(due.paid_amount)} />
                 <DetailRow label="Balance" value={formatMoney(Number(due.outstanding_balance ?? Math.max(0, Number(due.amount) - Number(due.paid_amount))))} />
                 <DetailRow label="Status" value={<StatusBadge status={due.status} />} />
+                <AppButton
+                  title="Pay now"
+                  variant="small"
+                  onPress={() => (router.push as (path: string) => void)(`/student/payments/${due.id}`)}
+                  style={{ marginTop: 8, alignSelf: "flex-start" }}
+                />
               </Card>
             ))
           )}

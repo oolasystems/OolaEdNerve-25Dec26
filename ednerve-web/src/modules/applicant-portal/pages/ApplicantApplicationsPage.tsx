@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { FilePlus2, RefreshCw, CheckCircle2, XCircle } from "lucide-react";
 import { Link, useLocation } from "react-router-dom";
-import { applicantApi, type ApplicantApplication, type ApplicantAdmissionOffer } from "../api";
+import { applicantApi, type ApplicantApplication, type ApplicantAdmissionOffer } from "../../../shared/services/applicant-portal-service";
 import { getApplicantApiError } from "../api-error";
 import { Alert, Button, Card, LoadingState } from "../../../shared/ui";
 

@@ -10,13 +10,13 @@ import {
   Section,
   StatusBadge,
   formatMoney,
-} from "@/components/student/student-ui";
+} from "@/modules/students/components/student-ui";
 import { useAuth } from "@/contexts/auth-context";
 import { useAppColors } from "@/hooks/use-app-colors";
 import { queryKeys } from "@/lib/query";
 import { getActiveRoleCode } from "@/lib/rbac";
 import { ROLES } from "@/constants/CONSTANTS";
-import { studentApi } from "@/services/student-service";
+import { studentApi } from "@/modules/students/services/student-service";
 import WorkspaceHome from "@/components/workspace/home";
 
 const services = [

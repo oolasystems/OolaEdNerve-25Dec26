@@ -2,7 +2,7 @@ import {
   createContext, useCallback, useContext, useEffect, useMemo, useState,
   type ReactNode,
 } from "react";
-import { applicantApi, applicantToken, applicantInstitutionCode, type ApplicantProfile } from "./api";
+import { applicantApi, applicantToken, applicantInstitutionCode, type ApplicantProfile } from "../../shared/services/applicant-portal-service";
 
 interface ApplicantAuthContextValue {
   applicant: ApplicantProfile | null;

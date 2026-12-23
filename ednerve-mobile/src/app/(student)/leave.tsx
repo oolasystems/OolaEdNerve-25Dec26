@@ -3,7 +3,7 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import dayjs from "dayjs";
 import { View } from "react-native";
 
-import StudentPage from "@/components/student/student-page";
+import StudentPage from "@/modules/students/components/student-page";
 import { AppButton } from "@/components/ui/app-button";
 import { AppInput } from "@/components/ui/app-input";
 import { AppText } from "@/components/ui/app-text";
@@ -17,11 +17,11 @@ import {
   StudentError,
   StudentLoading,
   formatDate,
-} from "@/components/student/student-ui";
+} from "@/modules/students/components/student-ui";
 import { useAppColors } from "@/hooks/use-app-colors";
 import { getApiErrorMessage } from "@/lib/api-error";
 import { queryKeys } from "@/lib/query";
-import { studentApi, type LeaveApplicationInput } from "@/services/student-service";
+import { studentApi, type LeaveApplicationInput } from "@/modules/students/services/student-service";
 
 const LEAVE_TYPES: { value: LeaveApplicationInput["leave_type"]; label: string }[] = [
   { value: "medical", label: "Medical" },

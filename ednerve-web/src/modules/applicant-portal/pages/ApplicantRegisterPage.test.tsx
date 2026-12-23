@@ -4,7 +4,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import { renderWithRouter } from "@/test/utils";
 
 const { register } = vi.hoisted(() => ({ register: vi.fn() }));
-vi.mock("../api", () => ({ applicantApi: { register } }));
+vi.mock("../../../shared/services/applicant-portal-service", () => ({ applicantApi: { register } }));
 
 import ApplicantRegisterPage from "./ApplicantRegisterPage";
 

@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState, type FormEvent } from "react";
 import { BadgeCheck, Mail, Phone, Save, ShieldCheck, UserRound } from "lucide-react";
-import { applicantApi, type ApplicantProfile } from "../api";
+import { applicantApi, type ApplicantProfile } from "../../../shared/services/applicant-portal-service";
 import { getApplicantApiError } from "../api-error";
 import { useApplicantAuth } from "../auth-context";
 import { Alert, Button, Card, FormField, Input, LoadingState } from "../../../shared/ui";

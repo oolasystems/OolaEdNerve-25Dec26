@@ -29,7 +29,7 @@ import {
   applicantApi,
   applicantInstitutionCode,
   applicantToken,
-} from "./api";
+} from "./applicant-portal-service";
 
 const publicPost = clients.publicClient.post;
 const applicantPost = clients.applicantClient.post;

@@ -4,8 +4,8 @@ import { Copy, ListChecks, Plus, ShieldCheck, Trash2 } from "lucide-react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
 
-import { examSetupService } from "../setup-api";
-import type { GradingBand, Ordinance } from "../setup-api";
+import { examSetupService } from "../../../shared/services/examination-setup-service";
+import type { GradingBand, Ordinance } from "../../../shared/services/examination-setup-service";
 
 import { useAuth } from "../../../contexts/AuthContext";
 import { isInstitutionAdmin } from "../../../shared/lib/rbac";

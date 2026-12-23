@@ -11,7 +11,7 @@ import {
   type ApplicantApplicationDocument,
   type ApplicantClarification,
   type ApplicantPaymentOrder,
-} from "../api";
+} from "../../../shared/services/applicant-portal-service";
 import { useApplicantAuth } from "../auth-context";
 import { getApplicantApiError } from "../api-error";
 import {
@@ -34,11 +34,11 @@ type Step =
   | "payment"
   | "review";
 const steps: { key: Step; title: string; description: string }[] = [
+  { key: "programme", title: "Programme", description: "Programme and admission intake" },
   { key: "documents", title: "Documents", description: "Upload documents for AI-assisted data capture" },
   { key: "personal", title: "Personal", description: "Review extracted identity and family details" },
   { key: "contact", title: "Contact", description: "Your correspondence details" },
   { key: "academic", title: "Academic", description: "Review your qualifications and entrance results" },
-  { key: "programme", title: "Programme", description: "Programme and admission intake" },
   { key: "payment", title: "Payment", description: "Application fee and payment history" },
   { key: "review", title: "Review & Submit", description: "Review your application" },
 ];

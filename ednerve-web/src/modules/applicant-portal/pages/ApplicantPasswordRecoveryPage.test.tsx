@@ -7,7 +7,7 @@ const { requestPasswordReset, resetPassword } = vi.hoisted(() => ({
   requestPasswordReset: vi.fn(),
   resetPassword: vi.fn(),
 }));
-vi.mock("../api", () => ({
+vi.mock("../../../shared/services/applicant-portal-service", () => ({
   applicantApi: { requestPasswordReset, resetPassword },
 }));
 

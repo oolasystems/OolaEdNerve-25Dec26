@@ -1,6 +1,6 @@
 import { useState, type FormEvent } from "react";
 import { Link, useParams } from "react-router-dom";
-import { applicantApi } from "../api";
+import { applicantApi } from "../../../shared/services/applicant-portal-service";
 import { getApplicantApiError } from "../api-error";
 import { Alert, Button, FormField, Input } from "../../../shared/ui";
 import logo from "../../../assets/brand/oolaednerve-logo-light.svg";

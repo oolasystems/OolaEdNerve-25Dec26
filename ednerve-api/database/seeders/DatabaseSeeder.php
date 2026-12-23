@@ -36,15 +36,8 @@ class DatabaseSeeder extends Seeder
             ExamDefaultsSeeder::class,
             NotificationTemplateSeeder::class,
             NotificationSeeder::class,
+            AdmissionMeritSeeder::class,
+            AdmissionApplicantsSeeder::class,
         ]);
-
-        if (!app()->environment('production')) {
-            $this->call([
-                AdmissionMeritDemoSeeder::class,
-                AdmissionDemoApplicantsSeeder::class,
-            ]);
-        } else {
-            $this->command?->info('Skipped AdmissionDemoApplicantsSeeder in production.');
-        }
     }
 }

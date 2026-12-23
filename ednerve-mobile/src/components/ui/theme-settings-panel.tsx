@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useState } from "react";
 import { Modal, Pressable, ScrollView, StyleSheet, TextInput, View, useWindowDimensions } from "react-native";
 import { useTheme, ACCENT_PALETTES } from "@/contexts/theme-context";
 import { AppText } from "@/components/ui/app-text";
@@ -18,10 +18,6 @@ export const ThemeSettingsPanel: React.FC<Props> = ({ visible, onClose }) => {
   const colors = useAppColors();
   const { width } = useWindowDimensions();
   const [customValue, setCustomValue] = useState(accentColor);
-
-  useEffect(() => {
-    if (visible) setCustomValue(accentColor);
-  }, [visible, accentColor]);
 
   const panelWidth = Math.min(560, width - 28);
 

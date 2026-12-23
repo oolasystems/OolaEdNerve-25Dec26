@@ -61,3 +61,69 @@ export function isStudent(
 ): boolean {
   return getActiveRoleCode(user) === ROLES.STUDENT;
 }
+
+export function isInstitutionAdmin(
+  user: AuthUser | null | undefined,
+): boolean {
+  return getActiveRoleCode(user) === ROLES.INSTITUTION_ADMIN;
+}
+
+export function isDepartmentHead(
+  user: AuthUser | null | undefined,
+): boolean {
+  return getActiveRoleCode(user) === ROLES.DEPARTMENT_HEAD;
+}
+
+export function isFaculty(
+  user: AuthUser | null | undefined,
+): boolean {
+  return getActiveRoleCode(user) === ROLES.FACULTY;
+}
+
+export function isAccountant(
+  user: AuthUser | null | undefined,
+): boolean {
+  return getActiveRoleCode(user) === ROLES.ACCOUNTANT;
+}
+
+export function isParent(
+  user: AuthUser | null | undefined,
+): boolean {
+  return getActiveRoleCode(user) === ROLES.PARENT;
+}
+
+export function isSuperAdmin(
+  user: AuthUser | null | undefined,
+): boolean {
+  return getActiveRoleCode(user) === ROLES.SUPER_ADMIN;
+}
+
+export function isInstitutionRole(role: RoleType | null): boolean {
+  if (!role) {
+    return false;
+  }
+
+  return [
+    ROLES.INSTITUTION_ADMIN,
+    ROLES.DEPARTMENT_HEAD,
+    ROLES.FACULTY,
+    ROLES.ACCOUNTANT,
+  ].includes(role as "institution_admin" | "department_head" | "faculty" | "accountant");
+}
+
+export function isPlatformRole(role: RoleType | null): boolean {
+  return role === ROLES.SUPER_ADMIN;
+}
+
+export function hasRole(
+  user: AuthUser | null | undefined,
+  roles: readonly RoleType[],
+): boolean {
+  const activeRole = getActiveRoleCode(user);
+
+  if (!activeRole) {
+    return false;
+  }
+
+  return roles.includes(activeRole);
+}

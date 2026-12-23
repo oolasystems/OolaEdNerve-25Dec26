@@ -85,6 +85,8 @@ const StudentDashboardPage = lazy(
 const StudentServicePage = lazy(
   () => import("../modules/students/pages/StudentServicePage")
 );
+const ExternalExaminerManagementPage = lazy(() => import("../modules/examinations/pages/ExternalExaminerManagementPage"));
+
 const ExaminationsListPage = lazy(
   () => import("../modules/examinations/pages/ExamsPage")
 );
@@ -500,6 +502,10 @@ export const router = createBrowserRouter([
           {
             path: "examinations",
             element: suspense(<ExaminationsListPage />),
+          },
+          {
+            path: "examinations/external-examiners",
+            element: suspense(<ExternalExaminerManagementPage />),
           },
           {
             path: "examinations/marks",

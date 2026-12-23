@@ -1,7 +1,7 @@
 import React from "react";
 import { useQuery } from "@tanstack/react-query";
 
-import StudentPage from "@/components/student/student-page";
+import StudentPage from "@/modules/students/components/student-page";
 import {
   Card,
   DetailRow,
@@ -10,10 +10,10 @@ import {
   StudentEmpty,
   StudentError,
   StudentLoading,
-} from "@/components/student/student-ui";
+} from "@/modules/students/components/student-ui";
 import { getApiErrorMessage } from "@/lib/api-error";
 import { queryKeys } from "@/lib/query";
-import { studentApi } from "@/services/student-service";
+import { studentApi } from "@/modules/students/services/student-service";
 
 export default function SubjectRegistrationScreen() {
   const { data, isLoading, isError, error, refetch, isRefetching } = useQuery({

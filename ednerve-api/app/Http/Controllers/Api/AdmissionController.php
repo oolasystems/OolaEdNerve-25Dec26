@@ -1396,7 +1396,22 @@ class AdmissionController extends Controller
                 abort_unless($applicant->email_verified_at && $applicant->status === 'active', 422, 'Applicant must activate and verify the applicant account first.');
             }
 
-            $user = $application->pre_enrolment_user_id
+            // Prefer the applicant's explicit ERP identity link. This is the
+            // canonical link once an applicant has already been provisioned.
+            $user = null;
+            if ($applicant?->erp_user_id) {
+                $user = User::where('institution_id', $institutionId)
+                    ->whereKey($applicant->erp_user_id)
+                    ->lockForUpdate()
+                    ->firstOrFail();
+                abort_unless(
+                    strtolower(trim((string) $user->email)) === $email,
+                    409,
+                    'The applicant is linked to an ERP account with a different email address. Resolve the identity link before continuing.'
+                );
+            }
+
+            $user ??= $application->pre_enrolment_user_id
                 ? User::where('institution_id', $institutionId)->whereKey($application->pre_enrolment_user_id)->lockForUpdate()->firstOrFail()
                 : User::where('institution_id', $institutionId)->where('email', $email)->lockForUpdate()->first();
             if (! $user) {
@@ -1477,7 +1492,20 @@ class AdmissionController extends Controller
                     'pin_code' => $application->pin_code,
                 ]);
             }
-            abort_if($profile->application_number !== $application->application_number, 409, 'This account is already linked to another student application.');
+            abort_if(
+                ! $this->studentProfileMatchesApplication($profile, $application, $applicant),
+                409,
+                'This account is already linked to another applicant. Verify the applicant identity or resolve the existing student record.'
+            );
+
+            // Persist the verified applicant -> ERP user association. Without
+            // this link, later admission actions may try to rediscover identity
+            // from legacy application numbers and reject the same person.
+            if ($applicant && (int) $applicant->erp_user_id !== (int) $user->id) {
+                $applicant->erp_user_id = $user->id;
+                $applicant->save();
+            }
+
             $studentRoleId = Role::where('code', 'student')->where('status', 'active')->value('id');
             abort_unless($studentRoleId, 500, 'Student role is not seeded.');
             DB::table('user_role_assignments')->updateOrInsert(
@@ -1908,9 +1936,9 @@ class AdmissionController extends Controller
                 ->first();
 
             abort_if(
-                $studentProfile && $studentProfile->application_number !== $application->application_number,
+                $studentProfile && ! $this->studentProfileMatchesApplication($studentProfile, $application, $applicant),
                 409,
-                'This ERP account is already linked to a different student record. Please resolve the existing student record before enrolment.'
+                'This ERP account is already linked to another applicant. Verify the applicant identity or resolve the existing student record.'
             );
 
             // Preserve existing profile data; populate only fields supplied by this application.
@@ -2193,9 +2221,11 @@ class AdmissionController extends Controller
             ->where('user_id', $user->id)
             ->first();
         abort_unless(
-            $studentProfile && $studentProfile->application_number === $application->application_number,
+            $studentProfile && $this->studentProfileMatchesApplication($studentProfile, $application, $application->applicant_id
+                ? AdmissionApplicant::where('institution_id', $institutionId)->whereKey($application->applicant_id)->first()
+                : null),
             409,
-            'The linked ERP account is not verified as the student account for this application. Resolve the account link before sending credentials.'
+            'The linked ERP account is not verified as the student account for this applicant. Resolve the account link before sending credentials.'
         );
 
         $isActivation = $user->status === 'pending_activation';
@@ -2265,4 +2295,92 @@ class AdmissionController extends Controller
             'password_reset_email_sent' => $isPasswordReset,
         ]);
     }
+    /**
+     * A student profile is the institution-level person record; programme-specific
+     * applications are tracked separately by student_enrolments. Permit reuse only
+     * when the existing profile can be tied to the same verified applicant identity.
+     */
+    private function studentProfileMatchesApplication(
+        StudentProfile $profile,
+        Application $application,
+        ?AdmissionApplicant $applicant,
+    ): bool {
+        // The profile created for this exact application is already an explicit
+        // application-to-student link. Do not require a separate applicant portal
+        // identity for legacy/public applications that have no applicant_id.
+        if ($profile->application_number === $application->application_number) {
+            return true;
+        }
+
+        // Reusing a profile created by a different application requires stronger
+        // identity evidence: a verified applicant and a matching ERP identity.
+        if (! $applicant || ! $applicant->email_verified_at || (int) $profile->user_id <= 0) {
+            return false;
+        }
+
+        $currentEmail = strtolower(trim((string) ($applicant->normalized_email ?: $applicant->email)));
+        if ($currentEmail === '') {
+            return false;
+        }
+
+        // A verified applicant may only reuse a student profile whose linked ERP
+        // account has the same institution-scoped, verified email identity.
+        // This also supports legacy profiles without an application_number.
+        $profileUser = User::query()
+            ->where('institution_id', $application->institution_id)
+            ->whereKey($profile->user_id)
+            ->first();
+
+        if (! $profileUser
+            || strtolower(trim((string) $profileUser->email)) !== $currentEmail) {
+            return false;
+        }
+
+        if ($profile->application_number === $application->application_number) {
+            return true;
+        }
+
+        // Explicit applicant -> ERP user linkage is authoritative after checking
+        // the verified email above.
+        if ((int) $applicant->erp_user_id === (int) $profile->user_id) {
+            return true;
+        }
+
+        if (! $profile->application_number) {
+            return true;
+        }
+
+        $originalApplication = Application::query()
+            ->where('institution_id', $application->institution_id)
+            ->where('application_number', $profile->application_number)
+            ->first(['applicant_id', 'email']);
+
+        // Legacy student profiles can outlive the source application. The exact
+        // verified email match above is the remaining identity proof in that case.
+        if (! $originalApplication) {
+            return true;
+        }
+
+        if ($originalApplication->applicant_id !== null
+            && (int) $originalApplication->applicant_id === (int) $applicant->id) {
+            return true;
+        }
+
+        $originalApplicant = $originalApplication->applicant_id
+            ? AdmissionApplicant::query()
+                ->where('institution_id', $application->institution_id)
+                ->whereKey($originalApplication->applicant_id)
+                ->first(['normalized_email', 'email', 'email_verified_at'])
+            : null;
+
+        $originalEmail = strtolower(trim((string) (
+            $originalApplicant?->normalized_email
+            ?: $originalApplicant?->email
+            ?: $originalApplication->email
+        )));
+
+        // Different verified email identities must never share a student profile.
+        return $originalEmail === '' || hash_equals($currentEmail, $originalEmail);
+    }
+
 }

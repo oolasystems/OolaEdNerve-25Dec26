@@ -4,13 +4,13 @@ export type TabItem = {
   name: string;
   title: string;
   icon: string;
-  roles: readonly string[];
+  roles: readonly RoleType[];
 };
 
 const ALL_ROLES: readonly RoleType[] = Object.values(ROLES);
 
 /**
- * Keep the persistent mobile navigation intentionally compact.
+ * Persistent mobile bottom-tab items, filtered by active role at render time.
  * All remaining modules stay available from the three-level drawer.
  */
 export const TAB_ITEMS = [
@@ -19,3 +19,15 @@ export const TAB_ITEMS = [
   { name: "/notifications", title: "Alerts", icon: "bell", roles: ALL_ROLES },
   { name: "/profile", title: "Profile", icon: "user-round", roles: ALL_ROLES },
 ] as const satisfies readonly TabItem[];
+
+export function getTabItemsForRole(role: RoleType | null): readonly TabItem[] {
+  if (!role) {
+    return [];
+  }
+
+  return TAB_ITEMS.filter((item) => item.roles.includes(role));
+}
+
+export function getWorkspaceTabs(role: RoleType | null): readonly TabItem[] {
+  return getTabItemsForRole(role);
+}

@@ -2,7 +2,7 @@ import React, { useMemo, useState } from "react";
 import { useInfiniteQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { Pressable, View } from "react-native";
 
-import StudentPage from "@/components/student/student-page";
+import StudentPage from "@/modules/students/components/student-page";
 import { AppButton } from "@/components/ui/app-button";
 import { AppInput } from "@/components/ui/app-input";
 import { AppText } from "@/components/ui/app-text";
@@ -13,11 +13,11 @@ import {
   StudentError,
   StudentLoading,
   formatDateTime,
-} from "@/components/student/student-ui";
+} from "@/modules/students/components/student-ui";
 import { useAppColors } from "@/hooks/use-app-colors";
 import { getApiErrorMessage } from "@/lib/api-error";
 import { queryKeys } from "@/lib/query";
-import { studentApi } from "@/services/student-service";
+import { studentApi } from "@/modules/students/services/student-service";
 
 type Filter = "all" | "unread" | "read";
 

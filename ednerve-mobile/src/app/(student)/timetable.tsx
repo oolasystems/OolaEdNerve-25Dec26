@@ -2,7 +2,7 @@ import React from "react";
 import { useQuery } from "@tanstack/react-query";
 import { View } from "react-native";
 
-import StudentPage from "@/components/student/student-page";
+import StudentPage from "@/modules/students/components/student-page";
 import {
   Card,
   DetailRow,
@@ -10,10 +10,10 @@ import {
   StudentEmpty,
   StudentError,
   StudentLoading,
-} from "@/components/student/student-ui";
+} from "@/modules/students/components/student-ui";
 import { getApiErrorMessage } from "@/lib/api-error";
 import { queryKeys } from "@/lib/query";
-import { studentApi } from "@/services/student-service";
+import { studentApi } from "@/modules/students/services/student-service";
 
 const DAY_LABELS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
 

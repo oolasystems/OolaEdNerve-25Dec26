@@ -3,7 +3,7 @@ import { useQuery } from "@tanstack/react-query";
 import dayjs from "dayjs";
 import { View } from "react-native";
 
-import StudentPage from "@/components/student/student-page";
+import StudentPage from "@/modules/students/components/student-page";
 import {
   Card,
   DetailRow,
@@ -12,10 +12,10 @@ import {
   StudentError,
   StudentLoading,
   formatDate,
-} from "@/components/student/student-ui";
+} from "@/modules/students/components/student-ui";
 import { getApiErrorMessage } from "@/lib/api-error";
 import { queryKeys } from "@/lib/query";
-import { studentApi } from "@/services/student-service";
+import { studentApi } from "@/modules/students/services/student-service";
 
 export default function CalendarScreen() {
   const { data, isLoading, isError, error, refetch, isRefetching } = useQuery({

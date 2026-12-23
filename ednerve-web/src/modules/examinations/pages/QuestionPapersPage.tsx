@@ -20,8 +20,8 @@ import {
 import { toast } from "sonner";
 import { useAuth } from "../../../contexts/AuthContext";
 
-import { questionBankService } from "../question-bank-api";
-import type { PaperStatus, QuestionDifficulty } from "../question-bank-api";
+import { questionBankService } from "../../../shared/services/question-bank-service";
+import type { PaperStatus, QuestionDifficulty } from "../../../shared/services/question-bank-service";
 
 import { examinationService } from "../../../shared/services/examination-service";
 

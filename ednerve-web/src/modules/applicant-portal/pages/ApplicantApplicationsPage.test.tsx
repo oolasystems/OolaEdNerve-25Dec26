@@ -8,7 +8,7 @@ const { applications, admissionOffers, respondToAdmissionOffer } = vi.hoisted(()
   admissionOffers: vi.fn(),
   respondToAdmissionOffer: vi.fn(),
 }));
-vi.mock("../api", () => ({
+vi.mock("../../../shared/services/applicant-portal-service", () => ({
   applicantApi: { applications, admissionOffers, respondToAdmissionOffer },
 }));
 

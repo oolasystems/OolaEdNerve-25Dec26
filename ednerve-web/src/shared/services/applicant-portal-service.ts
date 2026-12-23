@@ -1,4 +1,6 @@
 import axios from "axios";
+import type { ApplicantProfile } from "../types/applicant-portal";
+export type { ApplicantProfile } from "../types/applicant-portal";
 
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL;
 const APPLICANT_TOKEN_KEY = "ednerve_applicant_auth_token";
@@ -38,23 +40,6 @@ applicantClient.interceptors.request.use((config) => {
   if (token) config.headers.Authorization = `Bearer ${token}`;
   return config;
 });
-
-export interface ApplicantProfile {
-  id: number;
-  institution_id: number;
-  full_name: string;
-  email: string;
-  mobile_country_code?: string | null;
-  mobile?: string | null;
-  status: string;
-  email_verified_at?: string | null;
-  institution?: {
-    id: number;
-    code: string;
-    name: string;
-    slug?: string | null;
-  } | null;
-}
 
 export const applicantApi = {
   async register(payload: {

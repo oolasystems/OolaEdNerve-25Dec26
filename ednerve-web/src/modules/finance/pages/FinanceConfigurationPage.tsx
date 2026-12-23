@@ -3,7 +3,7 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
 import { financeService } from "../../../shared/services/finance-service";
 import { academicService } from "../../../shared/services/academic-service";
-import { examSetupService } from "../../examinations/setup-api";
+import { examSetupService } from "../../../shared/services/examination-setup-service";
 import { getApiErrorMessage } from "../../../shared/lib/api-error";
 import { Button, FormField, Input, Spinner } from "../../../shared/ui";
 import "../finance.css";

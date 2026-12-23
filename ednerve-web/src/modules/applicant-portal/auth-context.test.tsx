@@ -2,7 +2,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import { act, renderHook, waitFor } from "@testing-library/react";
 import type { ReactNode } from "react";
 
-vi.mock("./api", () => ({
+vi.mock("../../shared/services/applicant-portal-service", () => ({
   applicantApi: {
     me: vi.fn(),
     login: vi.fn(),
@@ -17,7 +17,7 @@ import {
   applicantInstitutionCode,
   applicantToken,
   type ApplicantProfile,
-} from "./api";
+} from "../../shared/services/applicant-portal-service";
 import { ApplicantAuthProvider, useApplicantAuth } from "./auth-context";
 
 const me = vi.mocked(applicantApi.me);
