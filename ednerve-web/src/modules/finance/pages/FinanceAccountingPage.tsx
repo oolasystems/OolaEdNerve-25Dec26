@@ -223,29 +223,36 @@ const FinanceAccountingPage = () => {
           )}
           <section className="institution-admin-panel">
             <h3>Chart of Accounts</h3>
-            <div className="finance-table-wrap">
-              <table className="finance-table">
+            <div className="data-table-container finance-coa-table-container">
+              <table className="data-table finance-coa-table">
+                <colgroup>
+                  <col className="finance-coa-code-col" />
+                  <col className="finance-coa-name-col" />
+                  <col className="finance-coa-type-col" />
+                  <col className="finance-coa-balance-col" />
+                  <col className="finance-coa-status-col" />
+                </colgroup>
                 <thead>
                   <tr>
-                    <th>Code</th>
-                    <th>Account</th>
-                    <th>Type</th>
-                    <th>Normal balance</th>
-                    <th>Status</th>
+                    <th scope="col">Code</th>
+                    <th scope="col">Account</th>
+                    <th scope="col">Type</th>
+                    <th scope="col">Normal balance</th>
+                    <th scope="col">Status</th>
                   </tr>
                 </thead>
                 <tbody>
-                  {accounts.map((a) => (
+                  {accounts.length ? accounts.map((a) => (
                     <tr key={a.id}>
-                      <td>{a.code}</td>
-                      <td>
-                        <strong>{a.name}</strong>
-                      </td>
-                      <td>{a.account_type}</td>
+                      <td className="finance-coa-code">{a.code}</td>
+                      <td className="finance-coa-name"><strong>{a.name}</strong></td>
+                      <td><span className="finance-coa-type">{a.account_type}</span></td>
                       <td>{a.normal_balance}</td>
-                      <td>{a.status}</td>
+                      <td><span className={`finance-coa-status finance-coa-status-${a.status}`}>{a.status}</span></td>
                     </tr>
-                  ))}
+                  )) : (
+                    <tr><td colSpan={5} className="data-table-message">No accounts have been configured yet.</td></tr>
+                  )}
                 </tbody>
               </table>
             </div>

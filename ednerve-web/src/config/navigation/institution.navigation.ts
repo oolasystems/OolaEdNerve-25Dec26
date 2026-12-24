@@ -29,8 +29,6 @@ import {
   Calculator,
   PiggyBank,
   Truck,
-  Boxes,
-  FileSpreadsheet,
   LayoutGrid,
   ChartBar,
   FileSearch,

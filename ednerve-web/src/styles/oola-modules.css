@@ -10108,3 +10108,295 @@ body.ednerve-embedded #root {
     padding: 14px;
   }
 }
+
+/* PRN Configuration – restore structured form, component editor and mapping layout */
+.prn-config-page {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-width: 0;
+}
+.prn-config-page > .page-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-bottom: 0;
+}
+.prn-config-page > .page-header > div { min-width: 0; }
+.prn-config-page > .page-header h1 {
+  margin: 0 0 6px;
+  color: var(--text-primary);
+  font-size: clamp(1.45rem, 2vw, 1.85rem);
+  font-weight: 700;
+}
+.prn-config-page > .page-header p {
+  margin: 0;
+  color: var(--text-secondary);
+}
+.prn-config-page .prn-panel {
+  min-width: 0;
+  padding: 22px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+}
+.prn-config-page .prn-panel-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+.prn-config-page .prn-panel-heading h2 {
+  margin: 0 0 5px;
+  color: var(--text-primary);
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+.prn-config-page .prn-panel-heading p {
+  margin: 0;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+.prn-config-page .prn-rule-settings {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px 18px;
+  align-items: end;
+}
+.prn-config-page .prn-rule-settings > label,
+.prn-config-page .prn-component-fields > label {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 6px;
+  color: var(--text-primary);
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+}
+.prn-config-page input:not([type="checkbox"]),
+.prn-config-page select {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  min-height: 42px;
+  padding: 9px 12px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--text-primary);
+  font: inherit;
+  font-weight: 400;
+}
+.prn-config-page input:focus,
+.prn-config-page select:focus {
+  outline: 2px solid color-mix(in srgb, var(--ring) 35%, transparent);
+  outline-offset: 1px;
+  border-color: var(--border-accent);
+}
+.prn-config-page .prn-check {
+  display: flex;
+  min-height: 42px;
+  flex-direction: row;
+  align-items: center;
+  gap: 9px;
+  color: var(--text-primary);
+  font-size: var(--font-size-sm);
+  font-weight: 500;
+  line-height: 1.4;
+}
+.prn-config-page .prn-check input[type="checkbox"],
+.prn-config-page .prn-table input[type="checkbox"] {
+  width: 17px;
+  height: 17px;
+  flex: 0 0 auto;
+  margin: 0;
+  accent-color: var(--brand-teal);
+}
+.prn-config-page .prn-components-heading {
+  align-items: center;
+  margin-top: 26px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+}
+.prn-config-page .prn-add-component {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: min(100%, 360px);
+}
+.prn-config-page .prn-add-component select { flex: 1; }
+.prn-config-page .prn-component-list {
+  display: grid;
+  gap: 10px;
+}
+.prn-config-page .prn-component-row {
+  display: grid;
+  grid-template-columns: 84px minmax(0, 1fr) 40px;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface-secondary);
+}
+.prn-config-page .prn-component-order {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.prn-config-page .prn-component-order button,
+.prn-config-page .prn-icon-button {
+  display: inline-flex;
+  width: 32px;
+  height: 32px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--text-secondary);
+}
+.prn-config-page .prn-component-order button:disabled {
+  opacity: .35;
+  cursor: not-allowed;
+}
+.prn-config-page .prn-component-order strong {
+  min-width: 18px;
+  color: var(--text-muted);
+  text-align: center;
+  font-size: var(--font-size-sm);
+}
+.prn-config-page .prn-component-fields {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(150px, 1fr));
+  align-items: end;
+  gap: 12px 16px;
+  min-width: 0;
+}
+.prn-config-page .prn-component-fields > strong {
+  align-self: center;
+  color: var(--text-primary);
+  font-size: var(--font-size-sm);
+}
+.prn-config-page .prn-component-fields .prn-check {
+  min-height: 42px;
+}
+.prn-config-page .prn-rule-preview,
+.prn-config-page .prn-preview-result {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 16px;
+  padding: 14px 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface-accent);
+}
+.prn-config-page .prn-rule-preview span,
+.prn-config-page .prn-preview-result span {
+  color: var(--text-secondary);
+  font-size: var(--font-size-sm);
+}
+.prn-config-page .prn-rule-preview strong,
+.prn-config-page .prn-preview-result strong {
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  overflow-wrap: anywhere;
+}
+.prn-config-page .prn-hint {
+  margin: 0 0 14px;
+  color: var(--text-secondary);
+  font-size: var(--font-size-sm);
+  line-height: 1.55;
+}
+.prn-config-page .prn-table-wrap {
+  width: 100%;
+  margin: 12px 0 16px;
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+.prn-config-page table.prn-table {
+  width: 100%;
+  min-width: 780px;
+  border-collapse: collapse;
+  table-layout: fixed;
+  background: var(--surface);
+}
+.prn-config-page .prn-table th {
+  padding: 12px 14px;
+  background: var(--surface-secondary);
+  color: var(--text-primary);
+  border-bottom: 1px solid var(--border-strong);
+  font-size: var(--font-size-sm);
+  font-weight: 700;
+  text-align: left;
+  white-space: nowrap;
+}
+.prn-config-page .prn-table td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+}
+.prn-config-page .prn-table tbody tr:nth-child(even) td {
+  background: var(--surface-secondary);
+}
+.prn-config-page .prn-table tbody tr:hover td {
+  background: var(--surface-accent);
+}
+.prn-config-page .prn-table tbody tr:last-child td { border-bottom: 0; }
+.prn-config-page .prn-table th:nth-child(1) { width: 17%; }
+.prn-config-page .prn-table th:nth-child(2),
+.prn-config-page .prn-table th:nth-child(3) { width: 17%; }
+.prn-config-page .prn-table th:nth-child(4) { width: 31%; }
+.prn-config-page .prn-table th:nth-child(5) { width: 9%; }
+.prn-config-page .prn-table th:nth-child(6) { width: 9%; }
+.prn-config-page .prn-table input:not([type="checkbox"]),
+.prn-config-page .prn-table select {
+  min-height: 38px;
+  padding: 7px 9px;
+}
+.prn-config-page .prn-table td:nth-child(5) { text-align: center; }
+.prn-config-page .prn-audit-list {
+  display: grid;
+  gap: 0;
+}
+.prn-config-page .prn-audit-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 13px 0;
+  border-bottom: 1px solid var(--border);
+}
+.prn-config-page .prn-audit-row:last-child { border-bottom: 0; }
+.prn-config-page .prn-audit-row > div {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+}
+.prn-config-page .prn-audit-row strong { color: var(--text-primary); }
+.prn-config-page .prn-audit-row span,
+.prn-config-page .prn-audit-row small { color: var(--text-secondary); }
+@media (max-width: 900px) {
+  .prn-config-page .prn-rule-settings { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .prn-config-page .prn-component-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+  .prn-config-page { gap: 14px; }
+  .prn-config-page .prn-panel { padding: 16px; }
+  .prn-config-page .prn-rule-settings,
+  .prn-config-page .prn-component-fields { grid-template-columns: minmax(0, 1fr); }
+  .prn-config-page .prn-components-heading,
+  .prn-config-page .prn-panel-heading { align-items: stretch; flex-direction: column; }
+  .prn-config-page .prn-add-component { min-width: 0; width: 100%; }
+  .prn-config-page .prn-component-row { grid-template-columns: 1fr 36px; }
+  .prn-config-page .prn-component-order { grid-column: 1 / -1; }
+  .prn-config-page .prn-audit-row { align-items: flex-start; flex-direction: column; }
+}

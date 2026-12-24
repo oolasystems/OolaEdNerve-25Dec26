@@ -780,3 +780,83 @@
     padding: 14px;
   }
 }
+
+/* Chart of Accounts – align with the shared Users/DataTable presentation */
+.finance-page .finance-coa-table-container {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+}
+.finance-page table.data-table.finance-coa-table {
+  width: 100%;
+  min-width: 760px;
+  border-collapse: collapse;
+  table-layout: fixed;
+  text-align: left;
+  font-variant-numeric: tabular-nums;
+}
+.finance-page .finance-coa-code-col { width: 13%; }
+.finance-page .finance-coa-name-col { width: 35%; }
+.finance-page .finance-coa-type-col { width: 18%; }
+.finance-page .finance-coa-balance-col { width: 20%; }
+.finance-page .finance-coa-status-col { width: 14%; }
+.finance-page table.data-table.finance-coa-table thead th {
+  padding: 14px 16px;
+  background: var(--surface-secondary);
+  color: var(--text-primary);
+  border-bottom: 1px solid var(--border-strong);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: normal;
+  text-align: left;
+  text-transform: none;
+}
+.finance-page table.data-table.finance-coa-table tbody td {
+  padding: 13px 16px;
+  color: var(--text-primary);
+  border-bottom: 1px solid var(--border);
+  font-size: var(--font-size-sm);
+  line-height: 1.45;
+  vertical-align: middle;
+  text-align: left;
+  background: var(--surface);
+}
+.finance-page table.data-table.finance-coa-table tbody tr:nth-child(even) td {
+  background: var(--surface-secondary);
+}
+.finance-page table.data-table.finance-coa-table tbody tr:hover td {
+  background: var(--surface-accent);
+}
+.finance-page table.data-table.finance-coa-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+.finance-page .finance-coa-code {
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+.finance-page .finance-coa-name strong {
+  color: var(--text-primary);
+  font-weight: var(--font-weight-semibold);
+}
+.finance-page .finance-coa-type {
+  text-transform: capitalize;
+}
+.finance-page .finance-coa-status {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface-secondary);
+  color: var(--text-secondary);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  text-transform: capitalize;
+}
+.finance-page .finance-coa-status-active {
+  border-color: color-mix(in srgb, var(--success) 35%, var(--border));
+  background: var(--success-bg);
+  color: var(--success-strong);
+}
