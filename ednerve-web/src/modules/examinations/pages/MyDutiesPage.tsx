@@ -1,4 +1,3 @@
-import "../examinations.css";
 import { useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { CalendarDays, CheckCircle, RefreshCw, XCircle } from "lucide-react";

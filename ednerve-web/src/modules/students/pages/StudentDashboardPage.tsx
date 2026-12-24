@@ -1,9 +1,6 @@
 import { GraduationCap, IdCard, CalendarDays } from "lucide-react";
 import { useAuth } from "../../../contexts/AuthContext";
 import { Alert } from "../../../shared/ui";
-import "../../institution/institution.css";
-import "./student.css";
-
 export default function StudentDashboardPage() {
   const { user } = useAuth();
   const profile = user?.student_profile;

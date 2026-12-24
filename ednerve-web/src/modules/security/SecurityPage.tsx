@@ -15,7 +15,6 @@ import QRCode from "qrcode";
 import { toast } from "sonner";
 
 import { securityService } from "../../shared/services/security-service";
-import "./security.css";
 import { getApiErrorMessage } from "../../shared/lib/api-error";
 import { useAuth } from "../../contexts/AuthContext";
 import { isInstitutionAdmin, isPlatformAdmin } from "../../shared/lib/rbac";

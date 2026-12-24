@@ -1,4 +1,3 @@
-import "../examinations.css";
 import { useState } from "react";
 import { Copy, ListChecks, Plus, ShieldCheck, Trash2 } from "lucide-react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
@@ -51,7 +50,7 @@ const ExamOrdinancesPage = () => {
   const canManage = isInstitutionAdmin(user);
 
   const ordinancesQuery = useQuery({
-    queryKey: ["exam-infra", "ordinances"],
+    queryKey: ["exam-infra", "ordinances", user?.institution_id ?? null],
     queryFn: () => examSetupService.listOrdinances(),
   });
   const ordinances = ordinancesQuery.data ?? [];
@@ -156,15 +155,15 @@ const ExamOrdinancesPage = () => {
             <tbody>
               {ordinances.map((o) => (
                 <tr key={o.id}>
-                  <td className="exam-data-table-cell"><button type="button" className="institution-link" onClick={() => openEdit(o)}><span className="institution-mono">{o.code}</span></button></td>
+                  <td className="exam-data-table-cell"><Button type="button" className="institution-link" onClick={() => openEdit(o)} variant="ghost"><span className="institution-mono">{o.code}</span></Button></td>
                   <td className="exam-data-table-cell">{o.name}</td>
                   <td className="exam-data-table-cell">{Number(o.attendance_threshold)}%</td>
                   <td className="exam-data-table-cell">{o.is_default && <Badge tone="info">default</Badge>}</td>
                   <td className="exam-data-table-cell"><Badge tone={o.status === "active" ? "success" : "warning"}>{o.status}</Badge></td>
                   <td className="exam-data-table-cell">
-                    <button type="button" className="timetable-icon-btn" title="Set as default" onClick={() => setDefault(o)}><Copy size={15} /></button>
+                    <Button type="button" className="timetable-icon-btn" title="Set as default" onClick={() => setDefault(o)} variant="ghost"><Copy size={15} /></Button>
                     {!o.is_default && canManage && (
-                      <button type="button" className="timetable-icon-btn" title="Archive" onClick={() => archive(o)}><Trash2 size={15} /></button>
+                      <Button type="button" className="timetable-icon-btn" title="Archive" onClick={() => archive(o)} variant="ghost"><Trash2 size={15} /></Button>
                     )}
                   </td>
                 </tr>

@@ -73,6 +73,7 @@ describe("SecurityPage", () => {
       login: vi.fn(),
       completeMfa: vi.fn(),
       logout: vi.fn(),
+      updateUser: vi.fn(),
     });
     mockStatus(mfaStatus);
     patch.mockResolvedValue({ data: { message: "Alert acknowledged.", alert: alerts[0] } });

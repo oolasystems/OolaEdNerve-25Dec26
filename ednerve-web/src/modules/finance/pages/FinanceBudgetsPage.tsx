@@ -2,12 +2,11 @@ import { useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
 import { CheckCircle2, Plus, Send, Layout } from "lucide-react";
-import { Button, FormField, Input, Spinner } from "../../../shared/ui";
+import { Button, FormField, Input, Spinner, Select } from "../../../shared/ui";
 import { getApiErrorMessage } from "../../../shared/lib/api-error";
 import { useAuth } from "../../../contexts/AuthContext";
 import { canAccess, toRbacSubject } from "../../../shared/lib/rbac";
 import { financeAccountingService } from "../../../shared/services/finance-service";
-import "../finance.css";
 
 const FinanceBudgetsPage = () => {
   const { user } = useAuth();
@@ -43,14 +42,14 @@ const FinanceBudgetsPage = () => {
     {canManage && <section className="institution-admin-panel">
       <h3>Create Budget</h3>
       <div className="institution-form-grid">
-        <FormField label="Financial period" htmlFor="finance-budget-period" required><select className="filter-select" value={form.financial_period_id} onChange={e=>setForm(v=>({...v,financial_period_id:e.target.value}))}><option value="">Select period</option>{periods.map(p=><option key={p.id} value={p.id}>{p.name}</option>)}</select></FormField>
+        <FormField label="Financial period" htmlFor="finance-budget-period" required><Select className="filter-select" value={form.financial_period_id} onChange={e=>setForm(v=>({...v,financial_period_id:e.target.value}))}><option value="">Select period</option>{periods.map(p=><option key={p.id} value={p.id}>{p.name}</option>)}</Select></FormField>
         <FormField label="Budget code" htmlFor="finance-budget-code" required><Input value={form.code} onChange={e=>setForm(v=>({...v,code:e.target.value.toUpperCase()}))} placeholder="BUD-2026-001"/></FormField>
         <FormField label="Budget name" htmlFor="finance-budget-name" required><Input value={form.name} onChange={e=>setForm(v=>({...v,name:e.target.value}))} placeholder="Academic Operations Budget"/></FormField>
         <FormField label="Notes" htmlFor="finance-budget-notes"><Input value={form.notes} onChange={e=>setForm(v=>({...v,notes:e.target.value}))} placeholder="Optional notes"/></FormField>
       </div>
       <h4>Account Allocations</h4>
       {lines.map((line,index)=><div className="institution-form-grid" key={index}>
-        <FormField label={`Account ${index+1}`} htmlFor={`finance-budget-line-${index+1}-account`} required><select className="filter-select" value={line.finance_account_id} onChange={e=>setLines(v=>v.map((x,i)=>i===index?{...x,finance_account_id:e.target.value}:x))}><option value="">Select expense / asset account</option>{accounts.map(a=><option key={a.id} value={a.id}>{a.code} — {a.name}</option>)}</select></FormField>
+        <FormField label={`Account ${index+1}`} htmlFor={`finance-budget-line-${index+1}-account`} required><Select className="filter-select" value={line.finance_account_id} onChange={e=>setLines(v=>v.map((x,i)=>i===index?{...x,finance_account_id:e.target.value}:x))}><option value="">Select expense / asset account</option>{accounts.map(a=><option key={a.id} value={a.id}>{a.code} — {a.name}</option>)}</Select></FormField>
         <FormField label="Allocated amount (₹)" htmlFor={`finance-budget-line-${index+1}-amount`} required><Input type="number" min="0.01" step="0.01" value={line.allocated_amount} onChange={e=>setLines(v=>v.map((x,i)=>i===index?{...x,allocated_amount:e.target.value}:x))}/></FormField>
         {lines.length>1&&<Button type="button" variant="secondary" onClick={()=>setLines(v=>v.filter((_,i)=>i!==index))}>Remove</Button>}
       </div>)}

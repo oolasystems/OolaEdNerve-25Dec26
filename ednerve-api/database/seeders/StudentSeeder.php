@@ -158,7 +158,7 @@ class StudentSeeder extends Seeder
         }
 
         $user = DB::table('users')
-            ->where('email', 'irshad_ahmad@hotmail.com')
+            ->where('email', 'irshadasami@gmail.com')
             ->where('institution_id', $institution->id)
             ->where('account_type', 'institution')
             ->first();
@@ -200,7 +200,7 @@ class StudentSeeder extends Seeder
         $profileId = DB::table('student_profiles')->insertGetId([
             'institution_id' => $institution->id,
             'user_id' => $user->id,
-            'application_number' => 'JSPM-2026-IRSHAD-DEMO',
+            'application_number' => 'JSPM-2026-IRSHAD-0001',
             'registration_number' => null,
             'programme_id' => $programme->id,
             'academic_session_id' => $session->id,
@@ -235,7 +235,7 @@ class StudentSeeder extends Seeder
             'academic_unit_id' => $academicUnit?->id,
             'faculty_id' => $academicUnit?->faculty_id,
             'school_id' => $academicUnit?->school_id,
-            'enrolment_number' => 'JSPM-2026-IRSHAD-DEMO',
+            'enrolment_number' => 'JSPM-2026-IRSHAD-0001',
             'status' => 'active',
             'admitted_on' => '2026-08-01',
             'enrolled_at' => '2026-08-01 09:00:00',

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Save } from "lucide-react";
+import { BellRing, Save } from "lucide-react";
 import { toast } from "sonner";
 
 import {
@@ -15,8 +15,6 @@ import {
 } from "../../../shared/ui";
 import { getApiErrorMessage } from "../../../shared/lib/api-error";
 import type { NotificationPreferenceItem } from "../../../shared/types/notification";
-import "../notifications.css";
-
 export default function NotificationPreferencesPage() {
   const prefsQuery = useNotificationPreferences();
   const updateMutation = useUpdateNotificationPreferences();
@@ -77,26 +75,37 @@ export default function NotificationPreferencesPage() {
 
   return (
     <div className="notification-page-stack">
-      <Card>
-        <div className="notification-toolbar">
-          <div>
-            <h2 style={{ margin: "0 0 4px", fontSize: "var(--font-size-xl)" }}>
-              Channel Preferences
-            </h2>
-            <p style={{ margin: 0, color: "var(--text-secondary)" }}>
-              Choose how you want to receive notifications for each ERP module.
-            </p>
+      <Card className="notification-preferences-header-card">
+        <div className="notification-preferences-header">
+          <div className="notification-preferences-heading">
+            <span className="notification-preferences-icon" aria-hidden="true">
+              <BellRing size={20} />
+            </span>
+            <div className="notification-preferences-heading-copy">
+              <h2>Notification delivery</h2>
+              <p>
+                Choose which updates you receive in the app and by email.
+                These settings apply to each ERP module independently.
+              </p>
+            </div>
           </div>
-          {editable && (
-            <Button
-              variant="primary"
-              disabled={!dirty || updateMutation.isPending}
-              onClick={() => void handleSave()}
-            >
-              <Save size={15} />
-              {updateMutation.isPending ? "Saving..." : "Save Preferences"}
-            </Button>
-          )}
+          <div className="notification-preferences-header-actions">
+            {dirty && (
+              <span className="notification-preferences-unsaved">
+                Unsaved changes
+              </span>
+            )}
+            {editable && (
+              <Button
+                variant="primary"
+                disabled={!dirty || updateMutation.isPending}
+                onClick={() => void handleSave()}
+              >
+                <Save size={15} />
+                {updateMutation.isPending ? "Saving..." : "Save changes"}
+              </Button>
+            )}
+          </div>
         </div>
       </Card>
 

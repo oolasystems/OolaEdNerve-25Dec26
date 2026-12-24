@@ -6,9 +6,13 @@ use App\Models\Institution;
 use App\Models\Role;
 use App\Models\User;
 use App\Models\ExternalExaminer;
+use App\Models\ExternalPersonProfile;
+use App\Models\ExternalPersonEmailChange;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Mail;
+use Illuminate\Support\Facades\Schema;
 use Laravel\Sanctum\Sanctum;
 use Tests\TestCase;
 
@@ -27,6 +31,9 @@ class ExternalExaminerManagementTest extends TestCase
         $id = $created->json('examiner.id');
         $this->getJson('/api/external-examiners')->assertOk()->assertJsonCount(1, 'examiners');
         $this->assertDatabaseHas('external_examiners', ['id' => $id, 'institution_id' => $a->id]);
+        $this->assertDatabaseHas('external_person_profiles', ['contact_email' => 'external@example.edu']);
+        $this->assertFalse(Schema::hasColumn('external_examiners', 'email'));
+        $this->assertTrue(Schema::hasColumn('external_person_profiles', 'contact_email'));
         $this->assertDatabaseMissing('external_examiners', ['id' => $id, 'institution_id' => $b->id]);
     }
 
@@ -40,12 +47,166 @@ class ExternalExaminerManagementTest extends TestCase
     }
 
 
+
+    public function test_editing_linked_examiner_email_updates_the_single_user_identity(): void
+    {
+        Mail::fake();
+        $institution = $this->institution('EXMAIL');
+        $admin = $this->admin($institution);
+        $user = User::create([
+            'account_type' => 'institution', 'institution_id' => $institution->id,
+            'name' => 'Dr Linked', 'email' => 'old.examiner@example.edu',
+            'password' => Hash::make('StrongPassword123!'), 'status' => 'active',
+            'email_verified_at' => now(),
+        ]);
+        $person = ExternalPersonProfile::create([
+            'institution_id' => $institution->id, 'user_id' => $user->id,
+            'person_type' => 'external_examiner', 'name' => 'Dr Linked',
+            'contact_email' => 'old.examiner@example.edu',
+        ]);
+        $examiner = ExternalExaminer::create([
+            'institution_id' => $institution->id, 'external_person_id' => $person->id,
+            'examiner_type' => 'external', 'name' => 'Dr Linked',
+        ]);
+
+        Sanctum::actingAs($admin);
+        $this->patchJson('/api/external-examiners/'.$examiner->id, [
+            'email' => 'new.examiner@example.edu',
+        ])->assertOk()->assertJsonPath('email_verification_pending', true);
+
+        $this->assertDatabaseHas('users', ['id' => $user->id, 'email' => 'new.examiner@example.edu', 'email_verified_at' => null]);
+        $this->assertDatabaseHas('external_person_profiles', ['id' => $person->id, 'contact_email' => 'new.examiner@example.edu']);
+        $this->assertDatabaseMissing('users', ['email' => 'old.examiner@example.edu']);
+        $this->assertDatabaseHas('external_person_email_changes', [
+            'user_id' => $user->id, 'old_email' => 'old.examiner@example.edu',
+            'new_email' => 'new.examiner@example.edu', 'requested_by' => $admin->id,
+        ]);
+        $this->assertDatabaseHas('audit_logs', [
+            'event' => 'external_person.email_change.requested',
+            'module' => 'external_people',
+        ]);
+    }
+
+    public function test_external_person_email_change_verification_is_single_use(): void
+    {
+        $institution = $this->institution('EXVERIFY');
+        $user = User::create([
+            'account_type' => 'institution', 'institution_id' => $institution->id,
+            'name' => 'Dr Verify', 'email' => 'verify.new@example.edu',
+            'password' => Hash::make('StrongPassword123!'), 'status' => 'active',
+        ]);
+        $person = ExternalPersonProfile::create([
+            'institution_id' => $institution->id, 'user_id' => $user->id,
+            'person_type' => 'external_examiner', 'name' => 'Dr Verify',
+            'contact_email' => 'verify.new@example.edu',
+        ]);
+        $rawToken = str_repeat('a', 64);
+        $change = ExternalPersonEmailChange::create([
+            'institution_id' => $institution->id, 'external_person_id' => $person->id,
+            'user_id' => $user->id, 'old_email' => 'verify.old@example.edu',
+            'new_email' => 'verify.new@example.edu', 'token_hash' => hash('sha256', $rawToken),
+            'expires_at' => now()->addHour(),
+        ]);
+
+        $this->postJson('/api/public/external-person/verify-email', ['token' => $rawToken])
+            ->assertOk();
+        $this->assertNotNull($user->fresh()->email_verified_at);
+        $this->assertNotNull($change->fresh()->verified_at);
+
+        $this->postJson('/api/public/external-person/verify-email', ['token' => $rawToken])
+            ->assertUnprocessable();
+    }
+
+    public function test_expired_external_person_email_change_is_marked_expired(): void
+    {
+        $institution = $this->institution('EXEXPIRED');
+        $user = User::create([
+            'account_type' => 'institution', 'institution_id' => $institution->id,
+            'name' => 'Dr Expired', 'email' => 'expired@example.edu',
+            'password' => Hash::make('StrongPassword123!'), 'status' => 'active',
+        ]);
+        $person = ExternalPersonProfile::create([
+            'institution_id' => $institution->id, 'user_id' => $user->id,
+            'person_type' => 'external_examiner', 'name' => 'Dr Expired',
+            'contact_email' => 'expired@example.edu',
+        ]);
+        $rawToken = str_repeat('b', 64);
+        $change = ExternalPersonEmailChange::create([
+            'institution_id' => $institution->id, 'external_person_id' => $person->id,
+            'user_id' => $user->id, 'old_email' => 'expired.old@example.edu',
+            'new_email' => 'expired@example.edu', 'token_hash' => hash('sha256', $rawToken),
+            'expires_at' => now()->subMinute(),
+        ]);
+
+        $this->postJson('/api/public/external-person/verify-email', ['token' => $rawToken])
+            ->assertUnprocessable();
+        $this->assertNotNull($change->fresh()->expired_at);
+        $this->assertNull($user->fresh()->email_verified_at);
+    }
+
+
+    public function test_institution_admin_can_verify_external_person_profile_and_audit_it(): void
+    {
+        $institution = $this->institution('EXPROFILEVERIFY');
+        $admin = $this->admin($institution);
+        $person = ExternalPersonProfile::create([
+            'institution_id' => $institution->id,
+            'person_type' => 'visiting_faculty',
+            'name' => 'Dr Visiting',
+            'contact_email' => 'visiting@example.edu',
+        ]);
+
+        Sanctum::actingAs($admin);
+        $this->patchJson('/api/external-people/'.$person->id.'/verify-profile', [
+            'verification_note' => 'Identity and credentials checked.',
+        ])->assertOk()
+            ->assertJsonPath('message', 'External-person profile verified successfully.')
+            ->assertJsonPath('person.verified_by', $admin->id)
+            ->assertJsonPath('person.verification_note', 'Identity and credentials checked.');
+
+        $this->assertDatabaseHas('external_person_profiles', [
+            'id' => $person->id,
+            'verified_by' => $admin->id,
+            'verification_note' => 'Identity and credentials checked.',
+        ]);
+        $this->assertDatabaseHas('audit_logs', [
+            'institution_id' => $institution->id,
+            'actor_user_id' => $admin->id,
+            'event' => 'external_person.profile.verified',
+            'module' => 'external_people',
+            'subject_id' => $person->id,
+        ]);
+    }
+
+    public function test_external_person_profile_verification_cannot_cross_institution_boundary(): void
+    {
+        $institutionA = $this->institution('EXPROFILEA');
+        $institutionB = $this->institution('EXPROFILEB');
+        $person = ExternalPersonProfile::create([
+            'institution_id' => $institutionB->id,
+            'person_type' => 'visiting_faculty',
+            'name' => 'Other Institution',
+            'contact_email' => 'other.institution@example.edu',
+        ]);
+
+        Sanctum::actingAs($this->admin($institutionA));
+        $this->patchJson('/api/external-people/'.$person->id.'/verify-profile')
+            ->assertNotFound();
+
+        $this->assertDatabaseHas('external_person_profiles', [
+            'id' => $person->id,
+            'verified_at' => null,
+            'verified_by' => null,
+        ]);
+    }
+
     public function test_assignment_cannot_reference_an_examiner_from_another_institution(): void
     {
         $a = $this->institution('EXD');
         $b = $this->institution('EXE');
         $admin = $this->admin($a);
-        $other = ExternalExaminer::create(['institution_id' => $b->id, 'examiner_type' => 'external', 'name' => 'Other', 'email' => 'other@example.edu']);
+        $otherPerson = ExternalPersonProfile::create(['institution_id' => $b->id, 'person_type' => 'external_examiner', 'name' => 'Other', 'contact_email' => 'other@example.edu']);
+        $other = ExternalExaminer::create(['institution_id' => $b->id, 'external_person_id' => $otherPerson->id, 'examiner_type' => 'external', 'name' => 'Other']);
         Sanctum::actingAs($admin);
 
         $this->postJson('/api/external-examiner-assignments', [

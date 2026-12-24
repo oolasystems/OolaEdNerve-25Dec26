@@ -1,10 +1,11 @@
+import { OolaAlert } from "../../../components";
 import { useCallback, useEffect, useState } from "react";
 import { ArrowRight, ClipboardList, FilePlus2, FileText, RefreshCw, UserRound } from "lucide-react";
 import { Link } from "react-router-dom";
 import { useApplicantAuth } from "../auth-context";
 import { applicantApi, type ApplicantApplication } from "../../../shared/services/applicant-portal-service";
 import { getApplicantApiError } from "../api-error";
-import { Alert, Button, Card, LoadingState } from "../../../shared/ui";
+import { Button, Card, LoadingState } from "../../../shared/ui";
 
 export default function ApplicantDashboardPage() {
   const { applicant } = useApplicantAuth();
@@ -69,9 +70,9 @@ export default function ApplicantDashboardPage() {
       </div>
 
       {!applicant?.email_verified_at && (
-        <Alert tone="warning">Your email verification is pending. Please complete email verification to access all applicant services.</Alert>
+        <OolaAlert role="alert" variant="warning">Your email verification is pending. Please complete email verification to access all applicant services.</OolaAlert>
       )}
-      {error && <Alert tone="error">{error}</Alert>}
+      {error && <OolaAlert role="alert" variant="error">{error}</OolaAlert>}
 
       <div className="applicant-dashboard-grid">
         <Card className="applicant-dashboard-stat">

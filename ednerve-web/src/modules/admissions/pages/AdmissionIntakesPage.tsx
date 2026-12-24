@@ -1,5 +1,6 @@
+import { OolaDataTable } from "../../../components";
+import { OolaAlert, OolaBadge, OolaFormField, OolaInput } from "../../../components";
 import { CalendarCheck2, Plus, Pencil, Trash2, DoorOpen, DoorClosed } from "lucide-react";
-import "../admissions.css";
 import { useMemo, useState } from "react";
 import { useQuery, useQueryClient, useMutation } from "@tanstack/react-query";
 import { toast } from "sonner";
@@ -17,20 +18,10 @@ import { getApiErrorMessage } from "../../../shared/lib/api-error";
 
 import { academicService } from "../../../shared/services/academic-service";
 
-import {
-  DataTable,
-  FilterSelect,
-} from "../../../shared/crud";
-import type { DataTableColumn } from "../../../shared/crud";
-import {
-  Alert,
-  Badge,
-  Button,
-  FormField,
-  Input,
+import { FilterSelect } from "../../../shared/crud";
+import { Button,
   Modal,
-  SearchInput,
-} from "../../../shared/ui";
+  SearchInput } from "../../../shared/ui";
 import { Search } from "lucide-react";
 
 const EMPTY_LIST: never[] = [];
@@ -208,7 +199,7 @@ const AdmissionIntakesPage = () => {
     saveMutation.mutate();
   };
 
-  const columns: DataTableColumn<AdmissionIntake>[] = [
+  const columns: import("../../../components").OolaDataTableColumn<AdmissionIntake>[] = [
     {
       key: "intake",
       header: "Intake",
@@ -265,11 +256,11 @@ const AdmissionIntakesPage = () => {
       header: "Status",
       render: (intake) =>
         intake.status === "open" ? (
-          <Badge tone="success" dot>
+          <OolaBadge variant="success">
             open
-          </Badge>
+          </OolaBadge>
         ) : (
-          <Badge tone="warning">closed</Badge>
+          <OolaBadge variant="warning">closed</OolaBadge>
         ),
     },
     ...(canManage
@@ -322,7 +313,7 @@ const AdmissionIntakesPage = () => {
                 </button>
               </span>
             ),
-          } as DataTableColumn<AdmissionIntake>,
+          } as import("../../../components").OolaDataTableColumn<AdmissionIntake>,
         ]
       : []),
   ];
@@ -333,7 +324,7 @@ const AdmissionIntakesPage = () => {
   return (
     <>
       {intakesQuery.isError && (
-        <Alert tone="error" className="admissions-error">
+        <OolaAlert role="alert" variant="error" className="admissions-error">
           Unable to load admission intakes. Please try again.
           <button
             type="button"
@@ -341,7 +332,7 @@ const AdmissionIntakesPage = () => {
           >
             Retry
           </button>
-        </Alert>
+        </OolaAlert>
       )}
 
       <div className="admissions-toolbar admissions-toolbar--intakes">
@@ -371,10 +362,10 @@ const AdmissionIntakesPage = () => {
         )}
       </div>
 
-      <DataTable<AdmissionIntake>
+      <OolaDataTable
         columns={columns}
-        rows={filteredIntakes}
-        rowKey={(intake) => intake.id}
+        data={filteredIntakes}
+        getRowKey={(intake) => intake.id}
         loading={intakesQuery.isLoading}
         error={
           intakesQuery.isError ? "Admission intakes could not be loaded." : null
@@ -411,20 +402,20 @@ const AdmissionIntakesPage = () => {
           </div>
         )}
         {programmesQuery.isError && (
-          <Alert tone="error" className="admissions-error">
+          <OolaAlert role="alert" variant="error" className="admissions-error">
             Unable to load programmes.
             <button type="button" onClick={() => void programmesQuery.refetch()}>Retry</button>
-          </Alert>
+          </OolaAlert>
         )}
         {sessionsQuery.isError && (
-          <Alert tone="error" className="admissions-error">
+          <OolaAlert role="alert" variant="error" className="admissions-error">
             Unable to load academic sessions.
             <button type="button" onClick={() => void sessionsQuery.refetch()}>Retry</button>
-          </Alert>
+          </OolaAlert>
         )}
 
-        <FormField label="Name" htmlFor="intake-name" required>
-          <Input
+        <OolaFormField label="Name" htmlFor="intake-name" required>
+          <OolaInput
             id="intake-name"
             value={form.name}
             onChange={(event) =>
@@ -432,10 +423,10 @@ const AdmissionIntakesPage = () => {
             }
             placeholder="BTech CSE 2026 Admission Intake"
           />
-        </FormField>
+        </OolaFormField>
 
         <div className="admissions-form-grid">
-          <FormField label="Programme" htmlFor="intake-programme" required>
+          <OolaFormField label="Programme" htmlFor="intake-programme" required>
             <select
               id="intake-programme"
               className="filter-select"
@@ -454,9 +445,9 @@ const AdmissionIntakesPage = () => {
                 </option>
               ))}
             </select>
-          </FormField>
+          </OolaFormField>
 
-          <FormField label="Academic Session" htmlFor="intake-session" required>
+          <OolaFormField label="Academic Session" htmlFor="intake-session" required>
             <select
               id="intake-session"
               className="filter-select"
@@ -475,12 +466,12 @@ const AdmissionIntakesPage = () => {
                 </option>
               ))}
             </select>
-          </FormField>
+          </OolaFormField>
         </div>
 
         <div className="admissions-form-grid">
-          <FormField label="Opens" htmlFor="intake-open" required>
-            <Input
+          <OolaFormField label="Opens" htmlFor="intake-open" required>
+            <OolaInput
               id="intake-open"
               type="date"
               value={form.open_date}
@@ -488,10 +479,10 @@ const AdmissionIntakesPage = () => {
                 setForm((current) => ({ ...current, open_date: event.target.value }))
               }
             />
-          </FormField>
+          </OolaFormField>
 
-          <FormField label="Closes" htmlFor="intake-close" required>
-            <Input
+          <OolaFormField label="Closes" htmlFor="intake-close" required>
+            <OolaInput
               id="intake-close"
               type="date"
               value={form.close_date}
@@ -499,12 +490,12 @@ const AdmissionIntakesPage = () => {
                 setForm((current) => ({ ...current, close_date: event.target.value }))
               }
             />
-          </FormField>
+          </OolaFormField>
         </div>
 
         <div className="admissions-form-grid">
-          <FormField label="Seat Capacity" htmlFor="intake-seats" required>
-            <Input
+          <OolaFormField label="Seat Capacity" htmlFor="intake-seats" required>
+            <OolaInput
               id="intake-seats"
               type="number"
               min={1}
@@ -517,10 +508,10 @@ const AdmissionIntakesPage = () => {
                 }))
               }
             />
-          </FormField>
+          </OolaFormField>
 
-          <FormField label="Application Fee (₹)" htmlFor="intake-fee">
-            <Input
+          <OolaFormField label="Application Fee (₹)" htmlFor="intake-fee">
+            <OolaInput
               id="intake-fee"
               type="number"
               min={0}
@@ -533,10 +524,10 @@ const AdmissionIntakesPage = () => {
               }
               placeholder="1500"
             />
-          </FormField>
+          </OolaFormField>
         </div>
 
-        <FormField label="Status" htmlFor="intake-status">
+        <OolaFormField label="Status" htmlFor="intake-status">
           <select
             id="intake-status"
             className="filter-select"
@@ -551,7 +542,7 @@ const AdmissionIntakesPage = () => {
             <option value="open">Open</option>
             <option value="closed">Closed</option>
           </select>
-        </FormField>
+        </OolaFormField>
       </Modal>
     </>
   );

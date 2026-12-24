@@ -2,6 +2,7 @@ import { useMemo, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
 import { Plus, Save, Eye, Trash2, ArrowUp, ArrowDown } from "lucide-react";
+import { OolaButton } from "../../../components";
 import {
   prnConfigurationService,
   type PrnCodeMapping,
@@ -10,8 +11,6 @@ import {
   type StudentIdentifierComponentType,
 } from "../../../shared/services/admission-service";
 import { getApiErrorMessage } from "../../../shared/lib/api-error";
-import "../prn-configuration.css";
-
 const componentLabels: Record<StudentIdentifierComponentType, string> = {
   static: "Static prefix/text",
   year: "Admission year",
@@ -617,14 +616,14 @@ export default function AdmissionPrnConfigurationPage() {
               page reload.
             </p>
           </div>
-          <button
-            className="btn btn-secondary"
+          <OolaButton
+            variant="secondary"
             onClick={() =>
               setMappingDraft([...(mappingDraft ?? mappings), emptyMapping()])
             }
           >
             <Plus size={15} /> Add mapping
-          </button>
+          </OolaButton>
         </div>
         <p className="prn-hint">
           Candidates are loaded independently from the Faculty, School,

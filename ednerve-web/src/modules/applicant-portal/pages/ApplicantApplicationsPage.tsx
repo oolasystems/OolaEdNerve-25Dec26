@@ -1,9 +1,10 @@
+import { OolaAlert } from "../../../components";
 import { useCallback, useEffect, useState } from "react";
 import { FilePlus2, RefreshCw, CheckCircle2, XCircle } from "lucide-react";
 import { Link, useLocation } from "react-router-dom";
 import { applicantApi, type ApplicantApplication, type ApplicantAdmissionOffer } from "../../../shared/services/applicant-portal-service";
 import { getApplicantApiError } from "../api-error";
-import { Alert, Button, Card, LoadingState } from "../../../shared/ui";
+import { Button, Card, LoadingState } from "../../../shared/ui";
 
 const formatStatus = (status: string) => {
   if (status === "rejected") return "Declined";
@@ -100,8 +101,8 @@ export default function ApplicantApplicationsPage() {
         <Button variant="secondary" size="sm" icon={RefreshCw} onClick={() => { setLoading(true); void load(); }} loading={loading}>Refresh</Button>
       </div>
 
-      {successMessage && <Alert tone="success">{successMessage}</Alert>}
-      {error && <Alert tone="error">{error}</Alert>}
+      {successMessage && <OolaAlert role="alert" variant="success">{successMessage}</OolaAlert>}
+      {error && <OolaAlert role="alert" variant="error">{error}</OolaAlert>}
 
       {offers.length > 0 && <section className="applicant-offers-panel">
         <h2>Admission offers</h2>

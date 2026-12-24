@@ -1,4 +1,3 @@
-import "../examinations.css";
 import { useMemo, useState } from "react";
 import {
   AlertTriangle,
@@ -28,6 +27,7 @@ import {
   Input,
   Modal,
   Spinner,
+  Select,
 } from "../../../shared/ui";
 import type { Exam, ExamSubjectEntry } from "../../../shared/types/examination";
 
@@ -177,7 +177,7 @@ const ExamSetupPage = () => {
     <>
       <div className="institution-directory-toolbar exam-setup-toolbar">
         <label className="institution-mono exam-setup-label" htmlFor="setup-exam">Exam</label>
-        <select
+        <Select
           id="setup-exam"
           className="filter-select exam-setup-select"
           value={examId}
@@ -188,7 +188,7 @@ const ExamSetupPage = () => {
           {exams.map((e) => (
             <option key={e.id} value={e.id}>{e.title} ({e.status})</option>
           ))}
-        </select>
+        </Select>
         {selectedExam && <span className="institution-mono exam-setup-meta">{selectedExam.programme?.code} · {selectedExam.kind} · Sem {selectedExam.semester}</span>}
         <div className="exam-setup-actions">
           <Button variant="secondary" onClick={checkConflicts} disabled={examId === "" || checking}>
@@ -240,7 +240,7 @@ const ExamSetupPage = () => {
                       <td className="exam-data-table-cell">{room ? <span><DoorOpen size={12} aria-hidden="true" className="exam-setup-room-icon" /> {room.centre_code}/{room.code} <span className="exam-muted">({room.capacity})</span></span> : "—"}</td>
                       <td className="exam-data-table-cell">{entry.eligibility_threshold ? `${Number(entry.eligibility_threshold)}%` : "org default"}</td>
                       <td className="exam-data-table-cell">
-                        {canManage && <button type="button" className="timetable-icon-btn" onClick={() => openAssign(entry)} aria-label="Assign room and session"><ListChecks size={15} /></button>}
+                        {canManage && <Button type="button" className="timetable-icon-btn" onClick={() => openAssign(entry)} aria-label="Assign room and session" variant="ghost"><ListChecks size={15} /></Button>}
                       </td>
                     </tr>
                   );
@@ -257,16 +257,16 @@ const ExamSetupPage = () => {
         footer={<><Button variant="secondary" onClick={() => setAssignEntry(null)}>Cancel</Button><Button onClick={saveAssign}><ListChecks size={15} /> Save</Button></>}>
         <p className="exam-setup-modal-description">{assignEntry?.subject?.code} — {assignEntry?.subject?.name}</p>
         <FormField label="Exam session" htmlFor="assign-session">
-          <select id="assign-session" className="filter-select" value={assignSession} onChange={(e) => setAssignSession(e.target.value)}>
+          <Select id="assign-session" className="filter-select" value={assignSession} onChange={(e) => setAssignSession(e.target.value)}>
             <option value="">None</option>
             {sessions.map((s) => <option key={s.id} value={s.id}>{s.code} — {s.label} ({s.start_time}–{s.end_time})</option>)}
-          </select>
+          </Select>
         </FormField>
         <FormField label="Room" htmlFor="assign-room">
-          <select id="assign-room" className="filter-select" value={assignRoom} onChange={(e) => setAssignRoom(e.target.value)}>
+          <Select id="assign-room" className="filter-select" value={assignRoom} onChange={(e) => setAssignRoom(e.target.value)}>
             <option value="">None</option>
             {rooms.map((r) => <option key={r.id} value={r.id}>{r.centre_code}/{r.code} — {r.name} (capacity {r.capacity})</option>)}
-          </select>
+          </Select>
         </FormField>
         <FormField label="Eligibility threshold (%)" htmlFor="assign-threshold"><Input id="assign-threshold" type="number" min={0} max={100} value={assignThreshold} onChange={(e) => setAssignThreshold(e.target.value)} placeholder="org default (75)" /></FormField>
         <FormField label="Instructions" htmlFor="assign-instr"><Input id="assign-instr" value={assignInstructions} onChange={(e) => setAssignInstructions(e.target.value)} placeholder="Bring admit card and ID" /></FormField>
@@ -296,9 +296,9 @@ const ExamSetupPage = () => {
                   <td className="exam-data-table-cell"><Badge tone={STATUS_TONE[row.status] ?? "info"}>{row.status}</Badge></td>
                   <td className="exam-data-table-cell">
                     {row.status === "short" && canManage && (
-                      <button type="button" className="timetable-icon-btn" title="Override (audited, MFA required)" onClick={() => { setOverrideTarget(row); setOverrideReason(""); }}>
+                      <Button type="button" className="timetable-icon-btn" title="Override (audited, MFA required)" onClick={() => { setOverrideTarget(row); setOverrideReason(""); }} variant="ghost">
                         <Ban size={14} />
-                      </button>
+                      </Button>
                     )}
                   </td>
                 </tr>

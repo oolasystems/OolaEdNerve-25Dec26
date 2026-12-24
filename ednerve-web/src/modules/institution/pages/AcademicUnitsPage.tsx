@@ -6,13 +6,11 @@ import {
   Plus,
   Pencil,
   Trash2,
-  Search,
 } from "lucide-react";
 import { useQuery, useQueryClient, useMutation } from "@tanstack/react-query";
 import { toast } from "sonner";
 
 import { institutionService } from "../../../shared/services/institution-service";
-import "../institution.css";
 import BulkDataPanel from "../../../shared/bulk-data/BulkDataPanel";
 import { ACADEMIC_UNIT_TYPES } from "../../../shared/types/institution";
 import type {
@@ -28,18 +26,18 @@ import { isInstitutionAdmin } from "../../../shared/lib/rbac";
 import { getApiErrorMessage } from "../../../shared/lib/api-error";
 import { useDebouncedValue } from "../../../shared/lib/hooks/useDebouncedValue";
 
-import { DataTable } from "../../../shared/crud";
-import type { DataTableColumn } from "../../../shared/crud";
 import {
-  Alert,
-  Badge,
-  Button,
-  FormField,
-  Input,
-  Modal,
-  SearchInput,
-  StatusBadge,
-} from "../../../shared/ui";
+  OolaDataTable,
+  OolaSearch,
+  OolaBadge,
+  OolaAlert,
+  OolaModal,
+  OolaFormField,
+  OolaInput,
+  OolaTabs,
+} from "../../../components";
+import type { OolaDataTableColumn } from "../../../components";
+import { Button } from "../../../shared/ui";
 
 type Tab = "faculties" | "schools" | "units";
 
@@ -345,7 +343,7 @@ const AcademicUnitsPage = () => {
 
   if (isError) {
     return (
-      <Alert tone="error" className="institution-directory-error">
+      <OolaAlert variant="error" className="institution-directory-error">
         Unable to load academic hierarchy. Please try again.
         <button
           type="button"
@@ -353,12 +351,12 @@ const AcademicUnitsPage = () => {
         >
           Retry
         </button>
-      </Alert>
+      </OolaAlert>
     );
   }
 
   // ----- Columns -----
-  const facultyColumns: DataTableColumn<Faculty>[] = [
+  const facultyColumns: OolaDataTableColumn<Faculty>[] = [
     {
       key: "faculty",
       header: "Faculty",
@@ -377,12 +375,16 @@ const AcademicUnitsPage = () => {
     {
       key: "type",
       header: "Level",
-      render: () => <Badge tone="info">Faculty</Badge>,
+      render: () => <OolaBadge variant="info">Faculty</OolaBadge>,
     },
     {
       key: "status",
       header: "Status",
-      render: (f) => <StatusBadge status={f.status} />,
+      render: (f) => (
+        <OolaBadge variant={f.status === "active" ? "success" : "neutral"}>
+          {f.status}
+        </OolaBadge>
+      ),
     },
     ...(canManage
       ? [
@@ -414,12 +416,12 @@ const AcademicUnitsPage = () => {
                 </button>
               </span>
             ),
-          } as DataTableColumn<Faculty>,
+          } as OolaDataTableColumn<Faculty>,
         ]
       : []),
   ];
 
-  const schoolColumns: DataTableColumn<School>[] = [
+  const schoolColumns: OolaDataTableColumn<School>[] = [
     {
       key: "school",
       header: "School",
@@ -448,7 +450,11 @@ const AcademicUnitsPage = () => {
     {
       key: "status",
       header: "Status",
-      render: (s) => <StatusBadge status={s.status} />,
+      render: (s) => (
+        <OolaBadge variant={s.status === "active" ? "success" : "neutral"}>
+          {s.status}
+        </OolaBadge>
+      ),
     },
     ...(canManage
       ? [
@@ -480,12 +486,12 @@ const AcademicUnitsPage = () => {
                 </button>
               </span>
             ),
-          } as DataTableColumn<School>,
+          } as OolaDataTableColumn<School>,
         ]
       : []),
   ];
 
-  const unitColumns: DataTableColumn<AcademicUnit>[] = [
+  const unitColumns: OolaDataTableColumn<AcademicUnit>[] = [
     {
       key: "unit",
       header: "Department / Unit",
@@ -505,10 +511,10 @@ const AcademicUnitsPage = () => {
       key: "type",
       header: "Type",
       render: (u) => (
-        <Badge tone="info">
+        <OolaBadge variant="info">
           {ACADEMIC_UNIT_TYPES.find((type) => type.value === u.unit_type)
             ?.label ?? u.unit_type}
-        </Badge>
+        </OolaBadge>
       ),
     },
     {
@@ -530,7 +536,11 @@ const AcademicUnitsPage = () => {
     {
       key: "status",
       header: "Status",
-      render: (u) => <StatusBadge status={u.status} />,
+      render: (u) => (
+        <OolaBadge variant={u.status === "active" ? "success" : "neutral"}>
+          {u.status}
+        </OolaBadge>
+      ),
     },
     ...(canManage
       ? [
@@ -562,22 +572,10 @@ const AcademicUnitsPage = () => {
                 </button>
               </span>
             ),
-          } as DataTableColumn<AcademicUnit>,
+          } as OolaDataTableColumn<AcademicUnit>,
         ]
       : []),
   ];
-
-  const tabButton = (id: Tab, label: string, count: number) => (
-    <button
-      type="button"
-      className={`institution-toggle-row academic-unit-tab academic-unit-tab--${id} ${tab === id ? "active" : ""}`}
-      role="tab"
-      aria-selected={tab === id}
-      onClick={() => setTab(id)}
-    >
-      {label} ({count})
-    </button>
-  );
 
   return (
     <>
@@ -590,21 +588,33 @@ const AcademicUnitsPage = () => {
         organisational structure does not use it.
       </p>
 
-      <BulkDataPanel resource={tab === "faculties" ? "faculties" : tab === "schools" ? "schools" : "academic_units"} title={`${tab === "faculties" ? "Faculties" : tab === "schools" ? "Schools" : "Departments / Academic Units"} — Bulk Data`} onImported={invalidateHierarchy} />
-      <div className="institution-directory-toolbar academic-unit-toolbar">
-        <div
-          className="academic-unit-tabs"
-          role="tablist"
-          aria-label="Academic hierarchy level"
-        >
-          {tabButton("faculties", "Faculties", filteredFaculties.length)}
-          {tabButton("schools", "Schools", filteredSchools.length)}
-          {tabButton("units", "Departments & Units", filteredUnits.length)}
-        </div>
+      <BulkDataPanel
+        resource={
+          tab === "faculties"
+            ? "faculties"
+            : tab === "schools"
+              ? "schools"
+              : "academic_units"
+        }
+        title={`${tab === "faculties" ? "Faculties" : tab === "schools" ? "Schools" : "Departments / Academic Units"} — Bulk Data`}
+        onImported={invalidateHierarchy}
+      />
+      <div className="academic-unit-toolbar">
+        <OolaTabs
+          ariaLabel="Academic hierarchy level"
+          variant="underline"
+          value={tab}
+          onChange={(value) => setTab(value as Tab)}
+          className="academic-unit-tabs-nav"
+          tabs={[
+            { id: "faculties", label: `Faculties (${filteredFaculties.length})` },
+            { id: "schools", label: `Schools (${filteredSchools.length})` },
+            { id: "units", label: `Departments & Units (${filteredUnits.length})` },
+          ]}
+        />
 
         <div className="academic-unit-search">
-          <SearchInput
-            icon={Search}
+          <OolaSearch
             placeholder="Search by code or name..."
             value={searchInput}
             onChange={(event) => setSearchInput(event.target.value)}
@@ -626,10 +636,10 @@ const AcademicUnitsPage = () => {
       </div>
 
       {tab === "faculties" && (
-        <DataTable<Faculty>
+        <OolaDataTable<Faculty>
           columns={facultyColumns}
-          rows={filteredFaculties}
-          rowKey={(row) => row.id}
+          data={filteredFaculties}
+          getRowKey={(row) => row.id}
           loading={isLoading}
           error={null}
           emptyMessage={
@@ -641,10 +651,10 @@ const AcademicUnitsPage = () => {
       )}
 
       {tab === "schools" && (
-        <DataTable<School>
+        <OolaDataTable<School>
           columns={schoolColumns}
-          rows={filteredSchools}
-          rowKey={(row) => row.id}
+          data={filteredSchools}
+          getRowKey={(row) => row.id}
           loading={isLoading}
           error={null}
           emptyMessage={
@@ -656,10 +666,10 @@ const AcademicUnitsPage = () => {
       )}
 
       {tab === "units" && (
-        <DataTable<AcademicUnit>
+        <OolaDataTable<AcademicUnit>
           columns={unitColumns}
-          rows={filteredUnits}
-          rowKey={(row) => row.id}
+          data={filteredUnits}
+          getRowKey={(row) => row.id}
           loading={isLoading}
           error={null}
           emptyMessage={
@@ -670,7 +680,7 @@ const AcademicUnitsPage = () => {
         />
       )}
 
-      <Modal
+      <OolaModal
         open={modalOpen}
         title={
           modalMode === "faculties"
@@ -716,8 +726,8 @@ const AcademicUnitsPage = () => {
                 {facultyError}
               </div>
             )}
-            <FormField label="Code" htmlFor="fac-code" required>
-              <Input
+            <OolaFormField label="Code" htmlFor="fac-code" required>
+              <OolaInput
                 id="fac-code"
                 value={facultyForm.code}
                 onChange={(e) =>
@@ -725,9 +735,9 @@ const AcademicUnitsPage = () => {
                 }
                 placeholder="ENG"
               />
-            </FormField>
-            <FormField label="Name" htmlFor="fac-name" required>
-              <Input
+            </OolaFormField>
+            <OolaFormField label="Name" htmlFor="fac-name" required>
+              <OolaInput
                 id="fac-name"
                 value={facultyForm.name}
                 onChange={(e) =>
@@ -735,8 +745,8 @@ const AcademicUnitsPage = () => {
                 }
                 placeholder="Engineering"
               />
-            </FormField>
-            <FormField label="Status" htmlFor="fac-status">
+            </OolaFormField>
+            <OolaFormField label="Status" htmlFor="fac-status">
               <select
                 id="fac-status"
                 className="filter-select"
@@ -751,7 +761,7 @@ const AcademicUnitsPage = () => {
                 <option value="active">Active</option>
                 <option value="inactive">Inactive</option>
               </select>
-            </FormField>
+            </OolaFormField>
           </>
         )}
 
@@ -762,7 +772,7 @@ const AcademicUnitsPage = () => {
                 {schoolError}
               </div>
             )}
-            <FormField label="Faculty" htmlFor="sch-fac">
+            <OolaFormField label="Faculty" htmlFor="sch-fac">
               <select
                 id="sch-fac"
                 className="filter-select"
@@ -778,9 +788,9 @@ const AcademicUnitsPage = () => {
                   </option>
                 ))}
               </select>
-            </FormField>
-            <FormField label="Code" htmlFor="sch-code" required>
-              <Input
+            </OolaFormField>
+            <OolaFormField label="Code" htmlFor="sch-code" required>
+              <OolaInput
                 id="sch-code"
                 value={schoolForm.code}
                 onChange={(e) =>
@@ -788,9 +798,9 @@ const AcademicUnitsPage = () => {
                 }
                 placeholder="SOT"
               />
-            </FormField>
-            <FormField label="Name" htmlFor="sch-name" required>
-              <Input
+            </OolaFormField>
+            <OolaFormField label="Name" htmlFor="sch-name" required>
+              <OolaInput
                 id="sch-name"
                 value={schoolForm.name}
                 onChange={(e) =>
@@ -798,8 +808,8 @@ const AcademicUnitsPage = () => {
                 }
                 placeholder="School of Technology"
               />
-            </FormField>
-            <FormField label="Status" htmlFor="sch-status">
+            </OolaFormField>
+            <OolaFormField label="Status" htmlFor="sch-status">
               <select
                 id="sch-status"
                 className="filter-select"
@@ -814,7 +824,7 @@ const AcademicUnitsPage = () => {
                 <option value="active">Active</option>
                 <option value="inactive">Inactive</option>
               </select>
-            </FormField>
+            </OolaFormField>
           </>
         )}
 
@@ -826,7 +836,7 @@ const AcademicUnitsPage = () => {
               </div>
             )}
             <div className="institution-form-grid">
-              <FormField label="School" htmlFor="unit-school">
+              <OolaFormField label="School" htmlFor="unit-school">
                 <select
                   id="unit-school"
                   className="filter-select"
@@ -842,8 +852,8 @@ const AcademicUnitsPage = () => {
                     </option>
                   ))}
                 </select>
-              </FormField>
-              <FormField label="Faculty" htmlFor="unit-fac">
+              </OolaFormField>
+              <OolaFormField label="Faculty" htmlFor="unit-fac">
                 <select
                   id="unit-fac"
                   className="filter-select"
@@ -859,9 +869,9 @@ const AcademicUnitsPage = () => {
                     </option>
                   ))}
                 </select>
-              </FormField>
+              </OolaFormField>
             </div>
-            <FormField label="Type" htmlFor="unit-type">
+            <OolaFormField label="Type" htmlFor="unit-type">
               <select
                 id="unit-type"
                 className="filter-select"
@@ -879,10 +889,10 @@ const AcademicUnitsPage = () => {
                   </option>
                 ))}
               </select>
-            </FormField>
+            </OolaFormField>
             <div className="institution-form-grid">
-              <FormField label="Code" htmlFor="unit-code" required>
-                <Input
+              <OolaFormField label="Code" htmlFor="unit-code" required>
+                <OolaInput
                   id="unit-code"
                   value={unitForm.code}
                   onChange={(e) =>
@@ -890,11 +900,11 @@ const AcademicUnitsPage = () => {
                   }
                   placeholder="CSE"
                 />
-              </FormField>
+              </OolaFormField>
               <div />
             </div>
-            <FormField label="Name" htmlFor="unit-name" required>
-              <Input
+            <OolaFormField label="Name" htmlFor="unit-name" required>
+              <OolaInput
                 id="unit-name"
                 value={unitForm.name}
                 onChange={(e) =>
@@ -902,8 +912,8 @@ const AcademicUnitsPage = () => {
                 }
                 placeholder="Department of Computer Science"
               />
-            </FormField>
-            <FormField label="Status" htmlFor="unit-status">
+            </OolaFormField>
+            <OolaFormField label="Status" htmlFor="unit-status">
               <select
                 id="unit-status"
                 className="filter-select"
@@ -918,10 +928,10 @@ const AcademicUnitsPage = () => {
                 <option value="active">Active</option>
                 <option value="inactive">Inactive</option>
               </select>
-            </FormField>
+            </OolaFormField>
           </>
         )}
-      </Modal>
+      </OolaModal>
     </>
   );
 };

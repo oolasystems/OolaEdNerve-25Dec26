@@ -1,0 +1,43 @@
+/* Oola responsive and reduced-motion rules */
+@media(max-width:640px){
+  .oola-card__header{padding:12px}
+  .oola-card--padding-md .oola-card__body{padding:12px}
+  .oola-modal__overlay{padding:10px;align-items:flex-end}
+  .oola-modal{max-height:calc(100vh - 20px)}
+  .oola-pagination{align-items:flex-start}
+  .oola-pagination__actions{width:100%;justify-content:space-between}
+  .oola-header{flex-direction:column}
+  .oola-header__actions{width:100%}
+}
+@media(prefers-reduced-motion:reduce){
+  .oola-input,.oola-textarea,.oola-dropdown,.oola-button,.oola-switch__track,.oola-switch__track:after{transition:none}
+  .oola-button__spinner,.oola-skeleton{animation:none}
+}
+@media(prefers-reduced-motion:reduce){.oola-skeleton{animation:none}}
+@media(max-width:640px){.oola-modal__overlay{padding:10px;align-items:flex-end}.oola-modal{max-height:calc(100vh - 20px)}.oola-card__header{padding:12px}.oola-card--padding-md .oola-card__body{padding:12px}}
+
+
+@media(max-width:640px){.oola-breadcrumbs__list{gap:5px}.oola-breadcrumbs__item{gap:5px}.oola-accordion__trigger{padding:10px 12px}.oola-empty-state{min-height:130px;padding:20px 12px}}
+@media(prefers-reduced-motion:reduce){.oola-progress__bar{transition:none}}
+
+
+@media(max-width:640px){.oola-stepper--horizontal{gap:8px;overflow-x:auto;padding-bottom:4px}.oola-stepper--horizontal .oola-stepper__item{min-width:125px}.oola-stepper__description{display:none}.oola-timeline__heading{align-items:flex-start;flex-direction:column;gap:2px}.oola-stat{padding:12px}}
+@media(prefers-reduced-motion:reduce){.oola-tooltip__content{transition:none}}
+
+
+@media(max-width:640px){.oola-drawer--lg,.oola-drawer--md,.oola-drawer--sm{max-width:100%}.oola-drawer__body{padding:14px}.oola-segmented-control{max-width:100%;overflow-x:auto}.oola-segmented-control__option{flex:0 0 auto}}
+
+
+@media(max-width:640px){.oola-description-list--2,.oola-description-list--3{grid-template-columns:1fr}.oola-tree__list{padding-left:14px}.oola-chip-input__field{gap:5px}}
+
+@media(max-width:640px){.oola-command-palette__overlay{padding:8vh 8px 12px}.oola-command-palette{max-height:78vh}.oola-command-palette__results{max-height:calc(78vh - 54px)}}
+@media(prefers-reduced-motion:reduce){.oola-nav-link{transition:none}}
+
+
+@media(max-width:640px){
+  .oola-donut-chart__content{align-items:flex-start;gap:12px}
+  .oola-donut-chart__graphic{width:min(150px,42vw)}
+}
+@media(prefers-reduced-motion:reduce){
+  .oola-chart *{scroll-behavior:auto!important;transition:none!important;animation:none!important}
+}

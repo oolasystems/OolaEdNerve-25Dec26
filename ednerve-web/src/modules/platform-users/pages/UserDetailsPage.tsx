@@ -12,9 +12,8 @@ import { useQuery } from "@tanstack/react-query";
 
 import { platformUserService } from "../../../shared/services/platform-user-service";
 import EffectiveAccessPanel from "../components/EffectiveAccessPanel";
-import "../users.css";
-
-import { Alert, LoadingState, StatusBadge, Badge } from "../../../shared/ui";
+import { LoadingState, StatusBadge } from "../../../shared/ui";
+import { OolaAlert, OolaBadge } from "../../../components";
 
 const UserDetailsPage = () => {
   const { userId } = useParams<{ userId: string }>();
@@ -36,7 +35,7 @@ const UserDetailsPage = () => {
   if (!validId) {
     return (
       <div className="institution-details-state institution-details-error">
-        <Alert tone="error">Invalid user identifier.</Alert>
+        <OolaAlert variant="error">Invalid user identifier.</OolaAlert>
         <button className="btn btn-secondary" onClick={handleBack}>
           Back to Users
         </button>
@@ -51,7 +50,7 @@ const UserDetailsPage = () => {
   if (userQuery.isError || !user) {
     return (
       <div className="institution-details-state institution-details-error">
-        <Alert tone="error">Unable to load user details. Please try again.</Alert>
+        <OolaAlert variant="error">Unable to load user details. Please try again.</OolaAlert>
         <button className="btn btn-secondary" onClick={() => void userQuery.refetch()}>
           Retry
         </button>
@@ -93,7 +92,7 @@ const UserDetailsPage = () => {
           <h2>{user.name}</h2>
           <div className="institution-details-profile-meta">
             {user.account_type === "platform" ? (
-              <Badge tone="info">Platform Admin</Badge>
+              <OolaBadge variant="info">Platform Admin</OolaBadge>
             ) : (
               <span className="institution-type-label">
                 {user.institution?.name ?? "Institution"}
@@ -186,7 +185,7 @@ const UserDetailsPage = () => {
                 <code>{assignment.role.code}</code>
                 <span>{assignment.role.name}</span>
                 {assignment.is_primary && (
-                  <Badge tone="info">Primary</Badge>
+                  <OolaBadge variant="info">Primary</OolaBadge>
                 )}
               </li>
             ))}

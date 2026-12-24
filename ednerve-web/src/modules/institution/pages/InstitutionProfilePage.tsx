@@ -16,19 +16,17 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
 
 import { institutionService } from "../../../shared/services/institution-service";
-import "../institution.css";
-
 import { useAuth } from "../../../contexts/AuthContext";
 import { isInstitutionAdmin } from "../../../shared/lib/rbac";
 
+import { Button } from "../../../shared/ui";
 import {
-  Alert,
-  Button,
-  FormField,
-  Input,
-  StatusBadge,
-  Textarea,
-} from "../../../shared/ui";
+  OolaAlert,
+  OolaBadge,
+  OolaFormField,
+  OolaInput,
+  OolaTextarea,
+} from "../../../components";
 import { getApiErrorMessage } from "../../../shared/lib/api-error";
 
 const InstitutionProfilePage = () => {
@@ -70,9 +68,9 @@ const InstitutionProfilePage = () => {
   if (profileQuery.isError || !institution) {
     return (
       <div className="dashboard-state">
-        <Alert tone="error">
+        <OolaAlert variant="error">
           Unable to load the institution profile. Please try again.
-        </Alert>
+        </OolaAlert>
         <button
           type="button"
           className="workspace-action-button"
@@ -154,64 +152,64 @@ const InstitutionProfilePage = () => {
         )}
 
         <div className="institution-form-grid">
-          <FormField label="Institution Name" htmlFor="profile-name" required>
-            <Input
+          <OolaFormField label="Institution Name" htmlFor="profile-name" required>
+            <OolaInput
               id="profile-name"
               value={form.name}
               onChange={field("name")}
               placeholder="Aligarh Muslim University"
             />
-          </FormField>
+          </OolaFormField>
 
-          <FormField label="Email" htmlFor="profile-email">
-            <Input
+          <OolaFormField label="Email" htmlFor="profile-email">
+            <OolaInput
               id="profile-email"
               type="email"
               value={form.email}
               onChange={field("email")}
               placeholder="contact@institution.edu.in"
             />
-          </FormField>
+          </OolaFormField>
 
-          <FormField label="Phone" htmlFor="profile-phone">
-            <Input
+          <OolaFormField label="Phone" htmlFor="profile-phone">
+            <OolaInput
               id="profile-phone"
               value={form.phone}
               onChange={field("phone")}
               placeholder="+91 00000 00000"
             />
-          </FormField>
+          </OolaFormField>
 
-          <FormField label="Website" htmlFor="profile-website">
-            <Input
+          <OolaFormField label="Website" htmlFor="profile-website">
+            <OolaInput
               id="profile-website"
               value={form.website}
               onChange={field("website")}
               placeholder="https://www.amu.ac.in"
             />
-          </FormField>
+          </OolaFormField>
         </div>
 
-        <FormField label="Address" htmlFor="profile-address">
-          <Textarea
+        <OolaFormField label="Address" htmlFor="profile-address">
+          <OolaTextarea
             id="profile-address"
             rows={2}
             value={form.address}
             onChange={field("address")}
             placeholder="Street / campus address"
           />
-        </FormField>
+        </OolaFormField>
 
         <div className="institution-form-grid">
-          <FormField label="City" htmlFor="profile-city">
-            <Input id="profile-city" value={form.city} onChange={field("city")} placeholder="Aligarh" />
-          </FormField>
-          <FormField label="State" htmlFor="profile-state">
-            <Input id="profile-state" value={form.state} onChange={field("state")} placeholder="Uttar Pradesh" />
-          </FormField>
-          <FormField label="Country" htmlFor="profile-country">
-            <Input id="profile-country" value={form.country} onChange={field("country")} placeholder="India" />
-          </FormField>
+          <OolaFormField label="City" htmlFor="profile-city">
+            <OolaInput id="profile-city" value={form.city} onChange={field("city")} placeholder="Aligarh" />
+          </OolaFormField>
+          <OolaFormField label="State" htmlFor="profile-state">
+            <OolaInput id="profile-state" value={form.state} onChange={field("state")} placeholder="Uttar Pradesh" />
+          </OolaFormField>
+          <OolaFormField label="Country" htmlFor="profile-country">
+            <OolaInput id="profile-country" value={form.country} onChange={field("country")} placeholder="India" />
+          </OolaFormField>
         </div>
 
         <section className="institution-details-section">
@@ -220,23 +218,23 @@ const InstitutionProfilePage = () => {
             <h3>Applicant Portal Configuration</h3>
           </div>
           <div className="institution-form-grid">
-            <FormField label="Applicant Portal Origin" htmlFor="profile-applicant-portal-origin">
-              <Input
+            <OolaFormField label="Applicant Portal Origin" htmlFor="profile-applicant-portal-origin">
+              <OolaInput
                 id="profile-applicant-portal-origin"
                 type="url"
                 value={form.applicant_portal_origin}
                 onChange={field("applicant_portal_origin")}
                 placeholder="https://admissions.example.edu"
               />
-            </FormField>
-            <FormField label="Applicant Portal Entry Path" htmlFor="profile-applicant-portal-entry-path">
-              <Input
+            </OolaFormField>
+            <OolaFormField label="Applicant Portal Entry Path" htmlFor="profile-applicant-portal-entry-path">
+              <OolaInput
                 id="profile-applicant-portal-entry-path"
                 value={form.applicant_portal_entry_path}
                 onChange={field("applicant_portal_entry_path")}
                 placeholder="/apply/AMU"
               />
-            </FormField>
+            </OolaFormField>
           </div>
         </section>
 
@@ -271,7 +269,7 @@ const InstitutionProfilePage = () => {
           <div className="institution-profile-identity">
             <span><Hash size={13} /> {institution.code}</span>
             {institution.slug && <span>{institution.slug}</span>}
-            <StatusBadge status={institution.status} />
+            <OolaBadge variant={institution.status === "active" ? "success" : "neutral"}>{institution.status}</OolaBadge>
             {institution.institution_type && <span className="institution-profile-type">{institution.institution_type}</span>}
           </div>
         </div>
@@ -307,7 +305,7 @@ const InstitutionProfilePage = () => {
           </div>
           <div className="institution-profile-data-item">
             <dt>Account status</dt>
-            <dd><StatusBadge status={institution.status} /></dd>
+            <dd><OolaBadge variant={institution.status === "active" ? "success" : "neutral"}>{institution.status}</OolaBadge></dd>
           </div>
         </dl>
       </section>

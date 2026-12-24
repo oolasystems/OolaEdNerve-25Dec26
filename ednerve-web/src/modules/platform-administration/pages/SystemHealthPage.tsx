@@ -15,10 +15,9 @@ import {
 import { useQuery } from "@tanstack/react-query";
 
 import { administrationService } from "../../../shared/services/platform-administration-service";
-import "../administration.css";
-
-import { Alert, Badge, Button } from "../../../shared/ui";
+import { Button } from "../../../shared/ui";
 import type { HealthStatus, SystemHealth } from "../../../shared/types/platform-administration";
+import { OolaAlert, OolaBadge } from "../../../components";
 
 const CHECK_ICONS = {
   database: Database,
@@ -79,7 +78,7 @@ const SystemHealthPage = () => {
       </div>
 
       {healthQuery.isError && (
-        <Alert tone="error">Unable to reach the health endpoint.</Alert>
+        <OolaAlert variant="error">Unable to reach the health endpoint.</OolaAlert>
       )}
 
       {data && (
@@ -134,7 +133,7 @@ const SystemHealthPage = () => {
                 <dd>
                   {data.info.environment}
                   {data.info.debug && (
-                    <Badge tone="warning">DEBUG ON</Badge>
+                    <OolaBadge variant="warning">DEBUG ON</OolaBadge>
                   )}
                 </dd>
               </div>

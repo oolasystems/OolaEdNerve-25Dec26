@@ -1,4 +1,3 @@
-import "../platform-institutions.css";
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import {
@@ -17,15 +16,9 @@ import { toast } from "sonner";
 import { platformInstitutionsService } from "../../../shared/services/platform-institutions-service";
 import type { CreateInstitutionPayload } from "../../../shared/types/platform-institutions";
 
-import {
-  Alert,
-  Button,
-  FormField,
-  Input,
-  Select,
-  Textarea,
-} from "../../../shared/ui";
+import { Button, Select } from "../../../shared/ui";
 import { getApiErrorMessage } from "../../../shared/lib/api-error";
+import { OolaAlert, OolaFormField, OolaInput, OolaTextarea } from "../../../components";
 
 const institutionFormSchema = z
   .object({
@@ -211,9 +204,9 @@ const AddInstitutionPage = () => {
         noValidate
       >
         {submitError && (
-          <Alert tone="error" className="institution-form-alert">
+          <OolaAlert variant="error" className="institution-form-alert">
             {submitError}
-          </Alert>
+          </OolaAlert>
         )}
 
         {/* Institution Details */}
@@ -229,13 +222,13 @@ const AddInstitutionPage = () => {
           </div>
 
           <div className="institution-form-grid">
-            <FormField
+            <OolaFormField
               label="Institution Code"
               htmlFor="institution-code"
               required
               error={errors.code?.message}
             >
-              <Input
+              <OolaInput
                 id="institution-code"
                 placeholder="e.g. AMU"
                 maxLength={50}
@@ -243,30 +236,30 @@ const AddInstitutionPage = () => {
                   setValueAs: (value: string) => value.toUpperCase(),
                 })}
               />
-            </FormField>
+            </OolaFormField>
 
-            <FormField
+            <OolaFormField
               label="Institution Name"
               htmlFor="institution-name"
               required
               error={errors.name?.message}
             >
-              <Input
+              <OolaInput
                 id="institution-name"
                 placeholder="Enter institution name"
                 maxLength={255}
                 {...register("name")}
               />
-            </FormField>
+            </OolaFormField>
 
-            <FormField
+            <OolaFormField
               label="URL Slug"
               htmlFor="institution-slug"
               required
               hint="Suggested from the institution name. You can edit it."
               error={errors.slug?.message}
             >
-              <Input
+              <OolaInput
                 id="institution-slug"
                 placeholder="institution-url-slug"
                 maxLength={255}
@@ -274,9 +267,9 @@ const AddInstitutionPage = () => {
                   onChange: () => setSlugManuallyEdited(true),
                 })}
               />
-            </FormField>
+            </OolaFormField>
 
-            <FormField
+            <OolaFormField
               label="Institution Type"
               htmlFor="institution-type"
               required
@@ -289,95 +282,95 @@ const AddInstitutionPage = () => {
                 <option value="autonomous_college">Autonomous College</option>
                 <option value="other">Other</option>
               </Select>
-            </FormField>
+            </OolaFormField>
 
-            <FormField
+            <OolaFormField
               label="Official Email"
               htmlFor="institution-email"
               error={errors.email?.message}
             >
-              <Input
+              <OolaInput
                 id="institution-email"
                 type="email"
                 placeholder="info@institution.edu"
                 {...register("email")}
               />
-            </FormField>
+            </OolaFormField>
 
-            <FormField
+            <OolaFormField
               label="Contact Phone"
               htmlFor="institution-phone"
               error={errors.phone?.message}
             >
-              <Input
+              <OolaInput
                 id="institution-phone"
                 type="tel"
                 placeholder="Institution contact number"
                 {...register("phone")}
               />
-            </FormField>
+            </OolaFormField>
 
-            <FormField
+            <OolaFormField
               label="Website"
               htmlFor="institution-website"
               className="institution-form-full"
               error={errors.website?.message}
             >
-              <Input
+              <OolaInput
                 id="institution-website"
                 type="url"
                 placeholder="https://www.institution.edu"
                 {...register("website")}
               />
-            </FormField>
+            </OolaFormField>
 
-            <FormField
+            <OolaFormField
               label="Address"
               htmlFor="institution-address"
               className="institution-form-full"
               error={errors.address?.message}
             >
-              <Textarea
+              <OolaTextarea
                 id="institution-address"
                 placeholder="Institution address"
                 rows={2}
                 className="institution-form-textarea"
                 {...register("address")}
               />
-            </FormField>
+            </OolaFormField>
 
-            <FormField
+            <OolaFormField
               label="City"
               htmlFor="institution-city"
               error={errors.city?.message}
             >
-              <Input
+              <OolaInput
                 id="institution-city"
                 placeholder="City"
                 {...register("city")}
               />
-            </FormField>
+            </OolaFormField>
 
-            <FormField
+            <OolaFormField
               label="State"
               htmlFor="institution-state"
               error={errors.state?.message}
             >
-              <Input
+              <OolaInput
                 id="institution-state"
                 placeholder="State"
                 {...register("state")}
               />
-            </FormField>
+            </OolaFormField>
 
-            <FormField
+            <OolaFormField
               label="Country"
               htmlFor="institution-country"
               required
               error={errors.country?.message}
             >
-              <Input id="institution-country" {...register("country")} />
-            </FormField>
+              <OolaInput id="institution-country" {...register("country")} />
+            </OolaFormField>
           </div>
         </section>
 
@@ -396,73 +389,73 @@ const AddInstitutionPage = () => {
           </div>
 
           <div className="institution-form-grid">
-            <FormField
+            <OolaFormField
               label="Full Name"
               htmlFor="admin-name"
               required
               error={errors.admin_name?.message}
             >
-              <Input
+              <OolaInput
                 id="admin-name"
                 placeholder="Administrator's full name"
                 {...register("admin_name")}
               />
-            </FormField>
+            </OolaFormField>
 
-            <FormField
+            <OolaFormField
               label="Email Address"
               htmlFor="admin-email"
               required
               error={errors.admin_email?.message}
             >
-              <Input
+              <OolaInput
                 id="admin-email"
                 type="email"
                 placeholder="admin@institution.edu"
                 {...register("admin_email")}
               />
-            </FormField>
+            </OolaFormField>
 
-            <FormField
+            <OolaFormField
               label="Phone"
               htmlFor="admin-phone"
               error={errors.admin_phone?.message}
             >
-              <Input
+              <OolaInput
                 id="admin-phone"
                 type="tel"
                 placeholder="Administrator's phone number"
                 {...register("admin_phone")}
               />
-            </FormField>
+            </OolaFormField>
 
-            <FormField
+            <OolaFormField
               label="Password"
               htmlFor="admin-password"
               required
               error={errors.password?.message}
             >
-              <Input
+              <OolaInput
                 id="admin-password"
                 type="password"
                 autoComplete="new-password"
                 {...register("password")}
               />
-            </FormField>
+            </OolaFormField>
 
-            <FormField
+            <OolaFormField
               label="Confirm Password"
               htmlFor="admin-password-confirm"
               required
               error={errors.password_confirmation?.message}
             >
-              <Input
+              <OolaInput
                 id="admin-password-confirm"
                 type="password"
                 autoComplete="new-password"
                 {...register("password_confirmation")}
               />
-            </FormField>
+            </OolaFormField>
           </div>
         </section>
 

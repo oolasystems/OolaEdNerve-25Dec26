@@ -48,6 +48,8 @@ export interface AuthUser {
   name: string;
   email: string;
   phone?: string | null;
+  profile_photo?: string | null;
+  profile_photo_url?: string | null;
   status: UserStatus;
   last_login_at?: string | null;
   institution?: InstitutionSummary | null;

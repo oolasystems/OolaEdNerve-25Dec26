@@ -1,0 +1,47 @@
+/* Oola feedback components */
+.oola-alert{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:12px 14px;border:1px solid var(--border);border-left-width:3px;border-radius:var(--radius-sm);background:var(--surface);color:var(--text-primary)}
+.oola-alert--info{border-left-color:var(--brand-teal)}.oola-alert--success{border-left-color:var(--success)}.oola-alert--warning{border-left-color:var(--warning)}.oola-alert--error{border-left-color:var(--danger)}
+.oola-alert__content{min-width:0}.oola-alert__title{margin-bottom:3px;font-weight:var(--font-weight-semibold)}.oola-alert__message{color:var(--text-secondary);font-size:var(--font-size-sm)}
+.oola-alert__dismiss,.oola-modal__close{display:grid;place-items:center;flex:0 0 auto;width:28px;height:28px;border:1px solid transparent;border-radius:var(--radius-sm);background:transparent;color:var(--text-secondary);font-size:20px;line-height:1;cursor:pointer}
+.oola-alert__dismiss:hover,.oola-modal__close:hover{border-color:var(--border);background:var(--surface-secondary);color:var(--text-primary)}
+.oola-badge{display:inline-flex;align-items:center;justify-content:center;max-width:100%;border:1px solid transparent;border-radius:999px;font-weight:var(--font-weight-medium);line-height:1.4;white-space:nowrap}
+.oola-badge--sm{min-height:19px;padding:1px 7px;font-size:11px}.oola-badge--md{min-height:23px;padding:2px 9px;font-size:12px}
+.oola-badge--neutral{border-color:var(--border);background:var(--surface-secondary);color:var(--text-secondary)}.oola-badge--primary{border-color:color-mix(in srgb,var(--primary) 30%,var(--border));background:color-mix(in srgb,var(--primary) 10%,var(--surface));color:var(--primary)}.oola-badge--success{border-color:color-mix(in srgb,var(--success) 30%,var(--border));background:color-mix(in srgb,var(--success) 10%,var(--surface));color:var(--success)}.oola-badge--warning{border-color:color-mix(in srgb,var(--warning) 30%,var(--border));background:color-mix(in srgb,var(--warning) 10%,var(--surface));color:var(--warning)}.oola-badge--danger{border-color:color-mix(in srgb,var(--danger) 30%,var(--border));background:color-mix(in srgb,var(--danger) 10%,var(--surface));color:var(--danger)}.oola-badge--info{border-color:color-mix(in srgb,var(--brand-teal) 30%,var(--border));background:color-mix(in srgb,var(--brand-teal) 10%,var(--surface));color:var(--brand-teal)}
+.oola-modal__overlay{position:fixed;inset:0;z-index:1200;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(15,23,42,.48)}
+.oola-modal{display:flex;flex-direction:column;width:100%;max-height:calc(100vh - 40px);overflow:auto;border:1px solid var(--border);border-radius:var(--radius-md);background:var(--surface);color:var(--text-primary);box-shadow:0 18px 55px rgba(0,0,0,.2)}
+.oola-modal--sm{max-width:420px}.oola-modal--md{max-width:560px}.oola-modal--lg{max-width:760px}.oola-modal--xl{max-width:960px}
+.oola-modal__header{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:16px 18px;border-bottom:1px solid var(--border)}.oola-modal__heading{min-width:0}.oola-modal__title{margin:0;font-size:var(--font-size-lg);font-weight:var(--font-weight-semibold)}.oola-modal__description{margin:5px 0 0;color:var(--text-muted);font-size:var(--font-size-sm)}.oola-modal__body{padding:18px;overflow:auto}.oola-modal__footer{display:flex;align-items:center;justify-content:flex-end;gap:8px;padding:12px 18px;border-top:1px solid var(--border)}
+.oola-skeleton-group{display:flex;flex-direction:column;gap:8px;min-width:0}.oola-skeleton{display:block;max-width:100%;background:linear-gradient(90deg,var(--surface-secondary) 25%,var(--border) 50%,var(--surface-secondary) 75%);background-size:200% 100%;animation:oola-skeleton-pulse 1.4s ease-in-out infinite}.oola-skeleton--text{border-radius:4px}.oola-skeleton--rect{border-radius:var(--radius-sm)}.oola-skeleton--circle{border-radius:50%;aspect-ratio:1}
+@keyframes oola-skeleton-pulse{0%{background-position:100% 0}100%{background-position:-100% 0}}
+
+
+/* P4 progress and empty states */
+.oola-progress-wrap{display:grid;gap:6px;min-width:0}
+.oola-progress__meta{display:flex;align-items:center;justify-content:space-between;gap:10px;color:var(--text-secondary);font-size:var(--font-size-sm)}
+.oola-progress__label{min-width:0}.oola-progress__value{flex:0 0 auto;font-variant-numeric:tabular-nums}
+.oola-progress{width:100%;overflow:hidden;border-radius:999px;background:var(--surface-secondary)}
+.oola-progress--sm{height:5px}.oola-progress--md{height:8px}.oola-progress--lg{height:12px}
+.oola-progress__bar{display:block;height:100%;border-radius:inherit;background:var(--primary);transition:width .2s ease}
+.oola-progress--success .oola-progress__bar{background:var(--success)}.oola-progress--warning .oola-progress__bar{background:var(--warning)}.oola-progress--danger .oola-progress__bar{background:var(--danger)}
+.oola-empty-state{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:150px;padding:24px 16px;text-align:center}
+.oola-empty-state__icon{display:grid;place-items:center;width:44px;height:44px;margin-bottom:4px;border:1px solid var(--border);border-radius:var(--radius-md);background:var(--surface-secondary);color:var(--text-muted);font-size:22px}
+.oola-empty-state__title{margin:0;color:var(--text-primary);font-size:var(--font-size-md);font-weight:var(--font-weight-semibold)}
+.oola-empty-state__description{max-width:440px;margin:0;color:var(--text-muted);font-size:var(--font-size-sm);line-height:var(--line-height-relaxed)}
+.oola-empty-state__action{margin-top:8px}
+
+
+/* P6 confirmation dialog */
+.oola-confirm-dialog__cancel,.oola-confirm-dialog__confirm{min-height:36px;padding:7px 12px;border:1px solid var(--border-strong);border-radius:var(--radius-sm);font:inherit;font-size:var(--font-size-sm);font-weight:var(--font-weight-medium);cursor:pointer}
+.oola-confirm-dialog__cancel{background:var(--surface);color:var(--text-primary)}
+.oola-confirm-dialog__cancel:hover:not(:disabled){background:var(--surface-secondary)}
+.oola-confirm-dialog__confirm{border-color:var(--primary);background:var(--primary);color:var(--primary-foreground)}
+.oola-confirm-dialog__confirm--danger{border-color:var(--danger);background:var(--danger);color:white}
+.oola-confirm-dialog__confirm:disabled,.oola-confirm-dialog__cancel:disabled{opacity:.6;cursor:not-allowed}
+
+
+/* P11 form validation summary */
+.oola-validation-summary{margin:0 0 16px;padding:12px 14px;border:1px solid color-mix(in srgb,var(--danger) 35%,var(--border));border-left:3px solid var(--danger);border-radius:var(--radius-sm);background:var(--surface);color:var(--text-primary)}
+.oola-validation-summary:focus{outline:2px solid var(--primary);outline-offset:2px}
+.oola-validation-summary__title{margin:0 0 6px;font-size:var(--font-size-sm);font-weight:var(--font-weight-semibold)}
+.oola-validation-summary__list{display:grid;gap:4px;margin:0;padding-left:20px;color:var(--text-secondary);font-size:var(--font-size-sm)}
+.oola-validation-summary__link{padding:0;border:0;background:transparent;color:var(--primary);font:inherit;text-align:left;text-decoration:underline;cursor:pointer}

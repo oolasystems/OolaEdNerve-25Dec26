@@ -1,4 +1,3 @@
-import "../examinations.css";
 import { useState } from "react";
 import { BookOpenCheck, Plus, Pencil, Archive, ChevronDown, ChevronUp } from "lucide-react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
@@ -17,6 +16,8 @@ import {
   Input,
   Modal,
   Spinner,
+  Select,
+  Textarea,
 } from "../../../shared/ui";
 
 const DIFFICULTY_TONE: Record<QuestionDifficulty, "success" | "info" | "danger"> = {
@@ -154,26 +155,26 @@ const QuestionBankPage = () => {
   return (
     <>
       <div className="institution-directory-toolbar exam-question-bank-toolbar">
-        <select className="filter-select" value={subjectId} onChange={(e) => setSubjectId(e.target.value === "" ? "" : Number(e.target.value))} aria-label="Filter by subject">
+        <Select className="filter-select" value={subjectId} onChange={(e) => setSubjectId(e.target.value === "" ? "" : Number(e.target.value))} aria-label="Filter by subject">
           <option value="">All subjects</option>
           {subjects.map((s) => (
             <option key={s.id} value={s.id}>{s.code} — {s.name}</option>
           ))}
-        </select>
-        <select className="filter-select" value={difficulty} onChange={(e) => setDifficulty(e.target.value as "" | QuestionDifficulty)} aria-label="Difficulty">
+        </Select>
+        <Select className="filter-select" value={difficulty} onChange={(e) => setDifficulty(e.target.value as "" | QuestionDifficulty)} aria-label="Difficulty">
           <option value="">All difficulties</option>
           {(["easy", "medium", "hard"] as QuestionDifficulty[]).map((d) => <option key={d} value={d}>{d}</option>)}
-        </select>
-        <select className="filter-select" value={type} onChange={(e) => setType(e.target.value as "" | QuestionType)} aria-label="Type">
+        </Select>
+        <Select className="filter-select" value={type} onChange={(e) => setType(e.target.value as "" | QuestionType)} aria-label="Type">
           <option value="">All types</option>
           {(Object.keys(TYPE_LABEL) as QuestionType[]).map((t) => <option key={t} value={t}>{TYPE_LABEL[t]}</option>)}
-        </select>
-        <select className="filter-select" value={statusFilter} onChange={(e) => setStatusFilter(e.target.value as "" | QuestionStatus)} aria-label="Status">
+        </Select>
+        <Select className="filter-select" value={statusFilter} onChange={(e) => setStatusFilter(e.target.value as "" | QuestionStatus)} aria-label="Status">
           <option value="active">Active</option>
           <option value="draft">Draft</option>
           <option value="archived">Archived</option>
           <option value="">All statuses</option>
-        </select>
+        </Select>
         <input
           type="text"
           className="filter-select"
@@ -190,7 +191,7 @@ const QuestionBankPage = () => {
       {questionsQuery.isError && (
         <Alert tone="error">
           Unable to load the question bank right now — the API may be warming up.
-          <button type="button" onClick={() => void questionsQuery.refetch()}>Retry</button>
+          <Button type="button" onClick={() => void questionsQuery.refetch()}>Retry</Button>
         </Alert>
       )}
       <div className="institution-admin-panel">
@@ -249,13 +250,13 @@ const QuestionBankPage = () => {
 
         <div className="institution-form-grid">
           <FormField label="Subject" htmlFor="qb-subject" required>
-            <select id="qb-subject" className="filter-select" value={form.subject_id}
+            <Select id="qb-subject" className="filter-select" value={form.subject_id}
               onChange={(e) => setForm((c) => ({ ...c, subject_id: e.target.value }))}>
               <option value="">Select subject...</option>
               {subjects.map((s) => (
                 <option key={s.id} value={s.id}>{s.code} — {s.name}</option>
               ))}
-            </select>
+            </Select>
           </FormField>
           <FormField label="Unit" htmlFor="qb-unit">
             <Input id="qb-unit" placeholder="Graphs / SQL / Synchronization" value={form.unit}
@@ -265,16 +266,16 @@ const QuestionBankPage = () => {
 
         <div className="institution-form-grid">
           <FormField label="Difficulty" htmlFor="qb-difficulty">
-            <select id="qb-difficulty" className="filter-select" value={form.difficulty}
+            <Select id="qb-difficulty" className="filter-select" value={form.difficulty}
               onChange={(e) => setForm((c) => ({ ...c, difficulty: e.target.value as QuestionDifficulty }))}>
               {["easy", "medium", "hard"].map((d) => <option key={d} value={d}>{d}</option>)}
-            </select>
+            </Select>
           </FormField>
           <FormField label="Type" htmlFor="qb-type">
-            <select id="qb-type" className="filter-select" value={form.type}
+            <Select id="qb-type" className="filter-select" value={form.type}
               onChange={(e) => setForm((c) => ({ ...c, type: e.target.value as QuestionType }))}>
               {(Object.keys(TYPE_LABEL) as QuestionType[]).map((t) => <option key={t} value={t}>{TYPE_LABEL[t]}</option>)}
-            </select>
+            </Select>
           </FormField>
           <FormField label="Marks" htmlFor="qb-marks">
             <Input id="qb-marks" type="number" step="0.5" min={0.5} value={form.marks}
@@ -283,12 +284,12 @@ const QuestionBankPage = () => {
         </div>
 
         <FormField label="Question text" htmlFor="qb-text" required>
-          <textarea id="qb-text" className="filter-select exam-question-bank-textarea"
+          <Textarea id="qb-text" className="filter-select exam-question-bank-textarea"
             value={form.question_text} onChange={(e) => setForm((c) => ({ ...c, question_text: e.target.value }))} />
         </FormField>
 
         <FormField label="Model answer" htmlFor="qb-answer" required>
-          <textarea id="qb-answer" className="filter-select exam-question-bank-textarea"
+          <Textarea id="qb-answer" className="filter-select exam-question-bank-textarea"
             value={form.model_answer} onChange={(e) => setForm((c) => ({ ...c, model_answer: e.target.value }))} />
         </FormField>
 
@@ -322,15 +323,15 @@ const FragmentRow = ({
       </td>
       <td className="exam-question-bank-table-cell"><Badge tone={question.status === "active" ? "success" : question.status === "draft" ? "info" : "danger"}>{question.status}</Badge></td>
       <td className="exam-question-bank-table-cell">
-        <button type="button" className="timetable-icon-btn" onClick={onToggle} aria-label={expanded ? "Collapse" : "Expand"}>
+        <Button type="button" className="timetable-icon-btn" onClick={onToggle} aria-label={expanded ? "Collapse" : "Expand"} variant="ghost">
           {expanded ? <ChevronUp size={13} /> : <ChevronDown size={13} />}
-        </button>
-        <button type="button" className="timetable-icon-btn" onClick={onEdit} aria-label="Edit">
+        </Button>
+        <Button type="button" className="timetable-icon-btn" onClick={onEdit} aria-label="Edit" variant="ghost">
           <Pencil size={13} />
-        </button>
-        <button type="button" className="timetable-icon-btn" onClick={onArchive} aria-label="Archive">
+        </Button>
+        <Button type="button" className="timetable-icon-btn" onClick={onArchive} aria-label="Archive" variant="ghost">
           <Archive size={13} />
-        </button>
+        </Button>
       </td>
     </tr>
     {expanded && (

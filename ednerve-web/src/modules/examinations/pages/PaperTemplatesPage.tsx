@@ -1,5 +1,3 @@
-import "../../academic/academic.css";
-import "../examinations.css";
 import {
   Archive,
   ListChecks,
@@ -26,6 +24,7 @@ import {
   Input,
   Modal,
   Textarea,
+  Select,
 } from "../../../shared/ui";
 
 type PatternSection = {
@@ -184,23 +183,23 @@ const PaperTemplatesPage = () => {
         <Badge tone={template.status === "active" ? "success" : "warning"}>{template.status}</Badge>
         {canManage && (
           <>
-            <button
+            <Button
               type="button"
               className="institution-icon-button"
               title="Edit template"
               onClick={() => openEdit(template)}
-            >
+             variant="ghost">
               <Pencil size={16} />
-            </button>
-            <button
+            </Button>
+            <Button
               type="button"
               className="institution-icon-button danger"
               title="Deactivate template"
               disabled={template.status !== "active"}
               onClick={() => deactivateMutation.mutate(template)}
-            >
+             variant="ghost">
               <Archive size={16} />
-            </button>
+            </Button>
           </>
         )}
       </span>
@@ -223,7 +222,7 @@ const PaperTemplatesPage = () => {
       {templatesQuery.isError && (
         <Alert tone="error" className="institution-directory-error">
           Unable to load templates.
-          <button type="button" onClick={() => void templatesQuery.refetch()}>Retry</button>
+          <Button type="button" onClick={() => void templatesQuery.refetch()}>Retry</Button>
         </Alert>
       )}
 
@@ -265,7 +264,7 @@ const PaperTemplatesPage = () => {
             />
           </FormField>
           <FormField label="Type" htmlFor="tpl-kind">
-            <select
+            <Select
               id="tpl-kind"
               className="filter-select"
               value={form.assessment_kind}
@@ -281,7 +280,7 @@ const PaperTemplatesPage = () => {
                   {KIND_LABEL[kind]}
                 </option>
               ))}
-            </select>
+            </Select>
           </FormField>
         </div>
 
@@ -358,14 +357,14 @@ const PaperTemplatesPage = () => {
                   </FormField>
                 </div>
                 <div className="institution-syllabus-unit__remove">
-                  <button
+                  <Button
                     type="button"
                     className="institution-icon-button danger"
                     title="Remove section"
                     onClick={() => removeSection(index)}
-                  >
+                   variant="ghost">
                     <Trash2 size={16} />
-                  </button>
+                  </Button>
                 </div>
               </div>
             </div>

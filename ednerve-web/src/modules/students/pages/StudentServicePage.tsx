@@ -1,3 +1,4 @@
+import { OolaButton } from "../../../components";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import type { FormEvent } from "react";
 import { Link, useLocation } from "react-router-dom";
@@ -17,8 +18,6 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import apiClient from "../../../shared/lib/api-client";
-import "./student.css";
-
 // API resources are shaped by the Laravel resource serializers.
 // Keep the record boundary explicit while preserving the existing field access contract.
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -437,14 +436,14 @@ export default function StudentServicePage() {
   return (
     <div className="student-portal-page">
       <div className="student-portal-actions">
-        <button
+        <OolaButton
           type="button"
           className="student-portal-refresh"
           onClick={() => void load()}
           disabled={state.loading}
         >
           <RefreshCw size={16} /> Refresh
-        </button>
+        </OolaButton>
       </div>
 
       {state.error && (
@@ -557,9 +556,9 @@ export default function StudentServicePage() {
             </label>
           </div>
           <div className="student-portal-actions">
-            <button className="student-primary-button" disabled={saving}>
+            <OolaButton className="student-primary-button" disabled={saving}>
               {saving ? "Saving…" : "Save contact details"}
-            </button>
+            </OolaButton>
           </div>
         </form>
       )}
@@ -789,7 +788,7 @@ export default function StudentServicePage() {
               <label className="student-form-field"><span>To date</span><input type="date" min={leaveForm.from_date || new Date().toISOString().slice(0, 10)} value={leaveForm.to_date} onChange={(e) => setLeaveForm({ ...leaveForm, to_date: e.target.value })} required /></label>
               <label className="student-form-field"><span>Supporting document (PDF/JPG/PNG, max 5 MB)</span><input type="file" accept=".pdf,.jpg,.jpeg,.png" onChange={(e) => setLeaveFile(e.target.files?.[0] ?? null)} /></label>
               <label className="student-form-field full"><span>Reason</span><textarea rows={3} minLength={10} maxLength={3000} value={leaveForm.reason} onChange={(e) => setLeaveForm({ ...leaveForm, reason: e.target.value })} required /></label>
-              <div className="student-portal-actions"><button className="student-primary-button" disabled={saving}>{saving ? "Submitting…" : "Submit leave application"}</button></div>
+              <div className="student-portal-actions"><OolaButton className="student-primary-button" disabled={saving}>{saving ? "Submitting…" : "Submit leave application"}</OolaButton></div>
             </form>
           </section>
           <section className="student-portal-panel"><h2>My leave applications</h2><DataTable rows={data.leave_applications ?? []} columns={[{ key: "request_number", label: "Request" }, { key: "leave_type", label: "Category" }, { key: "from_date", label: "From", render: (r) => date(r.from_date) }, { key: "to_date", label: "To", render: (r) => date(r.to_date) }, { key: "status", label: "Status", render: (r) => <span className={statusClass(r.status)}>{r.status}</span> }, { key: "review_remarks", label: "Review remarks" }]} empty="You have not submitted any leave applications." /></section>
@@ -881,12 +880,12 @@ export default function StudentServicePage() {
                   </div>
                 )}
                 {exam.hall_ticket_available && (
-                  <button
+                  <OolaButton
                     className="student-secondary-button"
                     onClick={() => void openTicket(exam.id)}
                   >
                     <Download size={15} /> View hall ticket
-                  </button>
+                  </OolaButton>
                 )}
                 {exam.eligibility_blocked && (
                   <p className="student-muted">
@@ -929,12 +928,12 @@ export default function StudentServicePage() {
                   { key: "venue", label: "Venue" },
                 ]}
               />
-              <button
+              <OolaButton
                 className="student-secondary-button"
                 onClick={() => window.print()}
               >
                 Print hall ticket
-              </button>
+              </OolaButton>
             </div>
           )}
         </section>
@@ -1041,14 +1040,14 @@ export default function StudentServicePage() {
                 <span className="student-muted">Selected outstanding amount</span>
                 <strong>{money(selectedOutstandingAmount)}</strong>
               </div>
-              <button
+              <OolaButton
                 type="button"
                 className="student-primary-button"
                 disabled={paymentBusy || selectedDueIds.length === 0 || selectedOutstandingAmount <= 0}
                 onClick={() => void paySelectedDues()}
               >
                 {paymentBusy ? "Opening secure checkout…" : "Pay selected outstanding balance"}
-              </button>
+              </OolaButton>
             </div>
           </section>
           <section className="student-portal-panel">
@@ -1101,7 +1100,7 @@ export default function StudentServicePage() {
                 <textarea required minLength={feeAdjustmentForm.request_type === "refund" ? 5 : 10} maxLength={1000} rows={3} value={feeAdjustmentForm.reason} onChange={(event) => setFeeAdjustmentForm((current) => ({ ...current, reason: event.target.value }))} placeholder={feeAdjustmentForm.request_type === "refund" ? "Provide details supporting your refund request." : "Explain why you are requesting to settle the fees at this amount."} disabled={feeAdjustmentBusy}/>
               </label>
               <div className="student-portal-actions" style={{ gridColumn: "1 / -1" }}>
-                <button type="submit" className="student-primary-button" disabled={feeAdjustmentBusy || (feeAdjustmentForm.request_type === "refund" ? !feeAdjustmentForm.fee_payment_id || !feeAdjustmentForm.refund_amount : !feeAdjustmentForm.revised_payable_amount) || !feeAdjustmentForm.reason.trim()}>{feeAdjustmentBusy ? "Submitting request…" : feeAdjustmentForm.request_type === "refund" ? "Submit refund request" : "Submit fee adjustment request"}</button>
+                <OolaButton type="submit" className="student-primary-button" disabled={feeAdjustmentBusy || (feeAdjustmentForm.request_type === "refund" ? !feeAdjustmentForm.fee_payment_id || !feeAdjustmentForm.refund_amount : !feeAdjustmentForm.revised_payable_amount) || !feeAdjustmentForm.reason.trim()}>{feeAdjustmentBusy ? "Submitting request…" : feeAdjustmentForm.request_type === "refund" ? "Submit refund request" : "Submit fee adjustment request"}</OolaButton>
               </div>
             </form>
             <h3>Fee adjustment request history</h3>
@@ -1132,7 +1131,7 @@ export default function StudentServicePage() {
               { key: "amount", label: "Amount", render: (row) => money(row.amount) },
               { key: "payment_method", label: "Method" },
               { key: "reference", label: "Reference" },
-              { key: "print", label: "Receipt", render: (row) => <button type="button" className="student-secondary-button" onClick={() => printPaymentReceipt(row)}><Download size={14}/> Print receipt</button> },
+              { key: "print", label: "Receipt", render: (row) => <OolaButton type="button" className="student-secondary-button" onClick={() => printPaymentReceipt(row)}><Download size={14}/> Print receipt</OolaButton> },
             ]} empty="No payments have been recorded." />
           </section>
         </>
@@ -1261,13 +1260,13 @@ export default function StudentServicePage() {
                         }
                       />
                     </label>
-                    <button
+                    <OolaButton
                       className="student-primary-button"
                       disabled={saving}
                     >
                       <Send size={15} />
                       {saving ? "Submitting…" : "Submit request"}
-                    </button>
+                    </OolaButton>
                   </form>
                 </section>
                 <section className="student-portal-panel">

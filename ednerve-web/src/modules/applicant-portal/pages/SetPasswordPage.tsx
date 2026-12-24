@@ -1,3 +1,4 @@
+import { OolaAlert, OolaFormField, OolaInput } from "../../../components";
 import { useState, type FormEvent } from "react";
 import { Eye, EyeOff, ShieldCheck } from "lucide-react";
 import {
@@ -8,10 +9,8 @@ import {
 } from "react-router-dom";
 import { applicantApi } from "../../../shared/services/applicant-portal-service";
 import { getApplicantApiError } from "../api-error";
-import { Alert, Button, FormField, Input } from "../../../shared/ui";
+import { Button } from "../../../shared/ui";
 import logo from "../../../assets/brand/oolaednerve-logo-light.svg";
-import "../applicant-portal.css";
-
 export default function SetPasswordPage() {
   const [params] = useSearchParams();
   const { institutionCode: routeInstitutionCode = "" } = useParams();
@@ -65,10 +64,10 @@ export default function SetPasswordPage() {
           </h1>
           {complete ? (
             <>
-              <Alert tone="success">
+              <OolaAlert role="alert" variant="success">
                 Your password has been set. You can now sign in to the applicant
                 portal.
-              </Alert>
+              </OolaAlert>
               <Button
                 fullWidth
                 onClick={() => navigate(`/apply/${institutionCode}/login`)}
@@ -79,12 +78,12 @@ export default function SetPasswordPage() {
           ) : (
             <form className="applicant-auth-form" onSubmit={submit}>
               {!institutionCode || !token || !email ? (
-                <Alert tone="error">
+                <OolaAlert role="alert" variant="error">
                   The password setup link is incomplete. Please use the link
                   from your email.
-                </Alert>
+                </OolaAlert>
               ) : null}
-              <FormField
+              <OolaFormField
                 label="New password"
                 htmlFor="password"
                 required
@@ -99,7 +98,7 @@ export default function SetPasswordPage() {
                     width: "100%",
                   }}
                 >
-                  <Input
+                  <OolaInput
                     id="password"
                     type={showPassword ? "text" : "password"}
                     value={password}
@@ -140,8 +139,8 @@ export default function SetPasswordPage() {
                     {showPassword ? <EyeOff size={19} /> : <Eye size={19} />}
                   </button>
                 </div>
-              </FormField>
-              <FormField
+              </OolaFormField>
+              <OolaFormField
                 label="Confirm password"
                 htmlFor="confirmation"
                 required
@@ -155,7 +154,7 @@ export default function SetPasswordPage() {
                     width: "100%",
                   }}
                 >
-                  <Input
+                  <OolaInput
                     id="confirmation"
                     type={showConfirmation ? "text" : "password"}
                     value={confirmation}
@@ -206,13 +205,13 @@ export default function SetPasswordPage() {
                     )}
                   </button>
                 </div>
-              </FormField>
+              </OolaFormField>
               <p className="applicant-auth-security">
                 <ShieldCheck size={15} /> Your password is transmitted over the
                 configured secure API connection and is never displayed in
                 confirmation messages.
               </p>
-              {error && <Alert tone="error">{error}</Alert>}
+              {error && <OolaAlert role="alert" variant="error">{error}</OolaAlert>}
               <Button
                 type="submit"
                 fullWidth

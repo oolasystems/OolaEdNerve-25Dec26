@@ -2,8 +2,6 @@ import { useCallback, useState, type ReactNode } from "react";
 import { Download, FileUp, History, RefreshCw, Upload } from "lucide-react";
 import { toast } from "sonner";
 import apiClient from "../lib/api-client";
-import "./bulk-data.css";
-
 type Props = {
   resource: string;
   title?: string;

@@ -36,8 +36,6 @@ import {
 import { useDebouncedValue } from "../../../shared/lib/hooks/useDebouncedValue";
 import { getApiErrorMessage } from "../../../shared/lib/api-error";
 import type { NotificationDelivery } from "../../../shared/types/notification";
-import "../notifications.css";
-
 const STATUS_OPTIONS = [
   { value: "all", label: "All statuses" },
   { value: "sent", label: "Sent" },

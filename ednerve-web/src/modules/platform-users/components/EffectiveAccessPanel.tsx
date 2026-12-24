@@ -14,8 +14,6 @@ import type {
   EffectivePermission,
   EffectivePermissionVia,
 } from "../../../shared/types/platform-user";
-import "./effective-access.css";
-
 import { Alert, Badge, Button, LoadingState } from "../../../shared/ui";
 
 export interface EffectiveAccessPanelProps {

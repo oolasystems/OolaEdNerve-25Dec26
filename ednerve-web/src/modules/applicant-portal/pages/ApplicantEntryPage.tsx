@@ -1,11 +1,11 @@
+import { OolaAlert } from "../../../components";
 import { Link, useParams } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import { ArrowRight, CalendarDays, GraduationCap, MapPin } from "lucide-react";
 
 import { publicPortalService } from "../../../shared/services/public-portal-service";
-import "../../public-portal/public.css";
 import logo from "../../../assets/brand/oolaednerve-logo-light.svg";
-import { Alert, LoadingState } from "../../../shared/ui";
+import { LoadingState } from "../../../shared/ui";
 
 function formatDate(value: string | null): string {
   if (!value) return "To be announced";
@@ -62,10 +62,10 @@ export default function ApplicantEntryPage() {
 
         {institutionQuery.isError && (
           <div className="public-portal-card">
-            <Alert tone="error">
+            <OolaAlert role="alert" variant="error">
               We could not load this institution's admissions information. Check
               the institution link or contact its admissions office.
-            </Alert>
+            </OolaAlert>
           </div>
         )}
 

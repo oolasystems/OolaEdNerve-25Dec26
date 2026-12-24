@@ -31,6 +31,7 @@ interface AuthContextType {
   login: (payload: LoginPayload) => Promise<LoginResult>;
   completeMfa: (mfaToken: string, code: string) => Promise<AuthUser>;
   logout: () => Promise<void>;
+  updateUser: (updates: Partial<AuthUser>) => void;
 }
 
 // =====================================================
@@ -150,6 +151,10 @@ export function AuthProvider({ children }: AuthProviderProps) {
   // Context Value
   // ---------------------------------------------------
 
+  const updateUser = useCallback((updates: Partial<AuthUser>) => {
+    setUser((current) => current ? { ...current, ...updates } : current);
+  }, []);
+
   const value: AuthContextType = {
     user,
     isAuthenticated: user !== null,
@@ -157,6 +162,7 @@ export function AuthProvider({ children }: AuthProviderProps) {
     login,
     completeMfa,
     logout,
+    updateUser,
   };
 
   return (

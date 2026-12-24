@@ -13,19 +13,9 @@ import { toast } from "sonner";
 
 import { accessService } from "../../../shared/services/platform-access-service";
 import type { Permission } from "../../../shared/types/platform-access";
-import "../access.css";
-
-import {
-  Alert,
-  Badge,
-  Button,
-  Modal,
-  FormField,
-  Input,
-  Textarea,
-  StatusBadge,
-} from "../../../shared/ui";
+import { Button, Modal, StatusBadge } from "../../../shared/ui";
 import { getApiErrorMessage } from "../../../shared/lib/api-error";
+import { OolaAlert, OolaBadge, OolaFormField, OolaInput, OolaTextarea } from "../../../components";
 
 const EMPTY_LIST: never[] = [];
 
@@ -276,7 +266,7 @@ const RolesPage = () => {
         </div>
 
         {rolesQuery.isError && (
-          <Alert tone="error">Unable to load roles.</Alert>
+          <OolaAlert variant="error">Unable to load roles.</OolaAlert>
         )}
 
         <div className="role-list">
@@ -292,9 +282,9 @@ const RolesPage = () => {
                 <span className="role-list-item-code">{role.code}</span>
               </span>
               <span className="role-list-item-meta">
-                <Badge tone={role.is_system ? "info" : "neutral"}>
+                <OolaBadge variant={role.is_system ? "info" : "neutral"}>
                   {role.is_system ? "System" : "Custom"}
-                </Badge>
+                </OolaBadge>
                 <span className="role-list-item-count">
                   {role.permissions_count ?? 0} perms
                 </span>
@@ -353,18 +343,18 @@ const RolesPage = () => {
               </div>
             </div>
 
-            {actionError && <Alert tone="error">{actionError}</Alert>}
+            {actionError && <OolaAlert variant="error">{actionError}</OolaAlert>}
 
             <div className="role-detail-grid">
-              <FormField label="Display Name" htmlFor="role-name">
-                <Input
+              <OolaFormField label="Display Name" htmlFor="role-name">
+                <OolaInput
                   id="role-name"
                   value={nameDraft}
                   onChange={(event) =>
                     updateSelectedRoleDraft((current) => ({ ...current, name: event.target.value }))
                   }
                 />
-              </FormField>
+              </OolaFormField>
 
               <div className="form-group">
                 <label className="form-label" htmlFor="role-status">
@@ -389,12 +379,12 @@ const RolesPage = () => {
                 </select>
               </div>
 
-              <FormField
+              <OolaFormField
                 label="Description"
                 htmlFor="role-description"
                 className="institution-form-full"
               >
-                <Textarea
+                <OolaTextarea
                   id="role-description"
                   rows={2}
                   value={descriptionDraft}
@@ -405,7 +395,7 @@ const RolesPage = () => {
                     }))
                   }
                 />
-              </FormField>
+              </OolaFormField>
             </div>
 
             <div className="access-permissions-heading">
@@ -452,11 +442,11 @@ const RolesPage = () => {
             </div>
 
             {permissionsDirty && (
-              <Alert tone="warning">You have unsaved permission changes for this role.</Alert>
+              <OolaAlert variant="warning">You have unsaved permission changes for this role.</OolaAlert>
             )}
 
             {permissionsQuery.isError && (
-              <Alert tone="error">Unable to load the permission catalogue.</Alert>
+              <OolaAlert variant="error">Unable to load the permission catalogue.</OolaAlert>
             )}
 
             <div className="permission-groups">
@@ -535,16 +525,16 @@ const RolesPage = () => {
           </>
         }
       >
-        {actionError && <Alert tone="error">{actionError}</Alert>}
+        {actionError && <OolaAlert variant="error">{actionError}</OolaAlert>}
 
         <form className="auth-form access-create-form">
-          <FormField
+          <OolaFormField
             label="Code"
             htmlFor="new-role-code"
             required
             hint="Lowercase, numbers, dashes/underscores. e.g. exam_controller"
           >
-            <Input
+            <OolaInput
               id="new-role-code"
               placeholder="e.g. exam_controller"
               value={newRole.code}
@@ -552,10 +542,10 @@ const RolesPage = () => {
                 setNewRole((r) => ({ ...r, code: event.target.value }))
               }
             />
-          </FormField>
+          </OolaFormField>
 
-          <FormField label="Display Name" htmlFor="new-role-name" required>
-            <Input
+          <OolaFormField label="Display Name" htmlFor="new-role-name" required>
+            <OolaInput
               id="new-role-name"
               placeholder="e.g. Examination Controller"
               value={newRole.name}
@@ -563,10 +553,10 @@ const RolesPage = () => {
                 setNewRole((r) => ({ ...r, name: event.target.value }))
               }
             />
-          </FormField>
+          </OolaFormField>
 
-          <FormField label="Description" htmlFor="new-role-description">
-            <Textarea
+          <OolaFormField label="Description" htmlFor="new-role-description">
+            <OolaTextarea
               id="new-role-description"
               rows={2}
               placeholder="What this role is responsible for"
@@ -575,7 +565,7 @@ const RolesPage = () => {
                 setNewRole((r) => ({ ...r, description: event.target.value }))
               }
             />
-          </FormField>
+          </OolaFormField>
         </form>
       </Modal>
     </div>

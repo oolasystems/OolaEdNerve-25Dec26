@@ -1,3 +1,4 @@
+import { OolaButton } from "../../../components";
 import { useState } from "react";
 import type { ReactNode } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
@@ -173,8 +174,8 @@ export default function StudentMentoringPage() {
       </section>
 
       <nav className="tabs-list" role="tablist" aria-label="Student Mentoring sections">
-        {SECTIONS.map(([key, label]) => <button key={key} type="button" role="tab" aria-selected={section === key}
-          onClick={() => setSection(key)}>{label}</button>)}
+        {SECTIONS.map(([key, label]) => <OolaButton key={key} type="button" role="tab" aria-selected={section === key}
+          onClick={() => setSection(key)}>{label}</OolaButton>)}
       </nav>
 
       {optionsQuery.isError && <div role="alert" className="alert alert--error">Mentoring options could not be loaded. Verify your permissions and try again.</div>}

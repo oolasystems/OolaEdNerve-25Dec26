@@ -2,13 +2,11 @@ import { useMemo, useState } from "react";
 import {
   Plus,
   Trash2,
-  Search,
 } from "lucide-react";
 import { useQuery, useQueryClient, useMutation } from "@tanstack/react-query";
 import { toast } from "sonner";
 
 import { institutionService } from "../../../shared/services/institution-service";
-import "../institution.css";
 import type { RoleAssignment } from "../../../shared/types/institution";
 
 import { useAuth } from "../../../contexts/AuthContext";
@@ -16,20 +14,10 @@ import { isInstitutionAdmin } from "../../../shared/lib/rbac";
 import { useDebouncedValue } from "../../../shared/lib/hooks/useDebouncedValue";
 import { getApiErrorMessage } from "../../../shared/lib/api-error";
 
-import {
-  DataTable,
-  PaginationControls,
-  FilterSelect,
-} from "../../../shared/crud";
-import type { DataTableColumn } from "../../../shared/crud";
-import {
-  Alert,
-  Button,
-  FormField,
-  Modal,
-  SearchInput,
-  StatusBadge,
-} from "../../../shared/ui";
+import { FilterSelect } from "../../../shared/crud";
+import { OolaDataTable, OolaSearch, OolaBadge, OolaAlert, OolaModal, OolaFormField, OolaPagination } from "../../../components";
+import type { OolaDataTableColumn } from "../../../components";
+import { Button } from "../../../shared/ui";
 
 const EMPTY_LIST: never[] = [];
 
@@ -180,7 +168,7 @@ const InstitutionAssignmentsPage = () => {
     return `${starts} → ${ends}`;
   };
 
-  const columns: DataTableColumn<RoleAssignment>[] = [
+  const columns: OolaDataTableColumn<RoleAssignment>[] = [
     {
       key: "user",
       header: "User",
@@ -221,7 +209,7 @@ const InstitutionAssignmentsPage = () => {
     {
       key: "status",
       header: "Status",
-      render: (assignment) => <StatusBadge status={assignment.status} />,
+      render: (assignment) => <OolaBadge variant={assignment.status === "active" ? "success" : "neutral"}>{assignment.status}</OolaBadge>,
     },
     ...(canManage
       ? [
@@ -239,15 +227,11 @@ const InstitutionAssignmentsPage = () => {
                 <Trash2 size={16} />
               </button>
             ),
-          } as DataTableColumn<RoleAssignment>,
+          } as OolaDataTableColumn<RoleAssignment>,
         ]
       : []),
   ];
-
-  const lastPage = assignmentsQuery.data?.last_page ?? 1;
   const total = assignmentsQuery.data?.total ?? 0;
-  const from = assignmentsQuery.data?.from ?? null;
-  const to = assignmentsQuery.data?.to ?? null;
 
   const users = usersQuery.data ?? EMPTY_LIST;
   const units = unitsQuery.data ?? EMPTY_LIST;
@@ -256,7 +240,7 @@ const InstitutionAssignmentsPage = () => {
   return (
     <>
       {assignmentsQuery.isError && (
-        <Alert tone="error" className="institution-directory-error">
+        <OolaAlert variant="error" className="institution-directory-error">
           Unable to load role assignments. Please try again.
           <button
             type="button"
@@ -264,12 +248,11 @@ const InstitutionAssignmentsPage = () => {
           >
             Retry
           </button>
-        </Alert>
+        </OolaAlert>
       )}
 
       <div className="institution-directory-toolbar">
-        <SearchInput
-          icon={Search}
+        <OolaSearch
           placeholder="Search assignments..."
           value={searchInput}
           onChange={(event) => setSearchInput(event.target.value)}
@@ -294,10 +277,10 @@ const InstitutionAssignmentsPage = () => {
         )}
       </div>
 
-      <DataTable<RoleAssignment>
+      <OolaDataTable<RoleAssignment>
         columns={columns}
-        rows={filteredAssignments}
-        rowKey={(assignment) => assignment.id}
+        data={filteredAssignments}
+        getRowKey={(assignment) => assignment.id}
         loading={assignmentsQuery.isLoading}
         error={
           assignmentsQuery.isError
@@ -307,18 +290,14 @@ const InstitutionAssignmentsPage = () => {
         emptyMessage="No role assignments found for this institution."
       />
 
-      <PaginationControls
+      <OolaPagination
         page={page}
-        lastPage={lastPage}
+        pageSize={50}
         total={total}
-        from={from}
-        to={to}
-        loading={assignmentsQuery.isFetching}
         onPageChange={setPage}
-        itemLabel="assignments"
       />
 
-      <Modal
+      <OolaModal
         open={modalOpen}
         title="Assign Role"
         onClose={() => setModalOpen(false)}
@@ -347,7 +326,7 @@ const InstitutionAssignmentsPage = () => {
           </div>
         )}
 
-        <FormField label="User" htmlFor="assign-user" required>
+        <OolaFormField label="User" htmlFor="assign-user" required>
           <select
             id="assign-user"
             className="filter-select"
@@ -363,9 +342,9 @@ const InstitutionAssignmentsPage = () => {
               </option>
             ))}
           </select>
-        </FormField>
+        </OolaFormField>
 
-        <FormField label="Role" htmlFor="assign-role" required>
+        <OolaFormField label="Role" htmlFor="assign-role" required>
           <select
             id="assign-role"
             className="filter-select"
@@ -381,9 +360,9 @@ const InstitutionAssignmentsPage = () => {
               </option>
             ))}
           </select>
-        </FormField>
+        </OolaFormField>
 
-        <FormField label="Academic Unit" htmlFor="assign-unit">
+        <OolaFormField label="Academic Unit" htmlFor="assign-unit">
           <select
             id="assign-unit"
             className="filter-select"
@@ -402,10 +381,10 @@ const InstitutionAssignmentsPage = () => {
               </option>
             ))}
           </select>
-        </FormField>
+        </OolaFormField>
 
         <div className="institution-form-grid">
-          <FormField label="Starts" htmlFor="assign-starts">
+          <OolaFormField label="Starts" htmlFor="assign-starts">
             <input
               id="assign-starts"
               type="date"
@@ -415,9 +394,9 @@ const InstitutionAssignmentsPage = () => {
                 setForm((current) => ({ ...current, starts_at: event.target.value }))
               }
             />
-          </FormField>
+          </OolaFormField>
 
-          <FormField label="Ends" htmlFor="assign-ends">
+          <OolaFormField label="Ends" htmlFor="assign-ends">
             <input
               id="assign-ends"
               type="date"
@@ -427,7 +406,7 @@ const InstitutionAssignmentsPage = () => {
                 setForm((current) => ({ ...current, ends_at: event.target.value }))
               }
             />
-          </FormField>
+          </OolaFormField>
         </div>
 
         <div className="institution-toggle-row institution-assignment-primary-toggle">
@@ -445,7 +424,7 @@ const InstitutionAssignmentsPage = () => {
           <label htmlFor="assign-primary">Primary role for this user</label>
         </div>
 
-        <FormField label="Status" htmlFor="assign-status">
+        <OolaFormField label="Status" htmlFor="assign-status">
           <select
             id="assign-status"
             className="filter-select"
@@ -460,8 +439,8 @@ const InstitutionAssignmentsPage = () => {
             <option value="active">Active</option>
             <option value="inactive">Inactive</option>
           </select>
-        </FormField>
-      </Modal>
+        </OolaFormField>
+      </OolaModal>
     </>
   );
 };

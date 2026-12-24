@@ -9,16 +9,7 @@ import { isInstitutionAdmin } from "../../../shared/lib/rbac";
 import { getApiErrorMessage } from "../../../shared/lib/api-error";
 import { academicService } from "../../../shared/services/academic-service";
 
-import "../finance.css";
-
-import {
-  Badge,
-  Button,
-  FormField,
-  Input,
-  Modal,
-  Spinner,
-} from "../../../shared/ui";
+import { Badge, Button, FormField, Input, Modal, Spinner, Select } from "../../../shared/ui";
 
 const emptyForm = {
   programme_id: "" as string | number,
@@ -185,7 +176,7 @@ const FinanceStructuresPage = () => {
         {error && <div className="institution-form-alert" role="alert">{error}</div>}
 
         <FormField label="Programme" htmlFor="fs-programme">
-          <select id="fs-programme" className="filter-select"
+          <Select id="fs-programme" className="filter-select"
             value={form.programme_id}
             onChange={(e) => setForm((c) => ({ ...c, programme_id: e.target.value }))}
           >
@@ -193,11 +184,11 @@ const FinanceStructuresPage = () => {
             {(programmesQuery.data?.programmes ?? []).map((p) => (
               <option key={p.id} value={p.id}>{p.code} — {p.name}</option>
             ))}
-          </select>
+          </Select>
         </FormField>
 
         <FormField label="Session" htmlFor="fs-session">
-          <select id="fs-session" className="filter-select"
+          <Select id="fs-session" className="filter-select"
             value={form.academic_session_id}
             onChange={(e) => setForm((c) => ({ ...c, academic_session_id: e.target.value }))}
           >
@@ -205,17 +196,17 @@ const FinanceStructuresPage = () => {
             {(sessionsQuery.data?.sessions ?? []).map((s) => (
               <option key={s.id} value={s.id}>{s.code} — {s.name}</option>
             ))}
-          </select>
+          </Select>
         </FormField>
 
         <FormField label="Fee Head" htmlFor="fs-head" required>
-          <select id="fs-head" className="filter-select"
+          <Select id="fs-head" className="filter-select"
             value={form.fee_head_id}
             onChange={(e) => setForm((c) => ({ ...c, fee_head_id: e.target.value }))}
           >
             <option value="">Select fee head...</option>
             {heads.map((h) => (<option key={h.id} value={h.id}>{h.code} — {h.name}</option>))}
-          </select>
+          </Select>
         </FormField>
 
         <div className="institution-form-grid">
@@ -227,14 +218,14 @@ const FinanceStructuresPage = () => {
             />
           </FormField>
           <FormField label="Frequency" htmlFor="fs-freq">
-            <select id="fs-freq" className="filter-select"
+            <Select id="fs-freq" className="filter-select"
               value={form.frequency}
               onChange={(e) => setForm((c) => ({ ...c, frequency: e.target.value as typeof emptyForm.frequency }))}
             >
               <option value="annual">Annual</option>
               <option value="semester">Per semester</option>
               <option value="one_time">One-time</option>
-            </select>
+            </Select>
           </FormField>
         </div>
       </Modal>

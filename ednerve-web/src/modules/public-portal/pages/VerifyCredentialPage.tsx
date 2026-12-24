@@ -1,11 +1,9 @@
 import { useParams, Link } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import apiClient from "../../../shared/lib/api-client";
+import { OolaDataTable } from "../../../components";
 
 import { Award, AlertTriangle, X, CheckCircle2, ShieldCheck } from "lucide-react";
-import "../verify.css";
-
-
 interface CredentialVerificationSubjectResult {
   subjectCode: string;
   percent: number;
@@ -126,20 +124,21 @@ const VerifyCredentialPage = () => {
             {Array.isArray(data.results?.subjectResults) && data.results.subjectResults.length > 0 && (
               <div className="verify-results">
                 <h2>Subject results</h2>
-                <table className="verify-table">
-                  <thead>
-                    <tr><th>Subject</th><th>%</th><th>Result</th></tr>
-                  </thead>
-                  <tbody>
-                    {data.results.subjectResults.map((subject, idx) => (
-                      <tr key={idx}>
-                        <td>{subject.subjectCode}</td>
-                        <td>{subject.percent}</td>
-                        <td>{subject.pass ? "Pass" : "Fail"}</td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
+                <OolaDataTable<CredentialVerificationSubjectResult>
+                  caption="Subject results"
+                  data={data.results.subjectResults}
+                  getRowKey={(subject) => subject.subjectCode}
+                  columns={[
+                    { key: "subjectCode", header: "Subject", accessor: (subject) => subject.subjectCode },
+                    { key: "percent", header: "%", accessor: (subject) => subject.percent },
+                    {
+                      key: "result",
+                      header: "Result",
+                      render: (subject) => subject.pass ? "Pass" : "Fail",
+                    },
+                  ]}
+                  emptyMessage="No subject results are available."
+                />
               </div>
             )}
 

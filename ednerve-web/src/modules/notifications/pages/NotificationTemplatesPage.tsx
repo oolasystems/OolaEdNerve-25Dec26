@@ -26,8 +26,6 @@ import {
 import { useDebouncedValue } from "../../../shared/lib/hooks/useDebouncedValue";
 import { getApiErrorMessage } from "../../../shared/lib/api-error";
 import type { NotificationChannel, NotificationTemplate } from "../../../shared/types/notification";
-import "../notifications.css";
-
 interface TemplateFormState {
   key: string;
   category: string;

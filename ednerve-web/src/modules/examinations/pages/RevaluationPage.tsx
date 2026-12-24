@@ -1,4 +1,3 @@
-import "../examinations.css";
 import { useState } from "react";
 import { FileSearch, Plus } from "lucide-react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
@@ -16,6 +15,8 @@ import {
   Input,
   Modal,
   Spinner,
+  Select,
+  Textarea,
 } from "../../../shared/ui";
 import type { RevaluationRequest } from "../../../shared/types/examination";
 
@@ -115,10 +116,10 @@ const RevaluationPage = () => {
   return (
     <>
       <div className="institution-directory-toolbar revaluation-toolbar">
-        <select className="filter-select" value={statusFilter} onChange={(e) => setStatusFilter(e.target.value)} aria-label="Filter by status">
+        <Select className="filter-select" value={statusFilter} onChange={(e) => setStatusFilter(e.target.value)} aria-label="Filter by status">
           <option value="">All statuses</option>
           {["requested", "in_review", "completed", "rejected"].map((s) => <option key={s} value={s}>{s}</option>)}
-        </select>
+        </Select>
         {canManage && (
           <Button onClick={() => { setFormError(""); setExamDetailId(examId ?? null); setModalOpen(true); }}>
             <Plus size={16} /> Log request
@@ -164,7 +165,7 @@ const RevaluationPage = () => {
                   <td className="exam-data-table-cell"><Badge tone={STATUS_TONE[r.status]}>{r.status}</Badge></td>
                   {canManage && (
                     <td className="exam-data-table-cell">
-                      <select
+                      <Select
                         className="filter-select"
                         value=""
                         onChange={(e) => {
@@ -177,7 +178,7 @@ const RevaluationPage = () => {
                         {r.status !== "in_review" && <option value="in_review">In review</option>}
                         {r.status !== "completed" && <option value="completed">Completed</option>}
                         {r.status !== "rejected" && <option value="rejected">Rejected</option>}
-                      </select>
+                      </Select>
                     </td>
                   )}
                 </tr>
@@ -201,19 +202,19 @@ const RevaluationPage = () => {
         {formError && <div className="institution-form-alert" role="alert">{formError}</div>}
 
         <FormField label="Examination" htmlFor="rev-exam" required>
-          <select id="rev-exam" className="filter-select" value={examId ?? ""}
+          <Select id="rev-exam" className="filter-select" value={examId ?? ""}
             onChange={(e) => { const v = e.target.value ? Number(e.target.value) : null; setExamId(v); setExamDetailId(v); setStudentProfileId(null); setSubjectId(null); }}>
             <option value="">Select examination...</option>
             {(examsQuery.data?.exams ?? []).map((exam) => (
               <option key={exam.id} value={exam.id}>{exam.title}</option>
             ))}
-          </select>
+          </Select>
         </FormField>
 
         {examDetailId !== null && (
           <>
             <FormField label="Candidate" htmlFor="rev-student" required>
-              <select id="rev-student" className="filter-select" value={studentProfileId ?? ""}
+              <Select id="rev-student" className="filter-select" value={studentProfileId ?? ""}
                 onChange={(e) => setStudentProfileId(e.target.value ? Number(e.target.value) : null)}>
                 <option value="">Select candidate...</option>
                 {(resultsQuery.data?.results ?? []).map((row) => (
@@ -221,11 +222,11 @@ const RevaluationPage = () => {
                     {row.student.name} — {row.student.application_number}
                   </option>
                 ))}
-              </select>
+              </Select>
             </FormField>
 
             <FormField label="Paper" htmlFor="rev-subject" required>
-              <select id="rev-subject" className="filter-select" value={subjectId ?? ""}
+              <Select id="rev-subject" className="filter-select" value={subjectId ?? ""}
                 onChange={(e) => setSubjectId(e.target.value ? Number(e.target.value) : null)}>
                 <option value="">Select paper...</option>
                 {(detail?.subjects ?? []).map((entry) => (
@@ -233,13 +234,13 @@ const RevaluationPage = () => {
                     {entry.subject?.code} — {entry.subject?.name}
                   </option>
                 ))}
-              </select>
+              </Select>
             </FormField>
           </>
         )}
 
         <FormField label="Reason" htmlFor="rev-reason" required>
-          <textarea id="rev-reason" className="filter-select revaluation-reason-field"
+          <Textarea id="rev-reason" className="filter-select revaluation-reason-field"
             value={reason} onChange={(e) => setReason(e.target.value)}
             placeholder="Suspected totaling error / valuation doubt..." />
         </FormField>

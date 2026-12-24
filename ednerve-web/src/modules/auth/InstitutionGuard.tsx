@@ -48,6 +48,11 @@ export default function InstitutionGuard() {
     );
   }
 
+  // External examiners use their dedicated portal, not institution navigation.
+  if (user.active_role_assignments?.some((assignment) => assignment.role?.code === "external_examiner" && assignment.status === "active")) {
+    return <Navigate to="/external/dashboard" replace />;
+  }
+
   // Any account carrying an institution id may enter the institution
   // workspace; catalogue permissions gate the screens inside.
   if (

@@ -9,7 +9,6 @@ import { useQuery, useQueryClient, useMutation } from "@tanstack/react-query";
 import { toast } from "sonner";
 
 import { institutionService } from "../../../shared/services/institution-service";
-import "../institution.css";
 import type { InstitutionUser, InstitutionUserRoleAssignment } from "../../../shared/types/institution";
 
 import { useAuth } from "../../../contexts/AuthContext";
@@ -17,22 +16,10 @@ import { isInstitutionAdmin } from "../../../shared/lib/rbac";
 import { getApiErrorMessage } from "../../../shared/lib/api-error";
 import { useDebouncedValue } from "../../../shared/lib/hooks/useDebouncedValue";
 
-import {
-  DataTable,
-  FilterSelect,
-  PaginationControls,
-} from "../../../shared/crud";
-import type { DataTableColumn } from "../../../shared/crud";
-import {
-  Alert,
-  Button,
-  FormField,
-  Input,
-  Modal,
-  SearchInput,
-  StatusBadge,
-} from "../../../shared/ui";
-import { Search } from "lucide-react";
+import { FilterSelect } from "../../../shared/crud";
+import { OolaDataTable, OolaSearch, OolaBadge, OolaAlert, OolaModal, OolaFormField, OolaInput, OolaPagination } from "../../../components";
+import type { OolaDataTableColumn } from "../../../components";
+import { Button } from "../../../shared/ui";
 
 const EMPTY_LIST: never[] = [];
 
@@ -219,7 +206,7 @@ const InstitutionUsersPage = () => {
     );
   };
 
-  const columns: DataTableColumn<InstitutionUser>[] = [
+  const columns: OolaDataTableColumn<InstitutionUser>[] = [
     {
       key: "user",
       header: "User",
@@ -248,7 +235,7 @@ const InstitutionUsersPage = () => {
     {
       key: "status",
       header: "Status",
-      render: (user) => <StatusBadge status={user.status} />,
+      render: (user) => <OolaBadge variant={user.status === "active" ? "success" : "neutral"}>{user.status}</OolaBadge>,
     },
     ...(canManage
       ? [
@@ -276,20 +263,16 @@ const InstitutionUsersPage = () => {
                 </button>
               </span>
             ),
-          } as DataTableColumn<InstitutionUser>,
+          } as OolaDataTableColumn<InstitutionUser>,
         ]
       : []),
   ];
-
-  const lastPage = usersQuery.data?.last_page ?? 1;
   const total = usersQuery.data?.total ?? 0;
-  const from = usersQuery.data?.from ?? null;
-  const to = usersQuery.data?.to ?? null;
 
   return (
     <>
       {usersQuery.isError && (
-        <Alert tone="error" className="institution-directory-error">
+        <OolaAlert variant="error" className="institution-directory-error">
           Unable to load institution users. Please try again.
           <button
             type="button"
@@ -297,12 +280,11 @@ const InstitutionUsersPage = () => {
           >
             Retry
           </button>
-        </Alert>
+        </OolaAlert>
       )}
 
       <div className="institution-directory-toolbar">
-        <SearchInput
-          icon={Search}
+        <OolaSearch
           placeholder="Search users by name, email or phone..."
           value={searchInput}
           onChange={(event) => setSearchInput(event.target.value)}
@@ -327,10 +309,10 @@ const InstitutionUsersPage = () => {
         )}
       </div>
 
-      <DataTable
+      <OolaDataTable
         columns={columns}
-        rows={filteredUsers}
-        rowKey={(user) => user.id}
+        data={filteredUsers}
+        getRowKey={(user) => user.id}
         loading={usersQuery.isLoading}
         error={
           usersQuery.isError ? "Institution users could not be loaded." : null
@@ -338,18 +320,14 @@ const InstitutionUsersPage = () => {
         emptyMessage="No users found for this institution."
       />
 
-      <PaginationControls
+      <OolaPagination
         page={page}
-        lastPage={lastPage}
+        pageSize={20}
         total={total}
-        from={from}
-        to={to}
-        loading={usersQuery.isFetching}
         onPageChange={setPage}
-        itemLabel="users"
       />
 
-      <Modal
+      <OolaModal
         open={modalOpen}
         title={editingUser ? "Edit User" : "Add User"}
         onClose={() => setModalOpen(false)}
@@ -378,8 +356,8 @@ const InstitutionUsersPage = () => {
           </div>
         )}
 
-        <FormField label="Full Name" htmlFor="user-name" required>
-          <Input
+        <OolaFormField label="Full Name" htmlFor="user-name" required>
+          <OolaInput
             id="user-name"
             value={form.name}
             onChange={(event) =>
@@ -387,10 +365,10 @@ const InstitutionUsersPage = () => {
             }
             placeholder="Aisha Khan"
           />
-        </FormField>
+        </OolaFormField>
 
-        <FormField label="Email" htmlFor="user-email" required>
-          <Input
+        <OolaFormField label="Email" htmlFor="user-email" required>
+          <OolaInput
             id="user-email"
             type="email"
             value={form.email}
@@ -399,10 +377,10 @@ const InstitutionUsersPage = () => {
             }
             placeholder="name@amu.ac.in"
           />
-        </FormField>
+        </OolaFormField>
 
-        <FormField label="Phone" htmlFor="user-phone">
-          <Input
+        <OolaFormField label="Phone" htmlFor="user-phone">
+          <OolaInput
             id="user-phone"
             value={form.phone}
             onChange={(event) =>
@@ -410,9 +388,9 @@ const InstitutionUsersPage = () => {
             }
             placeholder="+91 00000 00000"
           />
-        </FormField>
+        </OolaFormField>
 
-        <FormField
+        <OolaFormField
           label={editingUser ? "New Password (optional)" : "Password"}
           htmlFor="user-password"
           required={!editingUser}
@@ -422,7 +400,7 @@ const InstitutionUsersPage = () => {
               : "At least 8 characters."
           }
         >
-          <Input
+          <OolaInput
             id="user-password"
             type="password"
             value={form.password}
@@ -431,9 +409,9 @@ const InstitutionUsersPage = () => {
             }
             placeholder="••••••••"
           />
-        </FormField>
+        </OolaFormField>
 
-        <FormField label="Status" htmlFor="user-status">
+        <OolaFormField label="Status" htmlFor="user-status">
           <select
             id="user-status"
             className="filter-select"
@@ -448,8 +426,8 @@ const InstitutionUsersPage = () => {
             <option value="active">Active</option>
             <option value="inactive">Inactive</option>
           </select>
-        </FormField>
-      </Modal>
+        </OolaFormField>
+      </OolaModal>
     </>
   );
 };

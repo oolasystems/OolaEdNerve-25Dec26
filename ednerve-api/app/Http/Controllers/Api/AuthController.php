@@ -186,6 +186,7 @@ class AuthController extends Controller
             ]);
             $user->setAttribute('permissions', $user->effectivePermissionCodes());
             $user->setAttribute('student_profile', $user->studentPortalSummary());
+            $user->setAttribute('profile_photo_url', $user->profile_photo ? \Illuminate\Support\Facades\Storage::disk('public')->url($user->profile_photo) : null);
         } elseif ($user->account_type === 'platform') {
 
             // Platform accounts have no institution or institution roles.
@@ -198,6 +199,7 @@ class AuthController extends Controller
             $user->load('institution');
             $user->setAttribute('permissions', []);
             $user->setAttribute('student_profile', null);
+            $user->setAttribute('profile_photo_url', $user->profile_photo ? \Illuminate\Support\Facades\Storage::disk('public')->url($user->profile_photo) : null);
         } else {
 
             return response()->json([

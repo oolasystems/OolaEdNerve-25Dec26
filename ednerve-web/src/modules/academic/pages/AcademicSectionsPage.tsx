@@ -1,4 +1,3 @@
-import "../academic.css";
 import { useMemo, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import {
@@ -18,17 +17,10 @@ import { useAuth } from "../../../contexts/AuthContext";
 import { isInstitutionAdmin } from "../../../shared/lib/rbac";
 import { getApiErrorMessage } from "../../../shared/lib/api-error";
 import { useDebouncedValue } from "../../../shared/lib/hooks/useDebouncedValue";
-import { DataTable, FilterSelect } from "../../../shared/crud";
-import type { DataTableColumn } from "../../../shared/crud";
-import {
-  Alert,
-  Badge,
-  Button,
-  FormField,
-  Input,
-  Modal,
-  SearchInput,
-} from "../../../shared/ui";
+import { FilterSelect } from "../../../shared/crud";
+import type { OolaDataTableColumn } from "../../../components";
+import { Button, Modal, SearchInput } from "../../../shared/ui";
+import { OolaAlert, OolaBadge, OolaFormField, OolaInput, OolaDataTable, OolaButton} from "../../../components";
 
 const EMPTY_LIST: never[] = [];
 const emptyForm = {
@@ -189,7 +181,7 @@ const AcademicSectionsPage = () => {
       toast.error(getApiErrorMessage(e, "Unable to delete section/batch.")),
   });
 
-  const columns: DataTableColumn<AcademicSection>[] = [
+  const columns: OolaDataTableColumn<AcademicSection>[] = [
     {
       key: "section",
       header: "Section / Batch",
@@ -225,9 +217,9 @@ const AcademicSectionsPage = () => {
       key: "status",
       header: "Status",
       render: (s) => (
-        <Badge tone={s.status === "active" ? "success" : "warning"}>
+        <OolaBadge variant={s.status === "active" ? "success" : "warning"}>
           {s.status}
-        </Badge>
+        </OolaBadge>
       ),
     },
     ...(canManage
@@ -237,15 +229,15 @@ const AcademicSectionsPage = () => {
             header: "",
             render: (s: AcademicSection) => (
               <span className="institution-row-actions">
-                <button
+                <OolaButton
                   type="button"
                   className="institution-icon-button"
                   title="Edit"
                   onClick={() => openEdit(s)}
                 >
                   <Pencil size={16} />
-                </button>
-                <button
+                </OolaButton>
+                <OolaButton
                   type="button"
                   className="institution-icon-button danger"
                   title="Delete"
@@ -259,22 +251,22 @@ const AcademicSectionsPage = () => {
                   }}
                 >
                   <Trash2 size={16} />
-                </button>
+                </OolaButton>
               </span>
             ),
-          } as DataTableColumn<AcademicSection>,
+          } as OolaDataTableColumn<AcademicSection>,
         ]
       : []),
   ];
 
   if (sectionsQ.isError)
     return (
-      <Alert tone="error" className="institution-directory-error">
+      <OolaAlert variant="error" className="institution-directory-error">
         Unable to load sections/batches.{" "}
-        <button type="button" onClick={() => void sectionsQ.refetch()}>
+        <OolaButton type="button" onClick={() => void sectionsQ.refetch()}>
           Retry
-        </button>
-      </Alert>
+        </OolaButton>
+      </OolaAlert>
     );
   return (
     <>
@@ -314,10 +306,10 @@ const AcademicSectionsPage = () => {
           </>
         )}
       </div>
-      <DataTable<AcademicSection>
+      <OolaDataTable<AcademicSection>
         columns={columns}
-        rows={filtered}
-        rowKey={(s) => s.id}
+        data={filtered}
+        getRowKey={(s) => s.id}
         loading={sectionsQ.isLoading}
         emptyMessage="No academic sections/batches yet."
       />
@@ -419,7 +411,7 @@ const AcademicSectionsPage = () => {
           </div>
         )}
         <div className="institution-form-grid">
-          <FormField label="Programme" htmlFor="gen-prog" required>
+          <OolaFormField label="Programme" htmlFor="gen-prog" required>
             <select
               id="gen-prog"
               className="filter-select"
@@ -435,8 +427,8 @@ const AcademicSectionsPage = () => {
                 </option>
               ))}
             </select>
-          </FormField>
-          <FormField label="Academic session" htmlFor="gen-session" required>
+          </OolaFormField>
+          <OolaFormField label="Academic session" htmlFor="gen-session" required>
             <select
               id="gen-session"
               className="filter-select"
@@ -455,11 +447,11 @@ const AcademicSectionsPage = () => {
                 </option>
               ))}
             </select>
-          </FormField>
+          </OolaFormField>
         </div>
         <div className="institution-form-grid">
-          <FormField label="Total capacity" htmlFor="gen-capacity" required>
-            <Input
+          <OolaFormField label="Total capacity" htmlFor="gen-capacity" required>
+            <OolaInput
               id="gen-capacity"
               type="number"
               min={1}
@@ -468,13 +460,13 @@ const AcademicSectionsPage = () => {
                 setGeneration((p) => ({ ...p, total_capacity: e.target.value }))
               }
             />
-          </FormField>
-          <FormField
+          </OolaFormField>
+          <OolaFormField
             label="Section / batch strength"
             htmlFor="gen-strength"
             required
           >
-            <Input
+            <OolaInput
               id="gen-strength"
               type="number"
               min={1}
@@ -486,10 +478,10 @@ const AcademicSectionsPage = () => {
                 }))
               }
             />
-          </FormField>
+          </OolaFormField>
         </div>
         <div className="institution-form-grid">
-          <FormField label="Type" htmlFor="gen-kind">
+          <OolaFormField label="Type" htmlFor="gen-kind">
             <select
               id="gen-kind"
               className="filter-select"
@@ -504,8 +496,8 @@ const AcademicSectionsPage = () => {
               <option value="section">Section</option>
               <option value="batch">Batch</option>
             </select>
-          </FormField>
-          <FormField label="Naming convention" htmlFor="gen-naming">
+          </OolaFormField>
+          <OolaFormField label="Naming convention" htmlFor="gen-naming">
             <select
               id="gen-naming"
               className="filter-select"
@@ -523,11 +515,11 @@ const AcademicSectionsPage = () => {
               <option value="batch_padded">Batch 01, Batch 02...</option>
               <option value="custom_prefix">Custom prefix</option>
             </select>
-          </FormField>
+          </OolaFormField>
         </div>
         {generation.naming_convention === "custom_prefix" && (
-          <FormField label="Custom prefix" htmlFor="gen-prefix" required>
-            <Input
+          <OolaFormField label="Custom prefix" htmlFor="gen-prefix" required>
+            <OolaInput
               id="gen-prefix"
               value={generation.custom_prefix}
               onChange={(e) =>
@@ -535,11 +527,11 @@ const AcademicSectionsPage = () => {
               }
               placeholder="e.g. CSE"
             />
-          </FormField>
+          </OolaFormField>
         )}
         {Number(generation.total_capacity) > 0 &&
           Number(generation.section_strength) > 0 && (
-            <Alert tone="info">
+            <OolaAlert variant="info">
               Will generate{" "}
               {Math.ceil(
                 Number(generation.total_capacity) /
@@ -548,7 +540,7 @@ const AcademicSectionsPage = () => {
               {generation.kind}(s). Last {generation.kind} may have a smaller
               capacity. Existing auto-generated sections can only be regenerated
               before students are allocated; manual sections are preserved.
-            </Alert>
+            </OolaAlert>
           )}
       </Modal>
 
@@ -592,7 +584,7 @@ const AcademicSectionsPage = () => {
         )}
         {!editing && (
           <div className="institution-form-grid">
-            <FormField label="Programme" htmlFor="sec-prog" required>
+            <OolaFormField label="Programme" htmlFor="sec-prog" required>
               <select
                 id="sec-prog"
                 className="filter-select"
@@ -608,8 +600,8 @@ const AcademicSectionsPage = () => {
                   </option>
                 ))}
               </select>
-            </FormField>
-            <FormField label="Academic session" htmlFor="sec-session" required>
+            </OolaFormField>
+            <OolaFormField label="Academic session" htmlFor="sec-session" required>
               <select
                 id="sec-session"
                 className="filter-select"
@@ -628,29 +620,29 @@ const AcademicSectionsPage = () => {
                   </option>
                 ))}
               </select>
-            </FormField>
+            </OolaFormField>
           </div>
         )}
         <div className="institution-form-grid">
-          <FormField label="Code" htmlFor="sec-code" required>
-            <Input
+          <OolaFormField label="Code" htmlFor="sec-code" required>
+            <OolaInput
               id="sec-code"
               value={form.code}
               onChange={(e) => setForm((c) => ({ ...c, code: e.target.value }))}
               placeholder="A / B1"
             />
-          </FormField>
-          <FormField label="Name" htmlFor="sec-name" required>
-            <Input
+          </OolaFormField>
+          <OolaFormField label="Name" htmlFor="sec-name" required>
+            <OolaInput
               id="sec-name"
               value={form.name}
               onChange={(e) => setForm((c) => ({ ...c, name: e.target.value }))}
               placeholder="Section A"
             />
-          </FormField>
+          </OolaFormField>
         </div>
         <div className="institution-form-grid">
-          <FormField label="Type" htmlFor="sec-kind">
+          <OolaFormField label="Type" htmlFor="sec-kind">
             <select
               id="sec-kind"
               className="filter-select"
@@ -665,9 +657,9 @@ const AcademicSectionsPage = () => {
               <option value="section">Section</option>
               <option value="batch">Batch</option>
             </select>
-          </FormField>
-          <FormField label="Capacity" htmlFor="sec-cap" required>
-            <Input
+          </OolaFormField>
+          <OolaFormField label="Capacity" htmlFor="sec-cap" required>
+            <OolaInput
               id="sec-cap"
               type="number"
               min={1}
@@ -676,11 +668,11 @@ const AcademicSectionsPage = () => {
                 setForm((c) => ({ ...c, capacity: e.target.value }))
               }
             />
-          </FormField>
+          </OolaFormField>
         </div>
         <div className="institution-form-grid">
-          <FormField label="Semester (optional)" htmlFor="sec-sem">
-            <Input
+          <OolaFormField label="Semester (optional)" htmlFor="sec-sem">
+            <OolaInput
               id="sec-sem"
               type="number"
               min={1}
@@ -689,8 +681,8 @@ const AcademicSectionsPage = () => {
                 setForm((c) => ({ ...c, semester: e.target.value }))
               }
             />
-          </FormField>
-          <FormField label="Status" htmlFor="sec-status">
+          </OolaFormField>
+          <OolaFormField label="Status" htmlFor="sec-status">
             <select
               id="sec-status"
               className="filter-select"
@@ -705,7 +697,7 @@ const AcademicSectionsPage = () => {
               <option value="active">Active</option>
               <option value="inactive">Inactive</option>
             </select>
-          </FormField>
+          </OolaFormField>
         </div>
       </Modal>
     </>

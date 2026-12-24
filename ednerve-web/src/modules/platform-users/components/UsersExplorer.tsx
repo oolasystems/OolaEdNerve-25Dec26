@@ -18,12 +18,13 @@ import { platformUserService } from "../../../shared/services/platform-user-serv
 import { platformInstitutionsService } from "../../../shared/services/platform-institutions-service";
 import type { PlatformUserListParams, UserStatus } from "../../../shared/types/platform-user";
 
-import { DataTable, FilterSelect, PaginationControls } from "../../../shared/crud";
+import { DataTable, FilterSelect } from "../../../shared/crud";
 import type { DataTableColumn } from "../../../shared/crud";
-import { Alert, SearchInput, StatusBadge } from "../../../shared/ui";
+import { SearchInput, StatusBadge } from "../../../shared/ui";
 import { useDebouncedValue } from "../../../shared/lib/hooks/useDebouncedValue";
 import { getApiErrorMessage } from "../../../shared/lib/api-error";
 
+import { OolaAlert, OolaPagination } from "../../../components";
 export interface UsersExplorerProps {
   /** Limit the listing to one account type, or allow switching. */
   accountType?: "platform" | "institution" | "all";
@@ -92,11 +93,6 @@ export default function UsersExplorer({
 
   const data = usersQuery.data?.data ?? [];
   const total = usersQuery.data?.total ?? 0;
-  const lastPage = usersQuery.data?.last_page ?? 1;
-  const from = usersQuery.data?.from ?? null;
-  const to = usersQuery.data?.to ?? null;
-
-  const isFetching = usersQuery.isFetching;
 
   const columns: DataTableColumn<(typeof data)[number]>[] = [
     {
@@ -258,14 +254,14 @@ export default function UsersExplorer({
         </button>
       </div>
 
-      {actionError && <Alert tone="error">{actionError}</Alert>}
+      {actionError && <OolaAlert variant="error">{actionError}</OolaAlert>}
       {usersQuery.isError && (
-        <Alert tone="error">
+        <OolaAlert variant="error">
           Unable to load users. Please try again.{" "}
           <button type="button" onClick={() => void usersQuery.refetch()}>
             Retry
           </button>
-        </Alert>
+        </OolaAlert>
       )}
 
       <DataTable
@@ -277,15 +273,11 @@ export default function UsersExplorer({
         emptyMessage="No users found matching your criteria."
       />
 
-      <PaginationControls
+      <OolaPagination
         page={currentPage}
-        lastPage={lastPage}
+        pageSize={15}
         total={total}
-        from={from}
-        to={to}
-        loading={isFetching}
         onPageChange={setCurrentPage}
-        itemLabel="users"
       />
     </div>
   );

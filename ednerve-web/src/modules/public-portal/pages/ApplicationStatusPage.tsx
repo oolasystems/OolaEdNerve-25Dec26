@@ -1,3 +1,4 @@
+import { OolaAlert } from "../../../components";
 import { useState } from "react";
 import { useParams, Link } from "react-router-dom";
 import {
@@ -9,11 +10,7 @@ import {
 import { useMutation, useQuery } from "@tanstack/react-query";
 
 import { publicPortalService } from "../../../shared/services/public-portal-service";
-import "../public.css";
-
 import logo from "../../../assets/brand/oolaednerve-logo-light.svg";
-
-import { Alert } from "../../../shared/ui";
 
 const ApplicationStatusPage = () => {
   const { institutionCode } = useParams<{ institutionCode: string }>();
@@ -101,11 +98,11 @@ const ApplicationStatusPage = () => {
 
           {notFound && (
             <div className="public-status-error">
-              <Alert tone="error">
+              <OolaAlert role="alert" variant="error">
                 We could not find an application with these details. Check your
                 application number and date of birth, or contact the admissions
                 office.
-              </Alert>
+              </OolaAlert>
             </div>
           )}
 

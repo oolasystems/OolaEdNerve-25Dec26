@@ -1,3 +1,4 @@
+import "./index.css";
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { RouterProvider } from "react-router-dom";
@@ -9,10 +10,6 @@ import { AuthProvider } from "./contexts/AuthContext";
 import { ThemeProvider } from "./contexts/ThemeProvider";
 import { ApplicantAuthProvider } from "./modules/applicant-portal/auth-context";
 import EmbeddedFrameBridge from "./modules/applicant-portal/EmbeddedFrameBridge";
-
-import "./index.css";
-import "./modules/applicant-portal/embedded.css";
-
 import PWAUpdatePrompt from "./components/PWAUpdatePrompt";
 import PWAStatusIndicator from "./components/PWAStatusIndicator";
 

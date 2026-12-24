@@ -7,8 +7,6 @@ import apiClient from "../../../shared/lib/api-client";
 import { getApiErrorMessage } from "../../../shared/lib/api-error";
 import logo from "../../../assets/brand/oolaednerve-logo.svg";
 import logoLight from "../../../assets/brand/oolaednerve-logo-light.svg";
-import "../auth.css";
-
 export default function AccountActivationPage() {
   const [params] = useSearchParams();
   const token = params.get("token") ?? "";

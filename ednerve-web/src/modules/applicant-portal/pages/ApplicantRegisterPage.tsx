@@ -1,13 +1,12 @@
+import { OolaAlert, OolaFormField, OolaInput } from "../../../components";
 import { useState, type FormEvent } from "react";
 import { Link, useParams } from "react-router-dom";
 import { ArrowRight, CheckCircle2, Mail, UserPlus } from "lucide-react";
 import { applicantApi } from "../../../shared/services/applicant-portal-service";
 import { getApplicantApiError } from "../api-error";
-import { Alert, Button } from "../../../shared/ui";
-import { FormField, Input } from "../../../shared/ui";
-import logo from "../../../assets/brand/oolaednerve-logo-light.svg";
-import "../applicant-portal.css";
+import { Button } from "../../../shared/ui";
 
+import logo from "../../../assets/brand/oolaednerve-logo-light.svg";
 export default function ApplicantRegisterPage() {
   const { institutionCode = "" } = useParams();
   const [form, setForm] = useState({ full_name: "", email: "", mobile_country_code: "+91", mobile: "" });
@@ -73,21 +72,21 @@ export default function ApplicantRegisterPage() {
               <h1 className="public-portal-title">Create your account</h1>
               <p className="public-portal-subtitle">Create an applicant account to start and manage your admission applications. Use an email address you can access.</p>
               <form className="applicant-auth-form" onSubmit={submit}>
-                <FormField label="Full name" htmlFor="full_name" required>
-                  <Input id="full_name" value={form.full_name} onChange={e => update("full_name")(e.target.value)} autoComplete="name" required maxLength={180} />
-                </FormField>
-                <FormField label="Email address" htmlFor="email" required>
-                  <Input id="email" type="email" value={form.email} onChange={e => update("email")(e.target.value)} autoComplete="email" required maxLength={190} />
-                </FormField>
+                <OolaFormField label="Full name" htmlFor="full_name" required>
+                  <OolaInput id="full_name" value={form.full_name} onChange={e => update("full_name")(e.target.value)} autoComplete="name" required maxLength={180} />
+                </OolaFormField>
+                <OolaFormField label="Email address" htmlFor="email" required>
+                  <OolaInput id="email" type="email" value={form.email} onChange={e => update("email")(e.target.value)} autoComplete="email" required maxLength={190} />
+                </OolaFormField>
                 <div className="applicant-phone-grid">
-                  <FormField label="Country code" htmlFor="mobile_country_code">
-                    <Input id="mobile_country_code" type="tel" value={form.mobile_country_code} onChange={e => update("mobile_country_code")(e.target.value)} autoComplete="tel-country-code" maxLength={8} aria-label="Mobile country calling code" />
-                  </FormField>
-                  <FormField label="Mobile number" htmlFor="mobile" required>
-                    <Input id="mobile" type="tel" value={form.mobile} onChange={e => update("mobile")(e.target.value)} autoComplete="tel-national" required maxLength={30} />
-                  </FormField>
+                  <OolaFormField label="Country code" htmlFor="mobile_country_code">
+                    <OolaInput id="mobile_country_code" type="tel" value={form.mobile_country_code} onChange={e => update("mobile_country_code")(e.target.value)} autoComplete="tel-country-code" maxLength={8} aria-label="Mobile country calling code" />
+                  </OolaFormField>
+                  <OolaFormField label="Mobile number" htmlFor="mobile" required>
+                    <OolaInput id="mobile" type="tel" value={form.mobile} onChange={e => update("mobile")(e.target.value)} autoComplete="tel-national" required maxLength={30} />
+                  </OolaFormField>
                 </div>
-                {error && <Alert tone="error">{error}</Alert>}
+                {error && <OolaAlert role="alert" variant="error">{error}</OolaAlert>}
                 <Button type="submit" fullWidth loading={busy} icon={UserPlus}>Create account</Button>
               </form>
               <p className="applicant-auth-links">Already registered? <Link to={`/apply/${institutionCode}/login`}>Sign in</Link></p>

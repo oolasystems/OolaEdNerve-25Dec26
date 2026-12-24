@@ -1,4 +1,3 @@
-import "../academic.css";
 import { CalendarDays, CalendarCheck, Plus, Pencil, Trash2 } from "lucide-react";
 import { useMemo, useState } from "react";
 import { useQuery, useQueryClient, useMutation } from "@tanstack/react-query";
@@ -12,21 +11,11 @@ import { isInstitutionAdmin } from "../../../shared/lib/rbac";
 import { getApiErrorMessage } from "../../../shared/lib/api-error";
 import { useDebouncedValue } from "../../../shared/lib/hooks/useDebouncedValue";
 
-import {
-  DataTable,
-  FilterSelect,
-} from "../../../shared/crud";
-import type { DataTableColumn } from "../../../shared/crud";
-import {
-  Alert,
-  Badge,
-  Button,
-  FormField,
-  Input,
-  Modal,
-  SearchInput,
-} from "../../../shared/ui";
+import { FilterSelect } from "../../../shared/crud";
+import type { OolaDataTableColumn } from "../../../components";
+import { Button, Modal, SearchInput } from "../../../shared/ui";
 import { Search } from "lucide-react";
+import { OolaAlert, OolaBadge, OolaFormField, OolaInput, OolaDataTable, OolaButton} from "../../../components";
 
 const EMPTY_LIST: never[] = [];
 
@@ -170,7 +159,7 @@ const AcademicSessionsPage = () => {
     saveMutation.mutate();
   };
 
-  const columns: DataTableColumn<AcademicSession>[] = [
+  const columns: OolaDataTableColumn<AcademicSession>[] = [
     {
       key: "session",
       header: "Session",
@@ -200,11 +189,11 @@ const AcademicSessionsPage = () => {
       header: "Active",
       render: (session) =>
         session.is_active ? (
-          <Badge tone="success" dot>
+          <OolaBadge variant="success" >
             Current
-          </Badge>
+          </OolaBadge>
         ) : (
-          <Badge tone="neutral">No</Badge>
+          <OolaBadge variant="neutral">No</OolaBadge>
         ),
     },
     {
@@ -212,9 +201,9 @@ const AcademicSessionsPage = () => {
       header: "Status",
       render: (session) =>
         session.status === "active" ? (
-          <Badge tone="success">active</Badge>
+          <OolaBadge variant="success">active</OolaBadge>
         ) : (
-          <Badge tone="warning">inactive</Badge>
+          <OolaBadge variant="warning">inactive</OolaBadge>
         ),
     },
     ...(canManage
@@ -224,7 +213,7 @@ const AcademicSessionsPage = () => {
             header: "",
             render: (session: AcademicSession) => (
               <span className="institution-row-actions">
-                <button
+                <OolaButton
                   type="button"
                   className="institution-icon-button"
                   title="Make active"
@@ -232,16 +221,16 @@ const AcademicSessionsPage = () => {
                   onClick={() => activateMutation.mutate(session)}
                 >
                   <CalendarCheck size={16} />
-                </button>
-                <button
+                </OolaButton>
+                <OolaButton
                   type="button"
                   className="institution-icon-button"
                   title="Edit session"
                   onClick={() => openEditModal(session)}
                 >
                   <Pencil size={16} />
-                </button>
-                <button
+                </OolaButton>
+                <OolaButton
                   type="button"
                   className="institution-icon-button danger"
                   title="Deactivate session"
@@ -249,25 +238,25 @@ const AcademicSessionsPage = () => {
                   onClick={() => deactivateMutation.mutate(session)}
                 >
                   <Trash2 size={16} />
-                </button>
+                </OolaButton>
               </span>
             ),
-          } as DataTableColumn<AcademicSession>,
+          } as OolaDataTableColumn<AcademicSession>,
         ]
       : []),
   ];
 
   if (sessionsQuery.isError) {
     return (
-      <Alert tone="error" className="institution-directory-error">
+      <OolaAlert variant="error" className="institution-directory-error">
         Unable to load academic sessions.
-        <button
+        <OolaButton
           type="button"
           onClick={() => void sessionsQuery.refetch()}
         >
           Retry
-        </button>
-      </Alert>
+        </OolaButton>
+      </OolaAlert>
     );
   }
 
@@ -300,10 +289,10 @@ const AcademicSessionsPage = () => {
         )}
       </div>
 
-      <DataTable<AcademicSession>
+      <OolaDataTable<AcademicSession>
         columns={columns}
-        rows={filteredSessions}
-        rowKey={(session) => session.id}
+        data={filteredSessions}
+        getRowKey={(session) => session.id}
         loading={sessionsQuery.isLoading}
         error={
           sessionsQuery.isError
@@ -342,8 +331,8 @@ const AcademicSessionsPage = () => {
           </div>
         )}
 
-        <FormField label="Code" htmlFor="session-code" required>
-          <Input
+        <OolaFormField label="Code" htmlFor="session-code" required>
+          <OolaInput
             id="session-code"
             value={form.code}
             onChange={(event) =>
@@ -351,10 +340,10 @@ const AcademicSessionsPage = () => {
             }
             placeholder="2026-27"
           />
-        </FormField>
+        </OolaFormField>
 
-        <FormField label="Name" htmlFor="session-name" required>
-          <Input
+        <OolaFormField label="Name" htmlFor="session-name" required>
+          <OolaInput
             id="session-name"
             value={form.name}
             onChange={(event) =>
@@ -362,11 +351,11 @@ const AcademicSessionsPage = () => {
             }
             placeholder="2026-27 Academic Session"
           />
-        </FormField>
+        </OolaFormField>
 
         <div className="institution-form-grid">
-          <FormField label="Start Date" htmlFor="session-start" required>
-            <Input
+          <OolaFormField label="Start Date" htmlFor="session-start" required>
+            <OolaInput
               id="session-start"
               type="date"
               value={form.start_date}
@@ -377,10 +366,10 @@ const AcademicSessionsPage = () => {
                 }))
               }
             />
-          </FormField>
+          </OolaFormField>
 
-          <FormField label="End Date" htmlFor="session-end" required>
-            <Input
+          <OolaFormField label="End Date" htmlFor="session-end" required>
+            <OolaInput
               id="session-end"
               type="date"
               value={form.end_date}
@@ -391,7 +380,7 @@ const AcademicSessionsPage = () => {
                 }))
               }
             />
-          </FormField>
+          </OolaFormField>
         </div>
 
         <div className="institution-toggle-row academic-form-toggle-row">
@@ -409,7 +398,7 @@ const AcademicSessionsPage = () => {
           <label htmlFor="session-active">Make this the active academic session</label>
         </div>
 
-        <FormField label="Status" htmlFor="session-status">
+        <OolaFormField label="Status" htmlFor="session-status">
           <select
             id="session-status"
             className="filter-select"
@@ -424,7 +413,7 @@ const AcademicSessionsPage = () => {
             <option value="active">Active</option>
             <option value="inactive">Inactive</option>
           </select>
-        </FormField>
+        </OolaFormField>
       </Modal>
     </>
   );

@@ -1,5 +1,5 @@
 import { Wallet, Receipt, Check, CheckCheck } from "lucide-react";
-import { Fragment, useState, useMemo } from "react";
+import { Fragment, useState, useMemo, useEffect, useRef } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
 
@@ -14,17 +14,8 @@ import { getApiErrorMessage } from "../../../shared/lib/api-error";
 
 import { studentService } from "../../../shared/services/student-service";
 
-import {
-  Badge,
-  Button,
-  Modal,
-  FormField,
-  Input,
-  SearchInput,
-} from "../../../shared/ui";
+import { Badge, Button, Modal, FormField, Input, SearchInput, Select } from "../../../shared/ui";
 import { Search } from "lucide-react";
-
-import "../finance.css";
 
 const FinanceStudentLedgerPage = () => {
   const { user } = useAuth();
@@ -119,6 +110,15 @@ const FinanceStudentLedgerPage = () => {
 
   const isAllSelected =
     eligibleDues.length > 0 && selectedDues.length === eligibleDues.length;
+
+  const selectAllCheckboxRef = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    if (selectAllCheckboxRef.current) {
+      selectAllCheckboxRef.current.indeterminate =
+        selectedDues.length > 0 && !isAllSelected;
+    }
+  }, [selectedDues.length, isAllSelected]);
 
   const toggleDueSelection = (dueId: number, checked: boolean) => {
     setSelectedDueIds((current) => {
@@ -285,7 +285,7 @@ const FinanceStudentLedgerPage = () => {
       {!student && (
         <div className="institution-directory-toolbar finance-student-picker">
           {(studentsQuery.data?.data ?? []).slice(0, 30).map((s) => (
-            <button
+            <Button
               key={s.id}
               type="button"
               onClick={() => setSelectedId(s.id)}
@@ -297,7 +297,7 @@ const FinanceStudentLedgerPage = () => {
               <span className="institution-mono finance-student-option-meta">
                 {s.application_number ?? "-"} - {s.programme?.code}
               </span>
-            </button>
+            </Button>
           ))}
           {studentsQuery.isLoading && <p>Loading...</p>}
           {(studentsQuery.data?.data ?? []).length === 0 && (
@@ -308,13 +308,13 @@ const FinanceStudentLedgerPage = () => {
 
       {student && (
         <>
-          <button
+          <Button
             type="button"
             className="btn btn-ghost finance-back-button"
             onClick={() => setSelectedId(null)}
           >
             Back to search
-          </button>
+          </Button>
           <div className="institution-two-column finance-ledger-overview">
             <div>
               <div className="institution-admin-panel">
@@ -364,23 +364,23 @@ const FinanceStudentLedgerPage = () => {
               {canManage && ledger && (
                 <div className="finance-payment-action">
                   {Number(ledger.summary.balance) > 0 && (
-                    <button
+                    <Button
                       className="workspace-action-button"
                       onClick={() => setPayOpen(true)}
                     >
                       <Receipt size={16} /> Record Offline Payment
-                    </button>
+                    </Button>
                   )}
                   {Number(ledger.summary.balance) > 0 &&
                     selectedDues.length > 0 && (
-                      <button
+                      <Button
                         className="workspace-action-button finance-batch-button"
                         onClick={() => setBatchOpen(true)}
                         disabled={batchPaying}
                       >
                         <CheckCheck size={16} /> Pay Selected Dues (
                         {selectedDues.length})
-                      </button>
+                      </Button>
                     )}
                 </div>
               )}
@@ -610,14 +610,10 @@ const FinanceStudentLedgerPage = () => {
                   <tr>
                     <th className="finance-table-heading finance-select-heading">
                       <input
+                        ref={selectAllCheckboxRef}
                         type="checkbox"
                         checked={isAllSelected}
-                        ref={(el) => {
-                          if (el)
-                            el.indeterminate =
-                              selectedDues.length > 0 && !isAllSelected;
-                        }}
-                        onChange={() => toggleAllSelection()}
+                        onChange={toggleAllSelection}
                         disabled={eligibleDues.length === 0}
                         aria-label="Select all eligible dues"
                       />
@@ -646,7 +642,7 @@ const FinanceStudentLedgerPage = () => {
                         className={isSelected ? "finance-row-selected" : ""}
                       >
                         <td className="finance-table-cell finance-select-cell">
-                          <input
+                          <Input
                             type="checkbox"
                             checked={isSelected}
                             onChange={(event) =>
@@ -845,7 +841,7 @@ const FinanceStudentLedgerPage = () => {
             />
           </FormField>
           <FormField label="Method" htmlFor="pay-method">
-            <select
+            <Select
               id="pay-method"
               className="filter-select"
               value={paymentForm.payment_method}
@@ -864,7 +860,7 @@ const FinanceStudentLedgerPage = () => {
               <option value="card">Card</option>
               <option value="bank_transfer">Bank transfer</option>
               <option value="other">Other</option>
-            </select>
+            </Select>
           </FormField>
         </div>
         <FormField label="Reference / UTR / Cheque No." htmlFor="pay-ref">
@@ -926,7 +922,7 @@ const FinanceStudentLedgerPage = () => {
         </div>
         <div className="institution-form-grid">
           <FormField label="Method" htmlFor="batch-pay-method">
-            <select
+            <Select
               id="batch-pay-method"
               className="filter-select"
               value={batchPaymentForm.payment_method}
@@ -945,7 +941,7 @@ const FinanceStudentLedgerPage = () => {
               <option value="card">Card</option>
               <option value="bank_transfer">Bank transfer</option>
               <option value="other">Other</option>
-            </select>
+            </Select>
           </FormField>
         </div>
         <FormField label="Reference / UTR / Cheque No." htmlFor="batch-pay-ref">

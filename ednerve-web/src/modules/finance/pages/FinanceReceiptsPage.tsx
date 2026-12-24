@@ -2,8 +2,8 @@ import { useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
 import { financeService } from "../../../shared/services/finance-service";
-import "../finance.css";
-import { Alert, Badge } from "../../../shared/ui";
+
+import { Alert, Badge, Button, Select, Input } from "../../../shared/ui";
 
 const METHOD_LABEL: Record<string, string> = {
   online: "Online – student's registered/original account",
@@ -77,7 +77,7 @@ const FinanceReceiptsPage = () => {
   };
 
   return <div className="finance-page">
-    {receiptsQuery.isError && <Alert tone="error">Unable to load receipts. <button type="button" onClick={() => void receiptsQuery.refetch()}>Retry</button></Alert>}
+    {receiptsQuery.isError && <Alert tone="error">Unable to load receipts. <Button type="button" onClick={() => void receiptsQuery.refetch()}>Retry</Button></Alert>}
     <div className="institution-admin-panel">
       <h3>Recent receipts</h3>
       {receiptsQuery.isLoading ? <p>Loading receipts...</p> : payments.length === 0 ? <p className="finance-muted">No payments recorded yet.</p> :
@@ -113,7 +113,7 @@ const FinanceReceiptsPage = () => {
     </div>
     <div className="institution-admin-panel">
       <h3>Refund requests</h3>
-      {refundsQuery.isError && <Alert tone="error">{getErrorMessage(refundsQuery.error, "Unable to load refund requests.")}{" "}<button type="button" onClick={() => void refundsQuery.refetch()}>Retry</button></Alert>}
+      {refundsQuery.isError && <Alert tone="error">{getErrorMessage(refundsQuery.error, "Unable to load refund requests.")}{" "}<Button type="button" onClick={() => void refundsQuery.refetch()}>Retry</Button></Alert>}
       {refundsQuery.isLoading ? <p>Loading refund requests...</p> : refundsQuery.isError ? null : refunds.length === 0 ? <p className="finance-muted">No refund requests have been submitted.</p> :
         <div className="finance-table-wrap">
           <table className="finance-table">
@@ -131,7 +131,7 @@ const FinanceReceiptsPage = () => {
                 <td className="finance-table-cell"><Badge tone={r.status === "processed" ? "success" : r.status === "rejected" ? "danger" : "warning"}>{r.status.replaceAll("_", " ")}</Badge>{r.rejection_reason && <div>{r.rejection_reason}</div>}</td>
                 <td className="finance-table-cell">{r.requester?.name ?? "—"}</td>
                 <td className="finance-table-cell">{r.status === "pending_approval" || r.status === "approved" ?
-                  <><button type="button" onClick={() => openProcessing(r)}>Process refund</button> <button type="button" onClick={() => void reject(r)}>Reject</button></> :
+                  <><Button type="button" onClick={() => openProcessing(r)}>Process refund</Button> <Button type="button" onClick={() => void reject(r)}>Reject</Button></> :
                   r.status === "processed" ? <span>{METHOD_LABEL[r.refund_method ?? ""] ?? r.refund_method} {r.transaction_reference ?? ""}</span> : "—"}</td>
               </tr>)}
             </tbody>
@@ -145,7 +145,7 @@ const FinanceReceiptsPage = () => {
         <p><strong>Refund number:</strong> {processingRefund.refund_number}</p>
         <p><strong>Amount:</strong> {money(processingRefund.amount)}</p>
         <label htmlFor="refund-method">Refund payment method</label>
-        <select id="refund-method" value={method} onChange={e => setMethod(e.target.value)}>
+        <Select id="refund-method" value={method} onChange={e => setMethod(e.target.value)}>
           <option value="online">Online – student's registered/original account (default)</option>
           <option value="bank_transfer">Bank transfer</option>
           <option value="cheque">Cheque</option>
@@ -154,13 +154,13 @@ const FinanceReceiptsPage = () => {
           <option value="upi">UPI</option>
           <option value="card">Card</option>
           <option value="other">Other</option>
-        </select>
+        </Select>
         <label htmlFor="refund-reference">Transaction / instrument reference (optional)</label>
-        <input id="refund-reference" value={reference} onChange={e => setReference(e.target.value)} maxLength={120} placeholder="Enter reference number, if available" />
+        <Input id="refund-reference" value={reference} onChange={e => setReference(e.target.value)} maxLength={120} placeholder="Enter reference number, if available" />
         <p className="finance-muted">Confirm only after the refund has been initiated or paid. This action records the refund as processed and cannot be repeated.</p>
         <div className="finance-refund-actions">
-          <button type="button" disabled={confirming} onClick={() => setProcessingRefund(null)}>Cancel</button>
-          <button type="button" disabled={confirming} onClick={() => void process()}>{confirming ? "Processing…" : "Confirm refund"}</button>
+          <Button type="button" disabled={confirming} onClick={() => setProcessingRefund(null)}>Cancel</Button>
+          <Button type="button" disabled={confirming} onClick={() => void process()}>{confirming ? "Processing…" : "Confirm refund"}</Button>
         </div>
       </section>
     </div>}

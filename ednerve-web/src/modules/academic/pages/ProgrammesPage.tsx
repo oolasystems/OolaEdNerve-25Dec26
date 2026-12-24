@@ -1,4 +1,3 @@
-import "../academic.css";
 import BulkDataPanel from "../../../shared/bulk-data/BulkDataPanel";
 import CurriculumPdfImporter from "../components/CurriculumPdfImporter";
 import {
@@ -29,17 +28,10 @@ import { isInstitutionAdmin } from "../../../shared/lib/rbac";
 import { useDebouncedValue } from "../../../shared/lib/hooks/useDebouncedValue";
 import { getApiErrorMessage } from "../../../shared/lib/api-error";
 
-import { DataTable, FilterSelect } from "../../../shared/crud";
-import type { DataTableColumn } from "../../../shared/crud";
-import {
-  Alert,
-  Badge,
-  Button,
-  FormField,
-  Input,
-  Modal,
-  SearchInput,
-} from "../../../shared/ui";
+import { FilterSelect } from "../../../shared/crud";
+import type { OolaDataTableColumn } from "../../../components";
+import { Button, Modal, SearchInput } from "../../../shared/ui";
+import { OolaAlert, OolaBadge, OolaFormField, OolaInput, OolaDataTable, OolaButton} from "../../../components";
 
 const EMPTY_LIST: never[] = [];
 
@@ -198,7 +190,7 @@ const ProgrammesPage = () => {
     saveMutation.mutate();
   };
 
-  const columns: DataTableColumn<Programme>[] = [
+  const columns: OolaDataTableColumn<Programme>[] = [
     {
       key: "programme",
       header: "Programme",
@@ -234,9 +226,9 @@ const ProgrammesPage = () => {
       key: "status",
       header: "Status",
       render: (programme) => (
-        <Badge tone={programme.status === "active" ? "success" : "warning"}>
+        <OolaBadge variant={programme.status === "active" ? "success" : "warning"}>
           {programme.status}
-        </Badge>
+        </OolaBadge>
       ),
     },
     {
@@ -300,8 +292,8 @@ const ProgrammesPage = () => {
           >
             {current ? (
               <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
-                <Badge
-                  tone={
+                <OolaBadge
+                  variant={
                     isFull || isExpired
                       ? "danger"
                       : isOpen
@@ -310,7 +302,7 @@ const ProgrammesPage = () => {
                   }
                 >
                   {label}
-                </Badge>
+                </OolaBadge>
 
                 <small
                   style={{
@@ -322,17 +314,17 @@ const ProgrammesPage = () => {
                 </small>
               </div>
             ) : (
-              <Badge tone="warning">Not configured</Badge>
+              <OolaBadge variant="warning">Not configured</OolaBadge>
             )}
 
-            <button
+            <OolaButton
               type="button"
               className="workspace-action-button academic-programme-manage-button academic-programme-manage-button--intake"
               onClick={() => navigate("/institution/admissions/intakes")}
             >
               <CalendarPlus size={14} />
               Manage Intake
-            </button>
+            </OolaButton>
           </div>
         );
       },
@@ -350,7 +342,7 @@ const ProgrammesPage = () => {
             minWidth: 145,
           }}
         >
-          <button
+          <OolaButton
             type="button"
             className="workspace-action-button academic-programme-manage-button academic-programme-manage-button--subjects"
             onClick={() =>
@@ -361,9 +353,9 @@ const ProgrammesPage = () => {
           >
             <BookOpenCheck size={15} />
             Manage Subjects
-          </button>
+          </OolaButton>
 
-          <button
+          <OolaButton
             type="button"
             className="workspace-action-button academic-programme-manage-button academic-programme-manage-button--print"
             onClick={() =>
@@ -374,7 +366,7 @@ const ProgrammesPage = () => {
           >
             <Printer size={15} />
             Print Structure
-          </button>
+          </OolaButton>
         </div>
       ),
     },
@@ -392,7 +384,7 @@ const ProgrammesPage = () => {
                   gap: 8,
                 }}
               >
-                <button
+                <OolaButton
                   type="button"
                   className="institution-icon-button institution-icon-button--edit"
                   title="Edit programme"
@@ -400,9 +392,9 @@ const ProgrammesPage = () => {
                   onClick={() => openEditModal(programme)}
                 >
                   <Pencil size={16} />
-                </button>
+                </OolaButton>
 
-                <button
+                <OolaButton
                   type="button"
                   className="institution-icon-button danger"
                   title="Deactivate programme"
@@ -411,10 +403,10 @@ const ProgrammesPage = () => {
                   onClick={() => deactivateMutation.mutate(programme)}
                 >
                   <Trash2 size={16} />
-                </button>
+                </OolaButton>
               </div>
             ),
-          } as DataTableColumn<Programme>,
+          } as OolaDataTableColumn<Programme>,
         ]
       : []),
   ];
@@ -422,25 +414,25 @@ const ProgrammesPage = () => {
   return (
     <>
       {programmesQuery.isError && (
-        <Alert tone="error" className="institution-directory-error">
+        <OolaAlert variant="error" className="institution-directory-error">
           Unable to load programmes. Please try again.
-          <button type="button" onClick={() => void programmesQuery.refetch()}>
+          <OolaButton type="button" onClick={() => void programmesQuery.refetch()}>
             Retry
-          </button>
-        </Alert>
+          </OolaButton>
+        </OolaAlert>
       )}
 
       {academicUnitsQuery.isError && canManage && (
-        <Alert tone="error" className="institution-directory-error">
+        <OolaAlert variant="error" className="institution-directory-error">
           Unable to load academic units. Please retry before assigning a
           department.
-          <button
+          <OolaButton
             type="button"
             onClick={() => void academicUnitsQuery.refetch()}
           >
             Retry
-          </button>
-        </Alert>
+          </OolaButton>
+        </OolaAlert>
       )}
 
       <BulkDataPanel
@@ -506,10 +498,10 @@ const ProgrammesPage = () => {
         )}
       </div>
 
-      <DataTable<Programme>
+      <OolaDataTable<Programme>
         columns={columns}
-        rows={filteredProgrammes}
-        rowKey={(programme) => programme.id}
+        data={filteredProgrammes}
+        getRowKey={(programme) => programme.id}
         loading={programmesQuery.isLoading}
         error={
           programmesQuery.isError ? "Programmes could not be loaded." : null
@@ -550,8 +542,8 @@ const ProgrammesPage = () => {
           </div>
         )}
 
-        <FormField label="Code" htmlFor="programme-code" required>
-          <Input
+        <OolaFormField label="Code" htmlFor="programme-code" required>
+          <OolaInput
             id="programme-code"
             value={form.code}
             onChange={(event) =>
@@ -559,10 +551,10 @@ const ProgrammesPage = () => {
             }
             placeholder="BTCSE"
           />
-        </FormField>
+        </OolaFormField>
 
-        <FormField label="Name" htmlFor="programme-name" required>
-          <Input
+        <OolaFormField label="Name" htmlFor="programme-name" required>
+          <OolaInput
             id="programme-name"
             value={form.name}
             onChange={(event) =>
@@ -570,9 +562,9 @@ const ProgrammesPage = () => {
             }
             placeholder="B.Tech Computer Science and Engineering"
           />
-        </FormField>
+        </OolaFormField>
 
-        <FormField
+        <OolaFormField
           label="Academic Unit / Department"
           htmlFor="programme-academic-unit"
         >
@@ -607,10 +599,10 @@ const ProgrammesPage = () => {
             Select the department or academic unit responsible for this
             programme.
           </small>
-        </FormField>
+        </OolaFormField>
 
         <div className="institution-form-grid">
-          <FormField label="Level" htmlFor="programme-level">
+          <OolaFormField label="Level" htmlFor="programme-level">
             <select
               id="programme-level"
               className="filter-select"
@@ -626,10 +618,10 @@ const ProgrammesPage = () => {
               <option value="PG">Postgraduate (PG)</option>
               <option value="PHD">Doctoral (PHD)</option>
             </select>
-          </FormField>
+          </OolaFormField>
 
-          <FormField label="Duration (semesters)" htmlFor="programme-duration">
-            <Input
+          <OolaFormField label="Duration (semesters)" htmlFor="programme-duration">
+            <OolaInput
               id="programme-duration"
               type="number"
               min={1}
@@ -642,10 +634,10 @@ const ProgrammesPage = () => {
                 }))
               }
             />
-          </FormField>
+          </OolaFormField>
         </div>
 
-        <FormField label="Status" htmlFor="programme-status">
+        <OolaFormField label="Status" htmlFor="programme-status">
           <select
             id="programme-status"
             className="filter-select"
@@ -660,7 +652,7 @@ const ProgrammesPage = () => {
             <option value="active">Active</option>
             <option value="inactive">Inactive</option>
           </select>
-        </FormField>
+        </OolaFormField>
       </Modal>
     </>
   );

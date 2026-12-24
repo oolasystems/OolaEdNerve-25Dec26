@@ -36,7 +36,11 @@ function areaMatches(pathname: string, area: NavigationAreaConfig): boolean {
     area.sections.some((section) =>
       section.items.some(
         (item) =>
-          pathname === item.route || pathname.startsWith(`${item.route}/`)
+          pathname === item.route ||
+          pathname.startsWith(`${item.route}/`) ||
+          (item.id === "finance-operations" &&
+            ["/institution/finance/procurement", "/institution/finance/inventory", "/institution/finance/gst"]
+              .some((route) => pathname === route || pathname.startsWith(`${route}/`)))
       )
     )
   );
@@ -73,7 +77,11 @@ export function findItemByPath(
     for (const section of area.sections) {
       for (const item of section.items) {
         const matches =
-          pathname === item.route || pathname.startsWith(`${item.route}/`);
+          pathname === item.route ||
+          pathname.startsWith(`${item.route}/`) ||
+          (item.id === "finance-operations" &&
+            ["/institution/finance/procurement", "/institution/finance/inventory", "/institution/finance/gst"]
+              .some((route) => pathname === route || pathname.startsWith(`${route}/`)));
 
         if (matches && (!best || item.route.length > best.item.route.length)) {
           best = { area, item };

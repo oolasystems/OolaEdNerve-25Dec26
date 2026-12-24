@@ -1,14 +1,8 @@
 import { KeyRound } from "lucide-react";
 import { useQuery } from "@tanstack/react-query";
 
+import { OolaDataTable, OolaBadge, OolaAlert } from "../../../components";
 import { institutionService } from "../../../shared/services/institution-service";
-import "../institution.css";
-
-import {
-  Alert,
-  StatusBadge,
-} from "../../../shared/ui";
-
 const InstitutionRolesPage = () => {
   const rolesQuery = useQuery({
     queryKey: ["institution", "roles"],
@@ -16,6 +10,41 @@ const InstitutionRolesPage = () => {
   });
 
   const roles = rolesQuery.data?.roles ?? [];
+
+  const columns = [
+    {
+      key: "code",
+      header: "Code",
+      render: (role: (typeof roles)[number]) => (
+        <span className="institution-mono">{role.code}</span>
+      ),
+    },
+    {
+      key: "role",
+      header: "Role",
+      render: (role: (typeof roles)[number]) => (
+        <div className="institution-role-name">
+          <KeyRound size={15} className="institution-role-icon" />
+          <strong>{role.name}</strong>
+        </div>
+      ),
+    },
+    {
+      key: "description",
+      header: "Description",
+      render: (role: (typeof roles)[number]) => role.description ?? "—",
+      className: "institution-roles-description",
+    },
+    {
+      key: "status",
+      header: "Status",
+      render: (role: (typeof roles)[number]) => (
+        <OolaBadge variant={role.status === "active" ? "success" : "neutral"}>
+          {role.status}
+        </OolaBadge>
+      ),
+    },
+  ];
 
   if (rolesQuery.isLoading) {
     return (
@@ -28,9 +57,9 @@ const InstitutionRolesPage = () => {
   if (rolesQuery.isError) {
     return (
       <div className="dashboard-state">
-        <Alert tone="error">
+        <OolaAlert variant="error">
           Unable to load the role catalogue. Please try again.
-        </Alert>
+        </OolaAlert>
         <button
           type="button"
           className="workspace-action-button"
@@ -54,39 +83,13 @@ const InstitutionRolesPage = () => {
       </div>
 
       <div className="institution-admin-panel">
-        <div className="institution-roles-table-wrap">
-          <table className="institution-roles-table">
-          <thead>
-            <tr>
-              <th className="institution-roles-table-heading">Code</th>
-              <th className="institution-roles-table-heading">Role</th>
-              <th className="institution-roles-table-heading">Description</th>
-              <th className="institution-roles-table-heading">Status</th>
-            </tr>
-          </thead>
-          <tbody>
-            {roles.map((role) => (
-              <tr key={role.id}>
-                <td className="institution-roles-table-cell">
-                  <span className="institution-mono">{role.code}</span>
-                </td>
-                <td className="institution-roles-table-cell">
-                  <div className="institution-role-name">
-                    <KeyRound size={15} className="institution-role-icon" />
-                    <strong>{role.name}</strong>
-                  </div>
-                </td>
-                <td className="institution-roles-table-cell institution-roles-description">
-                  {role.description ?? "—"}
-                </td>
-                <td className="institution-roles-table-cell">
-                  <StatusBadge status={role.status} />
-                </td>
-              </tr>
-            ))}
-          </tbody>
-          </table>
-        </div>
+        <OolaDataTable
+          columns={columns}
+          data={roles}
+          getRowKey={(role) => role.id}
+          caption="Institution role catalogue"
+          emptyMessage="No roles are available."
+        />
       </div>
     </>
   );

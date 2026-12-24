@@ -1,4 +1,3 @@
-import "../examinations.css";
 import { useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
@@ -6,7 +5,9 @@ import { Printer } from "lucide-react";
 
 import { examinationService } from "../../../shared/services/examination-service";
 
-import { Button, Spinner } from "../../../shared/ui";
+import { Button, Spinner,
+  Select,
+} from "../../../shared/ui";
 
 const HallTicketsPage = () => {
   const [searchParams] = useSearchParams();
@@ -41,18 +42,18 @@ const HallTicketsPage = () => {
     <>
       <div className="institution-directory-toolbar no-print exam-hall-ticket-toolbar">
         <label htmlFor="ht-exam" className="institution-mono exam-hall-ticket-filter-label">Examination</label>
-        <select id="ht-exam" className="filter-select exam-hall-ticket-exam-select" value={examId ?? ""}
+        <Select id="ht-exam" className="filter-select exam-hall-ticket-exam-select" value={examId ?? ""}
           onChange={(e) => { setExamId(e.target.value ? Number(e.target.value) : null); setStudentProfileId(null); }}>
           <option value="">Select examination...</option>
           {(examsQuery.data?.exams ?? []).map((exam) => (
             <option key={exam.id} value={exam.id}>{exam.title}</option>
           ))}
-        </select>
+        </Select>
 
         {examId !== null && (
           <>
             <label htmlFor="ht-student" className="institution-mono exam-hall-ticket-filter-label">Candidate</label>
-            <select id="ht-student" className="filter-select exam-hall-ticket-candidate-select" value={studentProfileId ?? ""}
+            <Select id="ht-student" className="filter-select exam-hall-ticket-candidate-select" value={studentProfileId ?? ""}
               onChange={(e) => setStudentProfileId(e.target.value ? Number(e.target.value) : null)}>
               <option value="">Select candidate...</option>
               {roster.map((row) => (
@@ -60,7 +61,7 @@ const HallTicketsPage = () => {
                   {row.student.name} — {row.student.application_number ?? row.student.id}
                 </option>
               ))}
-            </select>
+            </Select>
           </>
         )}
 

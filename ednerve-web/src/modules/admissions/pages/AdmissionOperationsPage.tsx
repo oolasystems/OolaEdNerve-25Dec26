@@ -1,10 +1,9 @@
+import { OolaAlert, OolaBadge, OolaFormField, OolaInput } from "../../../components";
 import { useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
 import apiClient from "../../../shared/lib/api-client";
-import { Alert, Badge, Button, FormField, Input, Spinner } from "../../../shared/ui";
-import "../admissions.css";
-
+import { Button, Spinner } from "../../../shared/ui";
 type Intake = { id: number; name: string; seat_capacity: number };
 type Policy = {
   reservation_rules: Array<{ category: string; seats: number }>;
@@ -99,28 +98,28 @@ export default function AdmissionOperationsPage() {
     }
   }
   if (intakesQuery.isLoading) return <div className="dashboard-state"><Spinner size={22}/><p>Loading admission operations...</p></div>;
-  if (intakesQuery.isError) return <Alert tone="error">Unable to load admission intakes.</Alert>;
+  if (intakesQuery.isError) return <OolaAlert role="alert" variant="error">Unable to load admission intakes.</OolaAlert>;
   return <div className="admissions-eligibility">
     <div className="admissions-overview-toolbar"><div><h2>Admission Operations &amp; Policies</h2><p>Configure intake reservation, merit tie-breakers, fee policy, counselling and bulk application import.</p></div></div>
-    {!intakes.length ? <Alert tone="info">Create an admission intake first.</Alert> : <>
+    {!intakes.length ? <OolaAlert role="alert" variant="info">Create an admission intake first.</OolaAlert> : <>
       <div className="admissions-eligibility-intake"><label htmlFor="ops-intake">Admission intake</label><select id="ops-intake" value={selectedId ?? ""} onChange={e => setIntakeId(Number(e.target.value))}>{intakes.map(i => <option key={i.id} value={i.id}>{i.name}</option>)}</select></div>
       <section className="admissions-eligibility-panel">
-        <div className="admissions-eligibility-heading"><div><h3>Reservation and merit policy</h3><p>Seat reservations are configured per intake; total reserved seats cannot exceed capacity.</p></div><Badge tone="info">Capacity: {intakes.find(i=>i.id===selectedId)?.seat_capacity ?? 0}</Badge></div>
-        <div className="admissions-eligibility-form">{policy.reservation_rules.map((rule,index)=><div key={index} className="admissions-eligibility-form"><FormField label="Category" htmlFor={`reservation-category-${index}`}><Input value={rule.category} onChange={e=>setPolicy(p=>({...p,reservation_rules:p.reservation_rules.map((r,i)=>i===index?{...r,category:e.target.value}:r)}))}/></FormField><FormField label="Reserved seats" htmlFor={`reservation-seats-${index}`}><Input type="number" min="0" value={rule.seats} onChange={e=>setPolicy(p=>({...p,reservation_rules:p.reservation_rules.map((r,i)=>i===index?{...r,seats:Number(e.target.value)}:r)}))}/></FormField><Button variant="secondary" onClick={()=>setPolicy(p=>({...p,reservation_rules:p.reservation_rules.filter((_,i)=>i!==index)}))}>Remove</Button></div>)}</div>
+        <div className="admissions-eligibility-heading"><div><h3>Reservation and merit policy</h3><p>Seat reservations are configured per intake; total reserved seats cannot exceed capacity.</p></div><OolaBadge variant="info">Capacity: {intakes.find(i=>i.id===selectedId)?.seat_capacity ?? 0}</OolaBadge></div>
+        <div className="admissions-eligibility-form">{policy.reservation_rules.map((rule,index)=><div key={index} className="admissions-eligibility-form"><OolaFormField label="Category" htmlFor={`reservation-category-${index}`}><OolaInput value={rule.category} onChange={e=>setPolicy(p=>({...p,reservation_rules:p.reservation_rules.map((r,i)=>i===index?{...r,category:e.target.value}:r)}))}/></OolaFormField><OolaFormField label="Reserved seats" htmlFor={`reservation-seats-${index}`}><OolaInput type="number" min="0" value={rule.seats} onChange={e=>setPolicy(p=>({...p,reservation_rules:p.reservation_rules.map((r,i)=>i===index?{...r,seats:Number(e.target.value)}:r)}))}/></OolaFormField><Button variant="secondary" onClick={()=>setPolicy(p=>({...p,reservation_rules:p.reservation_rules.filter((_,i)=>i!==index)}))}>Remove</Button></div>)}</div>
         <Button variant="secondary" onClick={()=>setPolicy(p=>({...p,reservation_rules:[...p.reservation_rules,{category:"",seats:0}]}))}>Add reservation category</Button>
-        <div className="admissions-eligibility-form"><FormField label="Tie-break priority (comma-separated codes)" htmlFor="merit-tie-breakers"><Input value={policy.merit_tie_breakers.join(",")} onChange={e=>setPolicy(p=>({...p,merit_tie_breakers:e.target.value.split(",").map(x=>x.trim()).filter(Boolean)}))}/></FormField></div>
+        <div className="admissions-eligibility-form"><OolaFormField label="Tie-break priority (comma-separated codes)" htmlFor="merit-tie-breakers"><OolaInput value={policy.merit_tie_breakers.join(",")} onChange={e=>setPolicy(p=>({...p,merit_tie_breakers:e.target.value.split(",").map(x=>x.trim()).filter(Boolean)}))}/></OolaFormField></div>
         <p>Supported: higher_entrance_percentile, higher_academic_percentage, higher_english_percentage, earlier_submission, application_number.</p>
         <div className="admissions-eligibility-form">
-          <FormField label="Application fee required" htmlFor="application-fee-required"><select value={String(policy.fee_policy.application_fee_required ?? true)} onChange={e=>setPolicy(p=>({...p,fee_policy:{...p.fee_policy,application_fee_required:e.target.value==="true"}}))}><option value="true">Yes</option><option value="false">No</option></select></FormField>
-          <FormField label="Application fee" htmlFor="application-fee"><Input type="number" min="0" value={policy.fee_policy.application_fee ?? 0} onChange={e=>setPolicy(p=>({...p,fee_policy:{...p.fee_policy,application_fee:Number(e.target.value)}}))}/></FormField>
-          <FormField label="Seat acceptance fee" htmlFor="seat-acceptance-fee"><Input type="number" min="0" value={policy.fee_policy.seat_acceptance_fee ?? 0} onChange={e=>setPolicy(p=>({...p,fee_policy:{...p.fee_policy,seat_acceptance_fee:Number(e.target.value)}}))}/></FormField>
-          <FormField label="Currency" htmlFor="fee-currency"><Input value="INR" disabled /></FormField>
+          <OolaFormField label="Application fee required" htmlFor="application-fee-required"><select value={String(policy.fee_policy.application_fee_required ?? true)} onChange={e=>setPolicy(p=>({...p,fee_policy:{...p.fee_policy,application_fee_required:e.target.value==="true"}}))}><option value="true">Yes</option><option value="false">No</option></select></OolaFormField>
+          <OolaFormField label="Application fee" htmlFor="application-fee"><OolaInput type="number" min="0" value={policy.fee_policy.application_fee ?? 0} onChange={e=>setPolicy(p=>({...p,fee_policy:{...p.fee_policy,application_fee:Number(e.target.value)}}))}/></OolaFormField>
+          <OolaFormField label="Seat acceptance fee" htmlFor="seat-acceptance-fee"><OolaInput type="number" min="0" value={policy.fee_policy.seat_acceptance_fee ?? 0} onChange={e=>setPolicy(p=>({...p,fee_policy:{...p.fee_policy,seat_acceptance_fee:Number(e.target.value)}}))}/></OolaFormField>
+          <OolaFormField label="Currency" htmlFor="fee-currency"><OolaInput value="INR" disabled /></OolaFormField>
         </div>
         <Button onClick={()=>savePolicy.mutate()} disabled={savePolicy.isPending}>Save admission policy</Button>
       </section>
       <section className="admissions-eligibility-panel">
         <h3>Counselling rounds, offers and waitlist</h3><p>Allocation uses the latest approved merit list, intake capacity and category seat rules. Applicants respond to issued offers in their applicant portal.</p>
-        <div className="admissions-eligibility-form"><FormField label="Round name" htmlFor="counselling-round-name"><Input value={roundName} onChange={e=>setRoundName(e.target.value)}/></FormField><FormField label="Round number" htmlFor="counselling-round-number"><Input type="number" min="1" value={roundNo} onChange={e=>setRoundNo(e.target.value)}/></FormField></div>
+        <div className="admissions-eligibility-form"><OolaFormField label="Round name" htmlFor="counselling-round-name"><OolaInput value={roundName} onChange={e=>setRoundName(e.target.value)}/></OolaFormField><OolaFormField label="Round number" htmlFor="counselling-round-number"><OolaInput type="number" min="1" value={roundNo} onChange={e=>setRoundNo(e.target.value)}/></OolaFormField></div>
         <Button onClick={()=>createRound.mutate()} disabled={createRound.isPending}>Create counselling round</Button>
         {(roundsQuery.data?.rounds ?? []).map(round=><div key={round.id} className="admissions-eligibility-heading"><div><strong>{round.name}</strong><p>Round {round.round_number} · {round.status}</p></div><Button variant="secondary" onClick={()=>allocate.mutate(round.id)} disabled={allocate.isPending || round.status==="allocated"}>Allocate seats and issue offers</Button></div>)}
       </section>
@@ -128,7 +127,7 @@ export default function AdmissionOperationsPage() {
         <h3>Bulk application CSV import</h3><p>Required columns: first_name, last_name, email, phone, dob, category. Preview validates all rows before any records are committed. Maximum 5,000 rows.</p>
         <Button variant="secondary" onClick={()=>void downloadTemplate()}>Download CSV template</Button><input type="file" accept=".csv,text/csv" onChange={e=>{setCsv(e.target.files?.[0]??null);setPreview(null);}}/>
         <div className="admissions-eligibility-actions"><Button variant="secondary" disabled={!csv} onClick={()=>void upload(false)}>Validate and preview</Button><Button disabled={!csv || !preview?.valid} onClick={()=>void upload(true)}>Import validated rows</Button></div>
-        {preview && <Alert tone={preview.valid?"success":"error"}>{preview.valid?`${preview.rows} rows validated. No records have been created yet.`:preview.errors.join(" ")}</Alert>}
+        {preview && <OolaAlert role="alert" variant={preview.valid?"success":"error"}>{preview.valid?`${preview.rows} rows validated. No records have been created yet.`:preview.errors.join(" ")}</OolaAlert>}
       </section>
     </>}
   </div>;

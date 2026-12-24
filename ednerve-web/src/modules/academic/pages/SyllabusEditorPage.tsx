@@ -1,4 +1,4 @@
-import "../academic.css";
+import { OolaButton } from "../../../components";
 import {
   ArrowLeft, ArrowDown, ArrowUp, Bold, Code2, Eye, Heading2,
   Italic, List, ListOrdered, Plus, Save, Trash2,
@@ -182,7 +182,7 @@ const SyllabusEditorPage = () => {
   }
   if (isEdit && syllabusQuery.isLoading) return <div className="institution-page-loading">Loading syllabus...</div>;
   if (isEdit && (syllabusQuery.isError || !syllabusQuery.data?.syllabus)) {
-    return <Alert tone="error">Unable to load this syllabus. <button type="button" onClick={() => void syllabusQuery.refetch()}>Retry</button></Alert>;
+    return <Alert tone="error">Unable to load this syllabus. <OolaButton type="button" onClick={() => void syllabusQuery.refetch()}>Retry</OolaButton></Alert>;
   }
   if (isEdit && syllabusQuery.data?.syllabus.status !== "draft") {
     return (
@@ -241,12 +241,12 @@ const SyllabusEditorPage = () => {
             <Button type="button" size="sm" variant="secondary" onClick={addUnit}><Plus size={15} /> Add</Button>
           </div>
           {form.units.map((unit, index) => (
-            <button type="button" key={`${unit.id ?? "new"}-${index}`}
+            <OolaButton type="button" key={`${unit.id ?? "new"}-${index}`}
               className={`academic-syllabus-unit-nav__item${activeUnit === index ? " is-active" : ""}`}
               onClick={() => setActiveUnit(index)}>
               <span>Unit {unit.unit_number || index + 1}</span>
               <small>{unit.title || "Untitled unit"}</small>
-            </button>
+            </OolaButton>
           ))}
         </aside>
 
@@ -277,12 +277,12 @@ const SyllabusEditorPage = () => {
               <div className="academic-syllabus-content-field">
                 <div className="academic-syllabus-content-field__heading"><div><h3>Topics</h3><p>Use Markdown-style formatting for headings, emphasis and lists.</p></div><Button type="button" size="sm" variant="secondary" onClick={() => setPreviewField(previewField === "topics" ? null : "topics")}><Eye size={14} /> {previewField === "topics" ? "Hide preview" : "Preview"}</Button></div>
                 <div className="academic-syllabus-markdown-toolbar">
-                  <button type="button" title="Heading" onClick={() => insertMarkdown("topics", "## ")}><Heading2 size={15} /></button>
-                  <button type="button" title="Bold" onClick={() => insertMarkdown("topics", "**", "**")}><Bold size={15} /></button>
-                  <button type="button" title="Italic" onClick={() => insertMarkdown("topics", "*", "*")}><Italic size={15} /></button>
-                  <button type="button" title="Bulleted list" onClick={() => insertMarkdown("topics", "- ")}><List size={15} /></button>
-                  <button type="button" title="Numbered list" onClick={() => insertMarkdown("topics", "1. ")}><ListOrdered size={15} /></button>
-                  <button type="button" title="Code" onClick={() => insertMarkdown("topics", "`", "`")}><Code2 size={15} /></button>
+                  <OolaButton type="button" title="Heading" onClick={() => insertMarkdown("topics", "## ")}><Heading2 size={15} /></OolaButton>
+                  <OolaButton type="button" title="Bold" onClick={() => insertMarkdown("topics", "**", "**")}><Bold size={15} /></OolaButton>
+                  <OolaButton type="button" title="Italic" onClick={() => insertMarkdown("topics", "*", "*")}><Italic size={15} /></OolaButton>
+                  <OolaButton type="button" title="Bulleted list" onClick={() => insertMarkdown("topics", "- ")}><List size={15} /></OolaButton>
+                  <OolaButton type="button" title="Numbered list" onClick={() => insertMarkdown("topics", "1. ")}><ListOrdered size={15} /></OolaButton>
+                  <OolaButton type="button" title="Code" onClick={() => insertMarkdown("topics", "`", "`")}><Code2 size={15} /></OolaButton>
                 </div>
                 <Textarea rows={9} value={currentUnit.topics ?? ""} onChange={(event) => updateUnit(activeUnit, { topics: event.target.value })} placeholder="Enter topics, subtopics and teaching content..." />
                 {previewField === "topics" && <pre className="academic-syllabus-markdown-preview">{currentUnit.topics || "Nothing to preview yet."}</pre>}
@@ -291,11 +291,11 @@ const SyllabusEditorPage = () => {
               <div className="academic-syllabus-content-field">
                 <div className="academic-syllabus-content-field__heading"><div><h3>Learning outcomes</h3><p>Describe what learners should know or be able to do after this unit.</p></div><Button type="button" size="sm" variant="secondary" onClick={() => setPreviewField(previewField === "learning_outcomes" ? null : "learning_outcomes")}><Eye size={14} /> {previewField === "learning_outcomes" ? "Hide preview" : "Preview"}</Button></div>
                 <div className="academic-syllabus-markdown-toolbar">
-                  <button type="button" title="Heading" onClick={() => insertMarkdown("learning_outcomes", "## ")}><Heading2 size={15} /></button>
-                  <button type="button" title="Bold" onClick={() => insertMarkdown("learning_outcomes", "**", "**")}><Bold size={15} /></button>
-                  <button type="button" title="Italic" onClick={() => insertMarkdown("learning_outcomes", "*", "*")}><Italic size={15} /></button>
-                  <button type="button" title="Bulleted list" onClick={() => insertMarkdown("learning_outcomes", "- ")}><List size={15} /></button>
-                  <button type="button" title="Numbered list" onClick={() => insertMarkdown("learning_outcomes", "1. ")}><ListOrdered size={15} /></button>
+                  <OolaButton type="button" title="Heading" onClick={() => insertMarkdown("learning_outcomes", "## ")}><Heading2 size={15} /></OolaButton>
+                  <OolaButton type="button" title="Bold" onClick={() => insertMarkdown("learning_outcomes", "**", "**")}><Bold size={15} /></OolaButton>
+                  <OolaButton type="button" title="Italic" onClick={() => insertMarkdown("learning_outcomes", "*", "*")}><Italic size={15} /></OolaButton>
+                  <OolaButton type="button" title="Bulleted list" onClick={() => insertMarkdown("learning_outcomes", "- ")}><List size={15} /></OolaButton>
+                  <OolaButton type="button" title="Numbered list" onClick={() => insertMarkdown("learning_outcomes", "1. ")}><ListOrdered size={15} /></OolaButton>
                 </div>
                 <Textarea rows={6} value={currentUnit.learning_outcomes ?? ""} onChange={(event) => updateUnit(activeUnit, { learning_outcomes: event.target.value })} placeholder="Enter measurable learning outcomes..." />
                 {previewField === "learning_outcomes" && <pre className="academic-syllabus-markdown-preview">{currentUnit.learning_outcomes || "Nothing to preview yet."}</pre>}

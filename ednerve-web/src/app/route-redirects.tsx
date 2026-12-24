@@ -34,6 +34,7 @@ function isSupportedAccount(
 /** Resolve the first workspace route the authenticated account is allowed to use. */
 function landingRoute(user: AuthUser): string {
   if (user.account_type === "platform") return ROUTE_PATHS.platform.dashboard;
+  if (user.active_role_assignments?.some((assignment) => assignment.role?.code === "external_examiner" && assignment.status === "active")) return "/external/dashboard";
   if (isStudentOnly(user)) return ROUTE_PATHS.institution.studentDashboard;
 
   const subject = toRbacSubject(user);

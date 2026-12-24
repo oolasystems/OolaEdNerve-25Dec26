@@ -9,10 +9,8 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Link } from "react-router-dom";
 
 import { institutionService } from "../../../shared/services/institution-service";
-import "../institution.css";
-
+import { OolaAlert, OolaStat } from "../../../components";
 import {
-  Alert,
   Spinner,
   StatusBadge,
 } from "../../../shared/ui";
@@ -71,9 +69,9 @@ const InstitutionDashboardPage = () => {
   if (profileQuery.isError || !institution) {
     return (
       <div className="dashboard-state">
-        <Alert tone="error">
+        <OolaAlert variant="error">
           Unable to load the institution profile. Please try again.
-        </Alert>
+        </OolaAlert>
         <button
           type="button"
           className="workspace-action-button"
@@ -115,22 +113,35 @@ const InstitutionDashboardPage = () => {
 
   return (
     <>
-      <div className="dashboard-toolbar">
-        <span className="dashboard-updated-label" />
+      <div className="institution-dashboard-toolbar">
         <button
           type="button"
           className="workspace-action-button"
           onClick={refreshAll}
+          disabled={
+            usersQuery.isFetching ||
+            profileQuery.isFetching ||
+            usersTotalQuery.isFetching ||
+            unitsQuery.isFetching ||
+            assignmentsQuery.isFetching ||
+            rolesQuery.isFetching
+          }
+          aria-label="Refresh institution overview"
         >
           <RefreshCw
             size={15}
             className={
-              usersQuery.isFetching || profileQuery.isFetching
+              usersQuery.isFetching ||
+              profileQuery.isFetching ||
+              usersTotalQuery.isFetching ||
+              unitsQuery.isFetching ||
+              assignmentsQuery.isFetching ||
+              rolesQuery.isFetching
                 ? "spinner"
                 : undefined
             }
           />
-          Refresh
+          Refresh overview
         </button>
       </div>
 
@@ -138,29 +149,21 @@ const InstitutionDashboardPage = () => {
         {statCards.map((card) => {
           const Icon = card.icon;
           return (
-            <div key={card.label} className="institution-admin-panel">
-<div className="institution-dashboard-stat-header">
-                <div>
-<strong className="institution-dashboard-stat-value">
-                    {card.value}
-                  </strong>
-<span className="institution-dashboard-stat-label">
-                    {card.label}
-                  </span>
-                </div>
-                <Icon size={26} color="var(--text-accent)" strokeWidth={1.6} />
-              </div>
-<span className="institution-dashboard-stat-hint">
-                {card.hint}
-              </span>
-            </div>
+            <OolaStat
+              key={card.label}
+              className="institution-dashboard-stat"
+              label={card.label}
+              value={card.value}
+              supportingText={card.hint}
+              icon={<Icon size={25} strokeWidth={1.65} />}
+            />
           );
         })}
       </div>
 
       <div className="institution-two-column">
         <section
-          className="institution-admin-panel"
+          className="institution-admin-panel institution-dashboard-panel"
           aria-label="Recent users"
         >
           <h3>Recent institution users</h3>
@@ -233,7 +236,7 @@ const InstitutionDashboardPage = () => {
         </section>
 
         <section
-          className="institution-admin-panel"
+          className="institution-admin-panel institution-dashboard-panel institution-dashboard-profile"
           aria-label="Institution profile"
         >
           <h3>Institution profile</h3>

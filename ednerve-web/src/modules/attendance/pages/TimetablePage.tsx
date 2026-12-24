@@ -1,4 +1,4 @@
-import "../attendance.css";
+import { OolaButton } from "../../../components";
 import { useMemo, useState } from "react";
 import { CalendarDays, Plus, Pencil, Trash2 } from "lucide-react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
@@ -322,12 +322,12 @@ const TimetablePage = () => {
                           </div>
                           {canManage && (
                             <div className="timetable-actions">
-                              <button type="button" className="timetable-icon-btn" onClick={() => openEdit(entry)} aria-label="Edit slot">
+                              <OolaButton type="button" className="timetable-icon-btn" onClick={() => openEdit(entry)} aria-label="Edit slot">
                                 <Pencil size={12} />
-                              </button>
-                              <button type="button" className="timetable-icon-btn" onClick={() => void deleteEntry(entry)} aria-label="Delete slot" disabled={deletingId === entry.id}>
+                              </OolaButton>
+                              <OolaButton type="button" className="timetable-icon-btn" onClick={() => void deleteEntry(entry)} aria-label="Delete slot" disabled={deletingId === entry.id}>
                                 <Trash2 size={12} />
-                              </button>
+                              </OolaButton>
                             </div>
                           )}
                         </>

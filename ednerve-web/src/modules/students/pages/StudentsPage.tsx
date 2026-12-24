@@ -1,4 +1,4 @@
-import "../students.css";
+import { OolaButton } from "../../../components";
 import { useState } from "react";
 import {
   GraduationCap,
@@ -213,7 +213,7 @@ const StudentsPage = () => {
             key: "actions",
             header: "",
             render: (student: StudentProfile) => (
-              <button
+              <OolaButton
                 type="button"
                 className="institution-icon-button"
                 title="View student profile"
@@ -221,7 +221,7 @@ const StudentsPage = () => {
                 onClick={() => openStudent(student.id)}
               >
                 <Eye size={16} aria-hidden="true" />
-              </button>
+              </OolaButton>
             ),
           } as DataTableColumn<StudentProfile>,
         ]
@@ -233,12 +233,12 @@ const StudentsPage = () => {
       {studentsQuery.isError && (
         <Alert tone="error" className="students-directory-error">
           Unable to load students. Please try again.
-          <button
+          <OolaButton
             type="button"
             onClick={() => void studentsQuery.refetch()}
           >
             Retry
-          </button>
+          </OolaButton>
         </Alert>
       )}
 
@@ -345,27 +345,27 @@ const StudentsPage = () => {
             </div>
 
             <div className="students-360-tabs" role="tablist" aria-label="Student record sections">
-              <button type="button" role="tab" aria-selected={activeTab === "overview"} className={activeTab === "overview" ? "is-active" : ""} onClick={() => setActiveTab("overview")}>
+              <OolaButton type="button" role="tab" aria-selected={activeTab === "overview"} className={activeTab === "overview" ? "is-active" : ""} onClick={() => setActiveTab("overview")}>
                 <Eye size={15} /> Overview
-              </button>
-              <button type="button" role="tab" aria-selected={activeTab === "academic"} className={activeTab === "academic" ? "is-active" : ""} onClick={() => setActiveTab("academic")}>
+              </OolaButton>
+              <OolaButton type="button" role="tab" aria-selected={activeTab === "academic"} className={activeTab === "academic" ? "is-active" : ""} onClick={() => setActiveTab("academic")}>
                 <BookOpen size={15} /> Academic history
-              </button>
-              <button type="button" role="tab" aria-selected={activeTab === "attendance"} className={activeTab === "attendance" ? "is-active" : ""} onClick={() => setActiveTab("attendance")}>
+              </OolaButton>
+              <OolaButton type="button" role="tab" aria-selected={activeTab === "attendance"} className={activeTab === "attendance" ? "is-active" : ""} onClick={() => setActiveTab("attendance")}>
                 <CalendarCheck size={15} /> Attendance
-              </button>
-              <button type="button" role="tab" aria-selected={activeTab === "results"} className={activeTab === "results" ? "is-active" : ""} onClick={() => setActiveTab("results")}>
+              </OolaButton>
+              <OolaButton type="button" role="tab" aria-selected={activeTab === "results"} className={activeTab === "results" ? "is-active" : ""} onClick={() => setActiveTab("results")}>
                 <TrendingUp size={15} /> Results & GPA
-              </button>
-              {(canManageDocuments || canManageCertificates) && <button type="button" role="tab" aria-selected={activeTab === "artifacts"} className={activeTab === "artifacts" ? "is-active" : ""} onClick={() => setActiveTab("artifacts")}>
+              </OolaButton>
+              {(canManageDocuments || canManageCertificates) && <OolaButton type="button" role="tab" aria-selected={activeTab === "artifacts"} className={activeTab === "artifacts" ? "is-active" : ""} onClick={() => setActiveTab("artifacts")}>
                 <Files size={15} /> Documents & certificates
-              </button>}
+              </OolaButton>}
             </div>
 
             {academicRecordsQuery.isError && (
               <Alert tone="error">
                 Academic records could not be loaded. Your student profile is available, but please retry the academic record request.
-                <button type="button" onClick={() => void academicRecordsQuery.refetch()}>Retry</button>
+                <OolaButton type="button" onClick={() => void academicRecordsQuery.refetch()}>Retry</OolaButton>
               </Alert>
             )}
 

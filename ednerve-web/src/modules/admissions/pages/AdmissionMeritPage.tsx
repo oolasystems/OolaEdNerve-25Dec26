@@ -1,19 +1,12 @@
+import { OolaAlert, OolaBadge, OolaFormField, OolaInput } from "../../../components";
 import { useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
 import { Award, RefreshCw, Save, ListChecks, Send, Download, Upload } from "lucide-react";
 import apiClient from "../../../shared/lib/api-client";
-import {
-    Alert,
-    Badge,
-    Button,
-    FormField,
-    Input,
-    Spinner,
-} from "../../../shared/ui";
+import { Button,
+    Spinner } from "../../../shared/ui";
 import { getApiErrorMessage } from "../../../shared/lib/api-error";
-import "../admissions.css";
-
 type Intake = {
     id: number;
     name: string;
@@ -242,12 +235,12 @@ export default function AdmissionMeritPage() {
         );
     if (query.isError)
         return (
-            <Alert tone="error">
+            <OolaAlert role="alert" variant="error">
                 Unable to load merit management.{" "}
                 <Button variant="secondary" onClick={() => void query.refetch()}>
                     Retry
                 </Button>
-            </Alert>
+            </OolaAlert>
         );
     return (
         <div className="admissions-eligibility">
@@ -264,9 +257,9 @@ export default function AdmissionMeritPage() {
                 </Button>
             </div>
             {!intakes.length ? (
-                <Alert tone="info">
+                <OolaAlert role="alert" variant="info">
                     Create an admission intake before configuring merit criteria.
-                </Alert>
+                </OolaAlert>
             ) : (
                 <>
                     <div className="admissions-eligibility-intake">
@@ -295,36 +288,36 @@ export default function AdmissionMeritPage() {
                                     weightages must total 100%.
                                 </p>
                             </div>
-                            <Badge tone={intake?.criteria_configured ? "success" : "warning"}>
+                            <OolaBadge variant={intake?.criteria_configured ? "success" : "warning"}>
                                 {intake?.criteria_configured ? "Configured" : "Not configured"}
-                            </Badge>
+                            </OolaBadge>
                         </div>
                         {!intake?.criteria_configured && (
-                            <Alert tone="info">
+                            <OolaAlert role="alert" variant="info">
                                 No merit policy is saved for this intake yet. The displayed 100/0 values are form starting values only; they do not make entrance examination results compulsory for applicants.
-                            </Alert>
+                            </OolaAlert>
                         )}
                         <div className="admissions-eligibility-form">
-                            <FormField label="Scoring method" htmlFor="merit-scoring-method">
+                            <OolaFormField label="Scoring method" htmlFor="merit-scoring-method">
                                 <select id="merit-scoring-method" value={method} onChange={e => updateDraft({ method: e.target.value as CriteriaDraft['method'] })}>
                                     <option value="qualifying_only">Qualifying examination only</option>
                                     <option value="entrance_only">Entrance examination only</option>
                                     <option value="weighted">Weighted academic + entrance</option>
                                 </select>
-                            </FormField>
-                            <FormField label="Score rounding (decimal places)" htmlFor="merit-rounding-precision">
-                                <Input id="merit-rounding-precision" type="number" min="0" max="4" step="1" value={precision} onChange={e => updateDraft({ precision: e.target.value })} />
-                            </FormField>
-                            <FormField label="Tie-break priority (comma-separated codes)" htmlFor="merit-tie-breakers">
-                                <Input id="merit-tie-breakers" value={tieBreakers} onChange={e => updateDraft({ tieBreakers: e.target.value })} placeholder="higher_academic_percentage, earlier_submission, application_number" />
-                            </FormField>
+                            </OolaFormField>
+                            <OolaFormField label="Score rounding (decimal places)" htmlFor="merit-rounding-precision">
+                                <OolaInput id="merit-rounding-precision" type="number" min="0" max="4" step="1" value={precision} onChange={e => updateDraft({ precision: e.target.value })} />
+                            </OolaFormField>
+                            <OolaFormField label="Tie-break priority (comma-separated codes)" htmlFor="merit-tie-breakers">
+                                <OolaInput id="merit-tie-breakers" value={tieBreakers} onChange={e => updateDraft({ tieBreakers: e.target.value })} placeholder="higher_academic_percentage, earlier_submission, application_number" />
+                            </OolaFormField>
                         </div>
                         <div className="admissions-eligibility-form">
-                            <FormField
+                            <OolaFormField
                                 label="Academic marks weightage (%)"
                                 htmlFor="academic-marks-weightage"
                             >
-                                <Input
+                                <OolaInput
                                     id="academic-marks-weightage"
                                     type="number"
                                     min="0"
@@ -333,13 +326,13 @@ export default function AdmissionMeritPage() {
                                     value={academic}
                                     onChange={e => updateDraft({ academic: e.target.value })}
                                 />
-                            </FormField>
+                            </OolaFormField>
 
-                            <FormField
+                            <OolaFormField
                                 label="Entrance percentile weightage (%)"
                                 htmlFor="entrance-percentile-weightage"
                             >
-                                <Input
+                                <OolaInput
                                     id="entrance-percentile-weightage"
                                     type="number"
                                     min="0"
@@ -348,34 +341,34 @@ export default function AdmissionMeritPage() {
                                     value={entrance}
                                     onChange={e => updateDraft({ entrance: e.target.value })}
                                 />
-                            </FormField>
+                            </OolaFormField>
 
-                            <FormField
+                            <OolaFormField
                                 label="Academic qualification level (optional)"
                                 htmlFor="academic-qualification-level"
                             >
-                                <Input
+                                <OolaInput
                                     id="academic-qualification-level"
                                     value={level}
                                     onChange={e => updateDraft({ level: e.target.value })}
                                     placeholder="e.g. higher_secondary"
                                 />
-                            </FormField>
+                            </OolaFormField>
 
-                            <FormField
+                            <OolaFormField
                                 label="Entrance examination (optional)"
                                 htmlFor="entrance-examination"
                             >
-                                <Input
+                                <OolaInput
                                     id="entrance-examination"
                                     value={exam}
                                     onChange={e => updateDraft({ exam: e.target.value })}
                                     placeholder="e.g. CUET-UG"
                                 />
-                            </FormField>
+                            </OolaFormField>
 </div>
 
-                        <FormField
+                        <OolaFormField
                             label="Approved policy notes"
                             htmlFor="approved-policy-notes"
                         >
@@ -387,7 +380,7 @@ export default function AdmissionMeritPage() {
                                 onChange={e => updateDraft({ notes: e.target.value })}
                                 placeholder="Policy / ordinance reference"
                             />
-                        </FormField>
+                        </OolaFormField>
                         <div className="admissions-eligibility-actions">
                             <Button
                                 onClick={() => save.mutate()}
@@ -417,7 +410,7 @@ export default function AdmissionMeritPage() {
                                 <p>Reconcile application numbers before importing. Imports create a draft list and still require independent approval.</p>
                             </div>
                         </div>
-                        <FormField label="Merit CSV file" htmlFor="merit-csv-file">
+                        <OolaFormField label="Merit CSV file" htmlFor="merit-csv-file">
                             <input
                                 id="merit-csv-file"
                                 type="file"
@@ -427,7 +420,7 @@ export default function AdmissionMeritPage() {
                                     setReconciliation(null);
                                 }}
                             />
-                        </FormField>
+                        </OolaFormField>
                         <div className="admissions-eligibility-actions">
                             <Button variant="secondary" onClick={() => reconcileCsv.mutate()} disabled={!meritCsv || reconcileCsv.isPending}>
                                 <ListChecks size={15} /> Reconcile CSV
@@ -437,13 +430,13 @@ export default function AdmissionMeritPage() {
                             </Button>
                         </div>
                         {reconciliation ? (
-                            <Alert tone={reconciliation.can_import ? "success" : "warning"}>
+                            <OolaAlert role="alert" variant={reconciliation.can_import ? "success" : "warning"}>
                                 {reconciliation.matched_count} matched of {reconciliation.total_rows}; {reconciliation.missing_count} missing; {reconciliation.error_count} invalid.
                                 {[...reconciliation.missing.map((row) => `Line ${row.line}: application ${row.application_number} not found in this intake.`),
                                   ...reconciliation.errors.map((row) => `Line ${row.line}: ${row.message}`)].map((message, index) => (
                                     <span key={index}>{message}<br /></span>
                                 ))}
-                            </Alert>
+                            </OolaAlert>
                         ) : null}
                     </section>
                     <section className="admissions-eligibility-panel">
@@ -478,11 +471,11 @@ export default function AdmissionMeritPage() {
                                                 </small>
                                             ) : null}
                                         </div>
-                                        <Badge
-                                            tone={list.status === "published" ? "success" : "warning"}
+                                        <OolaBadge
+                                            variant={list.status === "published" ? "success" : "warning"}
                                         >
                                             {list.status}
-                                        </Badge>
+                                        </OolaBadge>
                                     </div>
                                     <Button size="sm" variant="secondary" onClick={() => void exportCsv(list.id)}>
                                         <Download size={14} /> Export CSV
@@ -512,9 +505,9 @@ export default function AdmissionMeritPage() {
                                 </div>
                             ))
                         ) : (
-                            <Alert tone="info">
+                            <OolaAlert role="alert" variant="info">
                                 No merit lists have been generated for this intake.
-                            </Alert>
+                            </OolaAlert>
                         )}
                     </section>
                     {selectedListId !== null ? (
@@ -525,13 +518,13 @@ export default function AdmissionMeritPage() {
                                     <p>Ranked applicants and their current selection status.</p>
                                 </div>
                                 {listDetail.data?.merit_list ? (
-                                    <Badge tone={listDetail.data.merit_list.list_type === "final" ? "success" : "warning"}>
+                                    <OolaBadge variant={listDetail.data.merit_list.list_type === "final" ? "success" : "warning"}>
                                         {listDetail.data.merit_list.list_type}
-                                    </Badge>
+                                    </OolaBadge>
                                 ) : null}
                             </div>
                             {listDetail.isLoading ? <Spinner size={22} /> : null}
-                            {listDetail.isError ? <Alert tone="error">Unable to load selection list entries.</Alert> : null}
+                            {listDetail.isError ? <OolaAlert role="alert" variant="error">Unable to load selection list entries.</OolaAlert> : null}
                             {listDetail.data?.entries.map((entry) => (
                                 <div key={entry.id} className="admissions-eligibility-applicant">
                                     <div className="admissions-eligibility-applicant-top">
@@ -539,9 +532,9 @@ export default function AdmissionMeritPage() {
                                             <strong>#{entry.rank} · {entry.first_name} {entry.last_name}</strong>
                                             <small>{entry.application_number} · Score: {entry.aggregate_score ?? "N/A"}</small>
                                         </div>
-                                        <Badge tone={entry.selection_status === "selected" ? "success" : entry.selection_status === "waitlisted" ? "warning" : "info"}>
+                                        <OolaBadge variant={entry.selection_status === "selected" ? "success" : entry.selection_status === "waitlisted" ? "warning" : "info"}>
                                             {entry.selection_status}
-                                        </Badge>
+                                        </OolaBadge>
                                     </div>
                                 </div>
                             ))}

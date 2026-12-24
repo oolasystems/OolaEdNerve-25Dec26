@@ -1,0 +1,16 @@
+/* Oola buttons */
+.oola-button{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:0 15px;border:1px solid transparent;border-radius:var(--radius-sm);font:inherit;font-size:var(--font-size-md);font-weight:var(--font-weight-semibold);line-height:1.2;cursor:pointer;transition:background-color .18s ease,border-color .18s ease,color .18s ease,box-shadow .18s ease}
+.oola-button:focus-visible{outline:0;box-shadow:0 0 0 3px color-mix(in srgb,var(--brand-teal) 22%,transparent)}
+.oola-button:disabled{opacity:.55;cursor:not-allowed}
+.oola-button--primary{background:var(--primary);border-color:var(--primary);color:var(--primary-foreground)}
+.oola-button--primary:hover:not(:disabled){filter:brightness(.96)}
+.oola-button--secondary{background:var(--secondary);border-color:var(--border);color:var(--secondary-foreground)}
+.oola-button--outline{background:transparent;border-color:var(--border-strong);color:var(--text-primary)}
+.oola-button--outline:hover:not(:disabled){background:var(--surface-secondary);border-color:var(--border-accent)}
+.oola-button--danger{background:var(--danger);border-color:var(--danger);color:var(--text-inverse)}
+.oola-button--ghost{background:transparent;border-color:transparent;color:var(--text-secondary)}
+.oola-button--ghost:hover:not(:disabled){background:var(--surface-secondary);color:var(--text-primary)}
+.oola-button--sm{min-height:32px;padding:0 10px;font-size:var(--font-size-sm)}
+.oola-button--md{min-height:40px}.oola-button--lg{min-height:46px;padding:0 18px}
+.oola-button__spinner{width:14px;height:14px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:oola-spin .7s linear infinite}
+@keyframes oola-spin{to{transform:rotate(360deg)}}

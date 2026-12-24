@@ -1,4 +1,3 @@
-import "../examinations.css";
 import { useState } from "react";
 import { ListChecks, Plus, Pencil, Building2, Clock3, DoorOpen, Tag } from "lucide-react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
@@ -7,6 +6,7 @@ import { toast } from "sonner";
 import { examSetupService } from "../../../shared/services/examination-setup-service";
 import type { ExamCentre, ExamKind, ExamRoom, ExamSession } from "../../../shared/services/examination-setup-service";
 
+import { OolaTabs } from "../../../components";
 import { useAuth } from "../../../contexts/AuthContext";
 import { isInstitutionAdmin } from "../../../shared/lib/rbac";
 import { getApiErrorMessage } from "../../../shared/lib/api-error";
@@ -18,10 +18,11 @@ import {
   Input,
   Modal,
   Spinner,
+  Select,
 } from "../../../shared/ui";
 
 const TABS = ["Sessions", "Centres & Rooms", "Exam Kinds"] as const;
-type Tab = (typeof TABS)[number];
+type Tab = typeof TABS[number];
 
 const emptySession = { code: "", label: "", start_time: "09:30", end_time: "12:30", sort_order: 1 };
 const emptyCentre = { code: "", name: "", address: "", capacity: 500 };
@@ -110,16 +111,12 @@ const ExamInfrastructurePage = () => {
 
   return (
     <>
-      <div className="institution-directory-toolbar exam-infra-tabs">
-        {TABS.map((t) => (
-          <button key={t} type="button" className={tab === t ? "filter-chip filter-chip-active" : "filter-chip"} onClick={() => setTab(t)}>
-            {t === "Sessions" && <Clock3 size={13} aria-hidden="true" className="exam-infra-tab-icon" />}
-            {t === "Centres & Rooms" && <Building2 size={13} aria-hidden="true" className="exam-infra-tab-icon" />}
-            {t === "Exam Kinds" && <Tag size={13} aria-hidden="true" className="exam-infra-tab-icon" />}
-            {t}
-          </button>
-        ))}
-      </div>
+      <OolaTabs
+        ariaLabel="Examination infrastructure sections"
+        value={tab}
+        onChange={(value) => setTab(value as Tab)}
+        tabs={TABS.map((id) => ({ id, label: id }))}
+      />
 
       {tab === "Sessions" && (
         <div className="institution-admin-panel">
@@ -138,7 +135,7 @@ const ExamInfrastructurePage = () => {
                     <td className="exam-data-table-cell">{s.sort_order}</td>
                     <td className="exam-data-table-cell"><Badge tone={s.active ? "success" : "warning"}>{s.active ? "active" : "inactive"}</Badge></td>
                     <td className="exam-data-table-cell">
-                      {canManage && <button type="button" className="timetable-icon-btn" onClick={() => { setSessionForm({ code: s.code, label: s.label, start_time: s.start_time, end_time: s.end_time, sort_order: s.sort_order }); setSessionModal(s); }} aria-label="Edit"><Pencil size={15} /></button>}
+                      {canManage && <Button type="button" className="timetable-icon-btn" onClick={() => { setSessionForm({ code: s.code, label: s.label, start_time: s.start_time, end_time: s.end_time, sort_order: s.sort_order }); setSessionModal(s); }} aria-label="Edit" variant="ghost"><Pencil size={15} /></Button>}
                     </td>
                   </tr>
                 ))}
@@ -163,7 +160,7 @@ const ExamInfrastructurePage = () => {
                     <td className="exam-data-table-cell">{c.capacity}</td>
                     <td className="exam-data-table-cell">{c.rooms?.length ?? 0}</td>
                     <td className="exam-data-table-cell"><Badge tone={c.active ? "success" : "warning"}>{c.active ? "active" : "inactive"}</Badge></td>
-                    <td className="exam-data-table-cell"><button type="button" className="institution-link" onClick={() => setSelectedCentreId(c.id)}><DoorOpen size={14} aria-hidden="true" className="exam-infra-inline-icon" /> Rooms</button></td>
+                    <td className="exam-data-table-cell"><Button type="button" className="institution-link" onClick={() => setSelectedCentreId(c.id)} variant="ghost"><DoorOpen size={14} aria-hidden="true" className="exam-infra-inline-icon" /> Rooms</Button></td>
                   </tr>
                 ))}
               </tbody>
@@ -174,7 +171,7 @@ const ExamInfrastructurePage = () => {
             <div className="exam-infra-rooms-section">
               <div className="institution-admin-panel-subtitle">
                 Rooms at {centres.find((c) => c.id === selectedCentreId)?.name}
-                {canManage && <button type="button" className="institution-link exam-infra-add-room" onClick={() => { setRoomForm(emptyRoom); setRoomModal("new"); }}><Plus size={12} aria-hidden="true" className="exam-infra-inline-icon" /> Add room</button>}
+                {canManage && <Button type="button" className="institution-link exam-infra-add-room" onClick={() => { setRoomForm(emptyRoom); setRoomModal("new"); }} variant="ghost"><Plus size={12} aria-hidden="true" className="exam-infra-inline-icon" /> Add room</Button>}
               </div>
               <table className="exam-data-table exam-infra-table">
                 <thead><tr><th className="exam-data-table-heading">Code</th><th className="exam-data-table-heading">Name</th><th className="exam-data-table-heading">Type</th><th className="exam-data-table-heading">Capacity</th></tr></thead>
@@ -205,7 +202,7 @@ const ExamInfrastructurePage = () => {
                     <td className="exam-data-table-cell">{k.max_attempts ?? "unlimited"}</td>
                     <td className="exam-data-table-cell"><Badge tone={k.active ? "success" : "warning"}>{k.active ? "active" : "inactive"}</Badge></td>
                     <td className="exam-data-table-cell">
-                      {canManage && <button type="button" className="timetable-icon-btn" onClick={() => { setKindForm({ code: k.code, label: k.label, max_attempts: k.max_attempts ?? "" }); setKindModal(k); }} aria-label="Edit"><Pencil size={15} /></button>}
+                      {canManage && <Button type="button" className="timetable-icon-btn" onClick={() => { setKindForm({ code: k.code, label: k.label, max_attempts: k.max_attempts ?? "" }); setKindModal(k); }} aria-label="Edit" variant="ghost"><Pencil size={15} /></Button>}
                     </td>
                   </tr>
                 ))}
@@ -242,12 +239,12 @@ const ExamInfrastructurePage = () => {
         <FormField label="Code" htmlFor="room-code" required><Input id="room-code" value={roomForm.code} onChange={(e) => setRoomForm({ ...roomForm, code: e.target.value.toUpperCase() })} placeholder="B12" maxLength={20} /></FormField>
         <FormField label="Name" htmlFor="room-name" required><Input id="room-name" value={roomForm.name} onChange={(e) => setRoomForm({ ...roomForm, name: e.target.value })} placeholder="Room B12" /></FormField>
         <FormField label="Type" htmlFor="room-type">
-          <select id="room-type" className="filter-select" value={roomForm.room_type} onChange={(e) => setRoomForm({ ...roomForm, room_type: e.target.value as ExamRoom["room_type"] })}>
+          <Select id="room-type" className="filter-select" value={roomForm.room_type} onChange={(e) => setRoomForm({ ...roomForm, room_type: e.target.value as ExamRoom["room_type"] })}>
             <option value="theory">Theory</option>
             <option value="lab">Lab</option>
             <option value="viva">Viva</option>
             <option value="server_room">Server room</option>
-          </select>
+          </Select>
         </FormField>
         <FormField label="Capacity" htmlFor="room-cap" required><Input id="room-cap" type="number" min={1} value={roomForm.capacity} onChange={(e) => setRoomForm({ ...roomForm, capacity: Number(e.target.value) })} /></FormField>
       </Modal>

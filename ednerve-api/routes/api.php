@@ -19,12 +19,16 @@ use App\Http\Controllers\Api\AssessmentSchemeController;
 use App\Http\Controllers\Api\AttendanceController;
 use App\Http\Controllers\Api\AuditLogController;
 use App\Http\Controllers\Api\AuthController;
+use App\Http\Controllers\Api\UserAccountController;
 use App\Http\Controllers\Api\BulkDataController;
 use App\Http\Controllers\Api\CredentialController;
 use App\Http\Controllers\Api\CurriculumPdfImportController;
 use App\Http\Controllers\Api\ElectiveGroupController;
 use App\Http\Controllers\Api\ExamDutyController;
 use App\Http\Controllers\Api\ExternalExaminerController;
+use App\Http\Controllers\Api\VisitingFacultyController;
+use App\Http\Controllers\Api\ExternalPersonPortalController;
+use App\Http\Controllers\Api\ExternalExaminerWorkflowController;
 use App\Http\Controllers\Api\ExamDutySwapController;
 use App\Http\Controllers\Api\ExaminationController;
 use App\Http\Controllers\Api\ExamInfrastructureController;
@@ -105,6 +109,11 @@ Route::post('/auth/login', [AuthController::class, 'login'])
 Route::post('/auth/mfa/challenge', [MfaController::class, 'challenge'])
     ->middleware('throttle:auth-login');
 
+Route::post('/public/external-person/accept-invitation', [ExternalPersonPortalController::class, 'acceptInvitation'])
+    ->middleware('throttle:auth-login');
+Route::post('/public/external-person/verify-email', [ExternalPersonPortalController::class, 'verifyEmailChange'])
+    ->middleware('throttle:auth-login');
+
 /*
 |--------------------------------------------------------------------------
 | Public Applicant Portal (no authentication)
@@ -182,6 +191,14 @@ Route::post('/auth/password/setup', [AuthController::class, 'setupPassword'])
 |--------------------------------------------------------------------------
 */
 
+// Personal account endpoints are available to all authenticated User accounts,
+ // including external examiners and visiting faculty.
+Route::middleware('auth:sanctum')->group(function () {
+    Route::patch('/auth/password', [UserAccountController::class, 'changePassword']);
+    Route::post('/auth/profile-photo', [UserAccountController::class, 'uploadProfilePhoto']);
+    Route::delete('/auth/profile-photo', [UserAccountController::class, 'removeProfilePhoto']);
+});
+
 Route::middleware(['auth:sanctum', 'institution.account'])->group(function () {
 
     // Authentication
@@ -195,6 +212,11 @@ Route::middleware(['auth:sanctum', 'institution.account'])->group(function () {
     Route::post('/auth/mfa/status', [MfaController::class, 'status']);
     Route::post('/auth/mfa/disable', [MfaController::class, 'disable']);
     Route::post('/auth/mfa/regenerate-recovery-codes', [MfaController::class, 'regenerateRecoveryCodes']);
+
+    // Invitation-only external person portal foundation.
+    Route::get('/external-portal/me', [ExternalPersonPortalController::class, 'me']);
+    Route::put('/external-portal/profile', [ExternalPersonPortalController::class, 'updateProfile']);
+    Route::patch('/external-people/{id}/verify-profile', [ExternalPersonPortalController::class, 'verifyProfile'])->whereNumber('id');
 
     // Notifications (personal)
     Route::get('/notifications', [NotificationController::class, 'index']);
@@ -608,6 +630,11 @@ Route::middleware(['auth:sanctum', 'institution.account'])->group(function () {
         Route::patch('/attendance/leave-applications/{id}/decision', [StudentLeaveController::class, 'decide'])->whereNumber('id');
 
         // External Examiner Management
+        Route::post('/external-people/invitations', [ExternalPersonPortalController::class, 'invite']);
+        Route::get('/visiting-faculty', [VisitingFacultyController::class, 'index']);
+        Route::post('/visiting-faculty', [VisitingFacultyController::class, 'store']);
+        Route::patch('/visiting-faculty/{id}', [VisitingFacultyController::class, 'update'])->whereNumber('id');
+        Route::delete('/visiting-faculty/{id}', [VisitingFacultyController::class, 'deactivate'])->whereNumber('id');
         Route::get('/external-examiners', [ExternalExaminerController::class, 'index']);
         Route::post('/external-examiners', [ExternalExaminerController::class, 'storeExaminer']);
         Route::patch('/external-examiners/{id}', [ExternalExaminerController::class, 'updateExaminer'])->whereNumber('id');
@@ -617,6 +644,28 @@ Route::middleware(['auth:sanctum', 'institution.account'])->group(function () {
         Route::post('/external-examiner-assignments/{id}/respond', [ExternalExaminerController::class, 'respond'])->whereNumber('id');
         Route::post('/external-examiner-assignments/{id}/{action}', [ExternalExaminerController::class, 'transition'])->whereNumber('id')->whereIn('action', ['invite','approve','complete','cancel','submit-claim']);
         Route::patch('/external-examiner-assignments/{id}/claim', [ExternalExaminerController::class, 'updateClaim'])->whereNumber('id');
+        Route::get('/external-examiner-form-templates', [ExternalExaminerWorkflowController::class, 'templates']);
+        Route::get('/external-examiner-form-submissions', [ExternalExaminerWorkflowController::class, 'allSubmissions']);
+        Route::post('/external-examiner-form-templates', [ExternalExaminerWorkflowController::class, 'saveTemplate']);
+        Route::get('/external-examiner-assignments/{id}/documents', [ExternalExaminerWorkflowController::class, 'documents'])->whereNumber('id');
+        Route::patch('/external-examiner-documents/{id}/review', [ExternalExaminerWorkflowController::class, 'reviewDocument'])->whereNumber('id');
+        Route::get('/external-examiner-assignments/{id}/submissions', [ExternalExaminerWorkflowController::class, 'submissions'])->whereNumber('id');
+        Route::patch('/external-examiner-form-submissions/{id}/review', [ExternalExaminerWorkflowController::class, 'reviewSubmission'])->whereNumber('id');
+        Route::post('/external-examiner-form-submissions/{id}/finance-handoff', [ExternalExaminerWorkflowController::class, 'handoffClaimToFinance'])->whereNumber('id');
+        Route::get('/finance/external-examiner-handoffs', [ExternalExaminerWorkflowController::class, 'financeHandoffs']);
+        Route::patch('/finance/external-examiner-handoffs/{id}', [ExternalExaminerWorkflowController::class, 'updateFinanceHandoff'])->whereNumber('id');
+        Route::get('/external-examiner-operations-report', [ExternalExaminerWorkflowController::class, 'operationsReport']);
+        Route::get('/external-examiner-assignments/{id}/audit-trail', [ExternalExaminerWorkflowController::class, 'auditTrail'])->whereNumber('id');
+        Route::post('/external-examiner-assignments/{id}/signoff', [ExternalExaminerWorkflowController::class, 'signoff'])->whereNumber('id');
+        Route::get('/external-examiner-submissions/{id}/print-record', [ExternalExaminerWorkflowController::class, 'printableRecord'])->whereNumber('id');
+        Route::get('/external-examiner-rate-settings', [ExternalExaminerWorkflowController::class, 'rateSettings']);
+        Route::post('/external-examiner-rate-settings', [ExternalExaminerWorkflowController::class, 'saveRateSetting']);
+        Route::post('/external-examiner-assignments/{id}/joint-confirmation', [ExternalExaminerWorkflowController::class, 'staffConfirmJointVerification'])->whereNumber('id');
+        Route::get('/external-examiner-workspace', [ExternalExaminerWorkflowController::class, 'assignmentWorkspace']);
+        Route::post('/external-examiner-workspace/assignments/{id}/respond', [ExternalExaminerWorkflowController::class, 'respond'])->whereNumber('id');
+        Route::post('/external-examiner-workspace/assignments/{id}/forms', [ExternalExaminerWorkflowController::class, 'submitForm'])->whereNumber('id');
+        Route::post('/external-examiner-workspace/assignments/{id}/documents', [ExternalExaminerWorkflowController::class, 'uploadDocument'])->whereNumber('id');
+        Route::post('/external-examiner-workspace/assignments/{id}/confirm', [ExternalExaminerWorkflowController::class, 'confirmJointVerification'])->whereNumber('id');
 
         // Examinations
         Route::get('/examinations/reference-data', [ExaminationController::class, 'referenceData']);

@@ -1,4 +1,3 @@
-import "../examinations.css";
 import { useMemo, useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import {
@@ -32,6 +31,7 @@ import {
   Input,
   Modal,
   Spinner,
+  Select,
 } from "../../../shared/ui";
 
 
@@ -334,10 +334,10 @@ const DutyRosterWorkspace = ({ showVersionHistory = false }: DutyRosterWorkspace
         </p>
         <div className="institution-form-grid duty-roster-exam-controls">
           <FormField label="Examination" htmlFor="duty-exam">
-            <select id="duty-exam" className="filter-select" value={examId} onChange={(e) => setExamId(e.target.value ? Number(e.target.value) : "")}> 
+            <Select id="duty-exam" className="filter-select" value={examId} onChange={(e) => setExamId(e.target.value ? Number(e.target.value) : "")}> 
               <option value="">Select examination...</option>
               {exams.map((e) => <option key={e.id} value={e.id}>{e.title} · Sem {e.semester} {e.section}</option>)}
-            </select>
+            </Select>
           </FormField>
           <div className="duty-roster-actions">
             <Button variant="secondary" disabled={examId === "" || rosterQuery.isFetching} onClick={() => qc.invalidateQueries({ queryKey: ["examinations", "duty-roster", examId] })}>
@@ -563,7 +563,7 @@ const DutyRosterWorkspace = ({ showVersionHistory = false }: DutyRosterWorkspace
                                   <Badge tone="neutral">{a.duty_role?.name ?? "—"}</Badge>
                                   <Badge tone={statusTone(a.status)}>{a.status}</Badge>
                                   {canEditRoster && (
-                                    <button type="button" className="timetable-icon-btn" aria-label="Remove assignment" onClick={() => removeAssignment(a.id)}><Trash2 size={13} /></button>
+                                    <Button type="button" className="timetable-icon-btn" aria-label="Remove assignment" onClick={() => removeAssignment(a.id)} variant="ghost"><Trash2 size={13} /></Button>
                                   )}
                                 </div>
                               ))}
@@ -641,16 +641,16 @@ const DutyRosterWorkspace = ({ showVersionHistory = false }: DutyRosterWorkspace
               {assignSlot.subject?.code} · {String(assignSlot.exam_date ?? "").slice(0,10)} · {assignSlot.start_time ?? "—"}
             </p>
             <FormField label="Staff" htmlFor="duty-staff" required>
-              <select id="duty-staff" className="filter-select" value={assignUser} onChange={(e) => setAssignUser(e.target.value)}>
+              <Select id="duty-staff" className="filter-select" value={assignUser} onChange={(e) => setAssignUser(e.target.value)}>
                 <option value="">Select staff...</option>
                 {staffOptions.map((u) => <option key={u.id} value={u.id}>{u.name} ({u.email})</option>)}
-              </select>
+              </Select>
             </FormField>
             <FormField label="Duty role" htmlFor="duty-role" required>
-              <select id="duty-role" className="filter-select" value={assignRole} onChange={(e) => setAssignRole(e.target.value)}>
+              <Select id="duty-role" className="filter-select" value={assignRole} onChange={(e) => setAssignRole(e.target.value)}>
                 <option value="">Select role...</option>
                 {roles.map((r) => <option key={r.id} value={r.id}>{r.name} ({r.code})</option>)}
-              </select>
+              </Select>
             </FormField>
           </>
         )}
@@ -663,10 +663,10 @@ const DutyRosterWorkspace = ({ showVersionHistory = false }: DutyRosterWorkspace
           Assigns the selected role to eligible, available staff with lowest workload for each slot (round-robin by weighted load). Existing active assignments for the role are respected.
         </p>
         <FormField label="Duty role" htmlFor="auto-role" required>
-          <select id="auto-role" className="filter-select" value={autoRole} onChange={(e) => setAutoRole(e.target.value)}>
+          <Select id="auto-role" className="filter-select" value={autoRole} onChange={(e) => setAutoRole(e.target.value)}>
             <option value="">Select role...</option>
             {roles.map((r) => <option key={r.id} value={r.id}>{r.name}</option>)}
-          </select>
+          </Select>
         </FormField>
         <div className="institution-form-grid">
           <FormField label="Required per slot" htmlFor="auto-per">
@@ -682,20 +682,20 @@ const DutyRosterWorkspace = ({ showVersionHistory = false }: DutyRosterWorkspace
       <Modal open={availOpen} title="Mark availability" onClose={() => setAvailOpen(false)}
         footer={<><Button variant="secondary" onClick={() => setAvailOpen(false)}>Cancel</Button><Button onClick={saveAvailability} disabled={availBusy || !availUser}>{availBusy ? "Saving..." : "Save"}</Button></>}>
         <FormField label="Staff" htmlFor="avail-user" required>
-          <select id="avail-user" className="filter-select" value={availUser} onChange={(e) => setAvailUser(e.target.value)}>
+          <Select id="avail-user" className="filter-select" value={availUser} onChange={(e) => setAvailUser(e.target.value)}>
             <option value="">Select staff...</option>
             {staffOptions.map((u) => <option key={u.id} value={u.id}>{u.name}</option>)}
-          </select>
+          </Select>
         </FormField>
         <div className="institution-form-grid">
           <FormField label="Date (optional)" htmlFor="avail-date">
             <Input id="avail-date" type="date" value={availDate} onChange={(e) => setAvailDate(e.target.value)} />
           </FormField>
           <FormField label="Availability" htmlFor="avail-flag">
-            <select id="avail-flag" className="filter-select" value={availAvailable} onChange={(e) => setAvailAvailable(e.target.value)}>
+            <Select id="avail-flag" className="filter-select" value={availAvailable} onChange={(e) => setAvailAvailable(e.target.value)}>
               <option value="false">Unavailable</option>
               <option value="true">Available</option>
-            </select>
+            </Select>
           </FormField>
         </div>
         <FormField label="Reason (optional)" htmlFor="avail-reason">

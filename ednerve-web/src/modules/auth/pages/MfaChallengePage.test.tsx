@@ -41,6 +41,7 @@ describe("MfaChallengePage", () => {
       login: vi.fn(),
       completeMfa,
       logout: vi.fn(),
+      updateUser: vi.fn(),
     });
     mockedTheme.mockReturnValue({
       preference: "light",

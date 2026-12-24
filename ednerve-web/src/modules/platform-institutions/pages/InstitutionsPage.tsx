@@ -1,8 +1,6 @@
-import "../platform-institutions.css";
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import {
-  Search,
   RefreshCw,
   Building2,
   Users,
@@ -21,16 +19,15 @@ import type {
 } from "../../../shared/types/platform-institutions";
 
 import {
-  DataTable,
-  PaginationControls,
-  FilterSelect,
-} from "../../../shared/crud";
-import type { DataTableColumn } from "../../../shared/crud";
-import {
-  Alert,
-  SearchInput,
-  StatusBadge,
-} from "../../../shared/ui";
+  OolaAlert,
+  OolaBadge,
+  OolaDataTable,
+  OolaDropdown,
+  OolaFilter,
+  OolaPagination,
+  OolaSearch,
+} from "../../../components";
+import type { OolaDataTableColumn } from "../../../components";
 
 import { useDebouncedValue } from "../../../shared/lib/hooks/useDebouncedValue";
 import { formatInstitutionType, joinLocation } from "../../../shared/lib/format";
@@ -66,9 +63,6 @@ const InstitutionsPage = () => {
   const institutions = data?.data ?? [];
 
   const total = data?.total ?? 0;
-  const from = data?.from ?? null;
-  const to = data?.to ?? null;
-  const lastPage = data?.last_page ?? 1;
 
   const loading = isLoading;
   const refreshing = isFetching && !isLoading;
@@ -88,7 +82,7 @@ const InstitutionsPage = () => {
     setCurrentPage(1);
   };
 
-  const columns: DataTableColumn<Institution>[] = [
+  const columns: OolaDataTableColumn<Institution>[] = [
     {
       key: "institution",
       header: "Institution",
@@ -159,43 +153,48 @@ const InstitutionsPage = () => {
     {
       key: "status",
       header: "Status",
-      render: (institution) => <StatusBadge status={institution.status} />,
+      render: (institution) => <OolaBadge variant={institution.status === "active" ? "success" : "neutral"}>
+          {institution.status}
+        </OolaBadge>,
     },
   ];
 
   return (
     <div className="institution-directory">
       <div className="institution-directory-toolbar">
-        <SearchInput
-          icon={Search}
+        <OolaSearch
           placeholder="Search by institution name or code..."
           value={searchInput}
           onChange={(event) => handleSearchChange(event.target.value)}
           aria-label="Search institutions"
         />
 
-        <FilterSelect
-          aria-label="Filter by institution type"
-          value={institutionType}
-          onChange={handleTypeChange}
-        >
-          <option value="all">All Institution Types</option>
-          <option value="university">University</option>
-          <option value="college">College</option>
-          <option value="college_group">College Group</option>
-          <option value="autonomous_college">Autonomous College</option>
-          <option value="other">Other</option>
-        </FilterSelect>
+        <OolaFilter label="Institution filters">
+          <OolaDropdown
+            aria-label="Filter by institution type"
+            value={institutionType}
+            onChange={(event) => handleTypeChange(event.target.value)}
+            options={[
+              { value: "all", label: "All Institution Types" },
+              { value: "university", label: "University" },
+              { value: "college", label: "College" },
+              { value: "college_group", label: "College Group" },
+              { value: "autonomous_college", label: "Autonomous College" },
+              { value: "other", label: "Other" },
+            ]}
+          />
 
-        <FilterSelect
-          aria-label="Filter by institution status"
-          value={status}
-          onChange={handleStatusChange}
-        >
-          <option value="all">All Statuses</option>
-          <option value="active">Active</option>
-          <option value="inactive">Inactive</option>
-        </FilterSelect>
+          <OolaDropdown
+            aria-label="Filter by institution status"
+            value={status}
+            onChange={(event) => handleStatusChange(event.target.value)}
+            options={[
+              { value: "all", label: "All Statuses" },
+              { value: "active", label: "Active" },
+              { value: "inactive", label: "Inactive" },
+            ]}
+          />
+        </OolaFilter>
 
         <button
           type="button"
@@ -204,10 +203,7 @@ const InstitutionsPage = () => {
           disabled={isFetching}
           title="Refresh institution list"
         >
-          <RefreshCw
-            size={17}
-            className={refreshing ? "spinner" : ""}
-          />
+          <RefreshCw size={17} className={refreshing ? "spinner" : ""} />
           Refresh
         </button>
       </div>
@@ -237,33 +233,29 @@ const InstitutionsPage = () => {
       </div>
 
       {isError && (
-        <Alert tone="error" className="institution-directory-error">
+        <OolaAlert variant="error" className="institution-directory-error">
           Unable to load institutions. Please check your connection and try
-          again.
+          again.{" "}
           <button type="button" onClick={() => void refetch()}>
             Retry
           </button>
-        </Alert>
+        </OolaAlert>
       )}
 
-      <DataTable
+      <OolaDataTable
         columns={columns}
-        rows={institutions}
-        rowKey={(institution) => institution.id}
+        data={institutions}
+        getRowKey={(institution) => institution.id}
         loading={loading}
-        error={isError ? "Institution records could not be loaded." : null}
         emptyMessage="No institutions found matching your criteria."
+        caption="Institution directory"
       />
 
-      <PaginationControls
+      <OolaPagination
         page={currentPage}
-        lastPage={lastPage}
+        pageSize={PAGE_SIZE}
         total={total}
-        from={from}
-        to={to}
-        loading={isFetching}
         onPageChange={setCurrentPage}
-        itemLabel="institutions"
       />
     </div>
   );

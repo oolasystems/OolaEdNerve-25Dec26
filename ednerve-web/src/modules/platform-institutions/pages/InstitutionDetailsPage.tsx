@@ -1,4 +1,3 @@
-import "../platform-institutions.css";
 import { useNavigate, useParams } from "react-router-dom";
 import {
   ArrowLeft,
@@ -20,11 +19,8 @@ import { useQuery } from "@tanstack/react-query";
 import { platformInstitutionsService } from "../../../shared/services/platform-institutions-service";
 import type { Institution } from "../../../shared/types/platform-institutions";
 
-import {
-  Alert,
-  LoadingState,
-  StatusBadge,
-} from "../../../shared/ui";
+import { LoadingState } from "../../../shared/ui";
+import { OolaAlert, OolaBadge } from "../../../components";
 
 import {
   formatDate,
@@ -69,7 +65,7 @@ const InstitutionDetailsPage = () => {
   if (!validId) {
     return (
       <div className="institution-details-state institution-details-error">
-        <Alert tone="error">Invalid institution identifier.</Alert>
+        <OolaAlert variant="error">Invalid institution identifier.</OolaAlert>
         <button className="btn btn-secondary" onClick={handleBack}>
           Back to Directory
         </button>
@@ -92,9 +88,9 @@ const InstitutionDetailsPage = () => {
   if (isError || !institution) {
     return (
       <div className="institution-details-state institution-details-error">
-        <Alert tone="error">
+        <OolaAlert variant="error">
           Unable to load institution details. Please try again.
-        </Alert>
+        </OolaAlert>
         <button
           className="btn btn-secondary"
           onClick={() => void refetch()}
@@ -180,7 +176,9 @@ const InstitutionDetailsPage = () => {
             <span className="institution-type-label">
               {formatInstitutionType(institution.institution_type)}
             </span>
-            <StatusBadge status={institution.status} />
+            <OolaBadge variant={institution.status === "active" ? "success" : "neutral"}>
+              {institution.status}
+            </OolaBadge>
           </div>
         </div>
       </section>
@@ -311,7 +309,9 @@ const InstitutionDetailsPage = () => {
               </span>
             </div>
 
-            <StatusBadge status={admin.status} />
+            <OolaBadge variant={admin.status === "active" ? "success" : "neutral"}>
+              {admin.status}
+            </OolaBadge>
           </div>
         ) : (
           <p className="institution-details-empty">

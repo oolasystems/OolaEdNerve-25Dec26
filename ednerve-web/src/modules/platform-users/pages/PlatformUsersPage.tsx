@@ -8,16 +8,9 @@ import { z } from "zod";
 
 import UsersExplorer from "../components/UsersExplorer";
 import { platformUserService } from "../../../shared/services/platform-user-service";
-import "../users.css";
-
-import {
-  Alert,
-  Button,
-  Modal,
-  FormField,
-  Input,
-} from "../../../shared/ui";
+import { Button, Modal } from "../../../shared/ui";
 import { getApiErrorMessage } from "../../../shared/lib/api-error";
+import { OolaAlert, OolaFormField, OolaInput } from "../../../components";
 
 const schema = z.object({
   name: z.string().min(1, "Full name is required.").max(150),
@@ -110,62 +103,62 @@ const PlatformUsersPage = () => {
           </>
         }
       >
-        {submitError && <Alert tone="error">{submitError}</Alert>}
+        {submitError && <OolaAlert variant="error">{submitError}</OolaAlert>}
 
         <form className="auth-form platform-user-create-form">
-          <FormField
+          <OolaFormField
             label="Full Name"
             htmlFor="platform-user-name"
             required
             error={errors.name?.message}
           >
-            <Input
+            <OolaInput
               id="platform-user-name"
               placeholder="Administrator's full name"
               {...register("name")}
             />
-          </FormField>
+          </OolaFormField>
 
-          <FormField
+          <OolaFormField
             label="Email Address"
             htmlFor="platform-user-email"
             required
             error={errors.email?.message}
           >
-            <Input
+            <OolaInput
               id="platform-user-email"
               type="email"
               placeholder="admin@oolasystems.com"
               {...register("email")}
             />
-          </FormField>
+          </OolaFormField>
 
-          <FormField
+          <OolaFormField
             label="Phone"
             htmlFor="platform-user-phone"
             error={errors.phone?.message}
           >
-            <Input
+            <OolaInput
               id="platform-user-phone"
               type="tel"
               placeholder="Optional contact number"
               {...register("phone")}
             />
-          </FormField>
+          </OolaFormField>
 
-          <FormField
+          <OolaFormField
             label="Password"
             htmlFor="platform-user-password"
             required
             error={errors.password?.message}
           >
-            <Input
+            <OolaInput
               id="platform-user-password"
               type="password"
               autoComplete="new-password"
               {...register("password")}
             />
-          </FormField>
+          </OolaFormField>
         </form>
       </Modal>
     </div>

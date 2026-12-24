@@ -1,4 +1,4 @@
-import "../academic.css";
+import { OolaButton } from "../../../components";
 import { useMemo, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { ClipboardList, Plus, Trash2, Search, WandSparkles, Pencil, Users } from "lucide-react";
@@ -192,9 +192,9 @@ const SubjectRegistrationPage = () => {
     { key: "status", header: "Status", render: (r) => <Badge tone={r.status === "registered" ? "success" : r.status === "completed" ? "info" : "warning"}>{r.status}</Badge> },
     ...(canManage ? [{ key: "actions", header: "", render: (r: SubjectRegistration) => (
       <span className="institution-row-actions">
-        {r.status === "registered" && <button type="button" className="institution-icon-button" title="Change subject" onClick={() => { setEditRegistration(r); setEditSubjectId(String(r.programme_subject_id)); setEditGroupId(r.elective_group_id ? String(r.elective_group_id) : ""); setEditError(""); }}><Pencil size={16} /></button>}
-        {r.status === "registered" && <button type="button" className="institution-icon-button" title="Mark dropped" onClick={() => { if (window.confirm("Mark this registration as dropped?")) dropMut.mutate(r); }}>Drop</button>}
-        <button type="button" className="institution-icon-button danger" title="Remove" onClick={() => { if (window.confirm("Remove this registration record?")) delMut.mutate(r); }}><Trash2 size={16} /></button>
+        {r.status === "registered" && <OolaButton type="button" className="institution-icon-button" title="Change subject" onClick={() => { setEditRegistration(r); setEditSubjectId(String(r.programme_subject_id)); setEditGroupId(r.elective_group_id ? String(r.elective_group_id) : ""); setEditError(""); }}><Pencil size={16} /></OolaButton>}
+        {r.status === "registered" && <OolaButton type="button" className="institution-icon-button" title="Mark dropped" onClick={() => { if (window.confirm("Mark this registration as dropped?")) dropMut.mutate(r); }}>Drop</OolaButton>}
+        <OolaButton type="button" className="institution-icon-button danger" title="Remove" onClick={() => { if (window.confirm("Remove this registration record?")) delMut.mutate(r); }}><Trash2 size={16} /></OolaButton>
       </span>
     )} as DataTableColumn<SubjectRegistration>] : []),
   ];

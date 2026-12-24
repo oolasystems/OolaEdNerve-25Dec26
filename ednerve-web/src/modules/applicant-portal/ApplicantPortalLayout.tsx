@@ -3,8 +3,6 @@ import { NavLink, Outlet, useNavigate } from "react-router-dom";
 import { FileText, LayoutDashboard, LogOut, Menu, UserRound, X } from "lucide-react";
 import { useApplicantAuth } from "./auth-context";
 import { applicantInstitutionCode } from "../../shared/services/applicant-portal-service";
-import "../public-portal/public.css";
-import "./applicant-portal.css";
 import logo from "../../assets/brand/oolaednerve-logo-light.svg";
 
 export default function ApplicantPortalLayout() {

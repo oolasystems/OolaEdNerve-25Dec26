@@ -1,5 +1,3 @@
-import "../../attendance/attendance.css";
-import "../examinations.css";
 import { useMemo, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
@@ -11,7 +9,9 @@ import { examinationService } from "../../../shared/services/examination-service
 import { useAuth } from "../../../contexts/AuthContext";
 import { isInstitutionAdmin, isExamOfficer } from "../../../shared/lib/rbac";
 
-import { Badge, Button, Spinner } from "../../../shared/ui";
+import { Badge, Button, Spinner,
+  Select,
+} from "../../../shared/ui";
 import { getApiErrorMessage } from "../../../shared/lib/api-error";
 import type { MarksGridResponse } from "../../../shared/types/examination";
 
@@ -126,7 +126,7 @@ const MarksEntryPage = () => {
     <>
       <div className="institution-directory-toolbar marks-entry-toolbar">
         <label htmlFor="me-exam" className="institution-mono exam-field-label">Examination</label>
-        <select
+        <Select
           id="me-exam"
           className="filter-select marks-entry-exam-select"
           value={examId ?? ""}
@@ -138,12 +138,12 @@ const MarksEntryPage = () => {
               {exam.title} ({exam.semester} sem · {exam.section}) — {exam.status}
             </option>
           ))}
-        </select>
+        </Select>
 
         {examId !== null && (
           <>
             <label htmlFor="me-subject" className="institution-mono exam-field-label">Subject</label>
-            <select
+            <Select
               id="me-subject"
               className="filter-select"
               value={subjectEntryId ?? ""}
@@ -165,7 +165,7 @@ const MarksEntryPage = () => {
                   {entry.subject?.code} — {entry.subject?.name}
                 </option>
               ))}
-            </select>
+            </Select>
           </>
         )}
       </div>
@@ -174,14 +174,14 @@ const MarksEntryPage = () => {
         <div className="institution-directory-toolbar marks-entry-component-toolbar">
           <span className="institution-mono exam-field-label marks-entry-component-label">Component</span>
           {components.map((component) => (
-            <button
+            <Button
               key={component.id}
               type="button"
-              className={`btn ${componentId === component.id ? "btn-primary" : "btn-secondary"}`}
+              variant={componentId === component.id ? "primary" : "secondary"}
               onClick={() => { setComponentId(component.id); setDraft({}); }}
             >
               {component.name} ({Number(component.max_marks)})
-            </button>
+            </Button>
           ))}
           {canMark && (
             <Button onClick={save} disabled={saving || !dirty} className="marks-entry-save-button">
@@ -248,10 +248,10 @@ const MarksEntryPage = () => {
                     <td className="exam-data-table-cell exam-cell-centered">
                       {canMark ? (
                         <div className="attendance-segment" role="group" aria-label={`Status for ${student.name}`}>
-                          <button type="button" className={`attendance-segment-btn attendance-segment-present${!isAbsent ? " attendance-segment-active" : ""}`}
-                            onClick={() => resetToPresent(student.student_profile_id)} aria-pressed={!isAbsent}>P</button>
-                          <button type="button" className={`attendance-segment-btn attendance-segment-absent${isAbsent ? " attendance-segment-active" : ""}`}
-                            onClick={() => setAbsent(student.student_profile_id)} aria-pressed={isAbsent}>A</button>
+                          <Button type="button" className={`attendance-segment-btn attendance-segment-present${!isAbsent ? " attendance-segment-active" : ""}`}
+                            onClick={() => resetToPresent(student.student_profile_id)} aria-pressed={!isAbsent} variant="ghost">P</Button>
+                          <Button type="button" className={`attendance-segment-btn attendance-segment-absent${isAbsent ? " attendance-segment-active" : ""}`}
+                            onClick={() => setAbsent(student.student_profile_id)} aria-pressed={isAbsent} variant="ghost">A</Button>
                         </div>
                       ) : (
                         <Badge tone={isAbsent ? "danger" : "success"}>{isAbsent ? "absent" : "present"}</Badge>

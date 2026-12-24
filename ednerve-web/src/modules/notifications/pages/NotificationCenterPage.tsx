@@ -27,8 +27,6 @@ import {
 import { useDebouncedValue } from "../../../shared/lib/hooks/useDebouncedValue";
 import { getApiErrorMessage } from "../../../shared/lib/api-error";
 import type { AppNotification } from "../../../shared/types/notification";
-import "../notifications.css";
-
 const STATUS_OPTIONS = [
   { value: "all", label: "All notifications" },
   { value: "unread", label: "Unread only" },

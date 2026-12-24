@@ -86,6 +86,10 @@ const StudentServicePage = lazy(
   () => import("../modules/students/pages/StudentServicePage")
 );
 const ExternalExaminerManagementPage = lazy(() => import("../modules/examinations/pages/ExternalExaminerManagementPage"));
+const VisitingFacultyPage = lazy(() => import("../modules/examinations/pages/VisitingFacultyPage"));
+const ExternalExaminerFormsPage = lazy(() => import("../modules/examinations/pages/ExternalExaminerFormsPage"));
+const ExternalExaminerOperationsPage = lazy(() => import("../modules/examinations/pages/ExternalExaminerOperationsPage"));
+const ExternalExaminerWorkspacePage = lazy(() => import("../modules/examinations/pages/ExternalExaminerWorkspacePage"));
 
 const ExaminationsListPage = lazy(
   () => import("../modules/examinations/pages/ExamsPage")
@@ -168,6 +172,9 @@ const FinanceBudgetsPage = lazy(
 const FinanceOperationsPage = lazy(
   () => import("../modules/finance/pages/FinanceOperationsPage")
 );
+const ExternalExaminerClaimsPage = lazy(
+  () => import("../modules/finance/pages/ExternalExaminerClaimsPage")
+);
 const ApplicantEntryPage = lazy(
   () => import("../modules/applicant-portal/pages/ApplicantEntryPage")
 );
@@ -184,6 +191,12 @@ const ApplicantSetPasswordPage = lazy(() => import("../modules/applicant-portal/
 const ApplicantForgotPasswordPage = lazy(() => import("../modules/applicant-portal/pages/ApplicantForgotPasswordPage"));
 const ApplicantResetPasswordPage = lazy(() => import("../modules/applicant-portal/pages/ApplicantResetPasswordPage"));
 const AccountActivationPage = lazy(() => import("../modules/auth/pages/AccountActivationPage"));
+const ExternalPersonActivationPage = lazy(() => import("../modules/auth/pages/ExternalPersonActivationPage"));
+const ExternalExaminerGuard = lazy(() => import("../modules/auth/ExternalExaminerGuard"));
+const ExternalExaminerLayout = lazy(() => import("../layouts/external-portal/ExternalExaminerLayout"));
+const ExternalExaminerDashboardPage = lazy(() => import("../modules/external-portal/pages/ExternalExaminerDashboardPage"));
+const ExternalExaminerProfilePage = lazy(() => import("../modules/external-portal/pages/ExternalExaminerProfilePage"));
+const ExternalExaminerRequestsPage = lazy(() => import("../modules/external-portal/pages/ExternalExaminerRequestsPage"));
 const ApplicantResendVerificationPage = lazy(() => import("../modules/applicant-portal/pages/ResendVerificationPage"));
 const ApplicantGuard = lazy(() => import("../modules/applicant-portal/ApplicantGuard"));
 const ApplicantPortalLayout = lazy(() => import("../modules/applicant-portal/ApplicantPortalLayout"));
@@ -303,6 +316,13 @@ export const router = createBrowserRouter([
   { path: "/apply/:institutionCode/reset-password", element: suspense(<ApplicantResetPasswordPage />) },
   { path: "/apply/:institutionCode/verify-email", element: suspense(<ApplicantVerifyEmailPage />) },
   { path: "/activate-account", element: suspense(<AccountActivationPage />) },
+  { path: "/external/activate", element: suspense(<ExternalPersonActivationPage />) },
+  { path: "/external", element: suspense(<ExternalExaminerGuard />), children: [{ path: "", element: suspense(<ExternalExaminerLayout />), children: [
+    { index: true, element: <Navigate to="/external/dashboard" replace /> },
+    { path: "dashboard", element: suspense(<ExternalExaminerDashboardPage />) },
+    { path: "profile", element: suspense(<ExternalExaminerProfilePage />) },
+    { path: "requests", element: suspense(<ExternalExaminerRequestsPage />) },
+  ] }] },
   { path: "/apply/:institutionCode/set-password", element: suspense(<ApplicantSetPasswordPage />) },
   { path: "/apply/:institutionCode/resend-verification", element: suspense(<ApplicantResendVerificationPage />) },
   { path: "/applicant", element: suspense(<ApplicantGuard />), children: [{ path: "", element: suspense(<ApplicantPortalLayout />), children: [
@@ -508,6 +528,22 @@ export const router = createBrowserRouter([
             element: suspense(<ExternalExaminerManagementPage />),
           },
           {
+            path: "examinations/visiting-faculty",
+            element: suspense(<VisitingFacultyPage />),
+          },
+          {
+            path: "examinations/external-examiner-forms",
+            element: suspense(<ExternalExaminerFormsPage />),
+          },
+          {
+            path: "examinations/external-examiner-operations",
+            element: suspense(<ExternalExaminerOperationsPage />),
+          },
+          {
+            path: "examinations/my-examiner-workspace",
+            element: suspense(<ExternalExaminerWorkspacePage />),
+          },
+          {
             path: "examinations/marks",
             element: suspense(<ExaminationsMarksPage />),
           },
@@ -611,6 +647,10 @@ export const router = createBrowserRouter([
           {
             path: "finance/receipts",
             element: suspense(<FinanceReceiptsPage />),
+          },
+          {
+            path: "finance/external-examiner-claims",
+            element: suspense(<ExternalExaminerClaimsPage />),
           },
           {
             path: "finance/accounting",

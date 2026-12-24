@@ -5,22 +5,15 @@ import { useQuery, keepPreviousData } from "@tanstack/react-query";
 
 import { administrationService } from "../../../shared/services/platform-administration-service";
 import { platformInstitutionsService } from "../../../shared/services/platform-institutions-service";
-import "../administration.css";
-
 import {
   DataTable,
   FilterSelect,
-  PaginationControls,
 } from "../../../shared/crud";
 import type { DataTableColumn } from "../../../shared/crud";
-import {
-  Alert,
-  Input,
-  Modal,
-  SearchInput,
-} from "../../../shared/ui";
+import { Modal, SearchInput } from "../../../shared/ui";
 import { useDebouncedValue } from "../../../shared/lib/hooks/useDebouncedValue";
 import type { AuditLogEntry, AuditLogListParams } from "../../../shared/types/platform-administration";
+import { OolaAlert, OolaInput, OolaPagination } from "../../../components";
 
 const MODULE_OPTIONS = [
   { value: "all", label: "All Modules" },
@@ -76,9 +69,6 @@ const AuditLogsPage = () => {
 
   const data = logsQuery.data?.data ?? [];
   const total = logsQuery.data?.total ?? 0;
-  const lastPage = logsQuery.data?.last_page ?? 1;
-  const from = logsQuery.data?.from ?? null;
-  const to = logsQuery.data?.to ?? null;
 
   const resetToFirstPage = () => setCurrentPage(1);
 
@@ -191,7 +181,7 @@ const AuditLogsPage = () => {
 
         <label className="form-group audit-date-field">
           <span className="form-label">From</span>
-          <Input
+          <OolaInput
             type="date"
             value={dateFrom}
             onChange={(event) => {
@@ -203,7 +193,7 @@ const AuditLogsPage = () => {
 
         <label className="form-group audit-date-field">
           <span className="form-label">To</span>
-          <Input
+          <OolaInput
             type="date"
             value={dateTo}
             onChange={(event) => {
@@ -225,7 +215,7 @@ const AuditLogsPage = () => {
         </button>
       </div>
 
-      {logsQuery.isError && <Alert tone="error">Unable to load the audit trail.</Alert>}
+      {logsQuery.isError && <OolaAlert variant="error">Unable to load the audit trail.</OolaAlert>}
 
       <DataTable
         columns={columns}
@@ -236,15 +226,11 @@ const AuditLogsPage = () => {
         emptyMessage="No audit events match your criteria."
       />
 
-      <PaginationControls
+      <OolaPagination
         page={currentPage}
-        lastPage={lastPage}
+        pageSize={20}
         total={total}
-        from={from}
-        to={to}
-        loading={logsQuery.isFetching}
         onPageChange={setCurrentPage}
-        itemLabel="events"
       />
 
       <Modal

@@ -1,4 +1,3 @@
-import "../examinations.css";
 import { useMemo, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
@@ -6,7 +5,9 @@ import { BadgeCheck, Printer, Info } from "lucide-react";
 
 import { examinationService } from "../../../shared/services/examination-service";
 
-import { Badge, Spinner } from "../../../shared/ui";
+import { Badge, Spinner,
+  Select,
+} from "../../../shared/ui";
 import type { ResultRow } from "../../../shared/types/examination";
 
 const resultChipClass = (pass: boolean) =>
@@ -40,7 +41,7 @@ const ResultsPage = () => {
     <>
       <div className="institution-directory-toolbar results-toolbar">
         <label htmlFor="res-exam" className="institution-mono exam-field-label">Examination</label>
-        <select
+        <Select
           id="res-exam"
           className="filter-select results-exam-select"
           value={examId ?? ""}
@@ -52,7 +53,7 @@ const ResultsPage = () => {
               {exam.title} — {exam.status}
             </option>
           ))}
-        </select>
+        </Select>
         {data?.published && <Badge tone="success"><BadgeCheck size={12} /> Published</Badge>}
         {data && !data.published && <Badge tone="info">Preview — not published</Badge>}
       </div>

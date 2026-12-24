@@ -1,4 +1,3 @@
-import "../academic.css";
 import { useMemo, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Briefcase, Plus, Pencil, Trash2, Search } from "lucide-react";

@@ -98,6 +98,8 @@ class PermissionSeeder extends Seeder
             ['code' => 'attendance.mark',            'name' => 'Mark attendance',           'module' => 'institution', 'description' => 'Record attendance for assigned class periods.'],
             ['code' => 'external_examiners.view', 'name' => 'View external examiners', 'module' => 'institution', 'description' => 'View examiner directory, assignments and claims.'],
             ['code' => 'external_examiners.manage', 'name' => 'Manage external examiners', 'module' => 'institution', 'description' => 'Manage examiner records, invitations, assignments and claims.'],
+            ['code' => 'external_people.manage', 'name' => 'Manage external people and portal invitations', 'module' => 'institution', 'description' => 'Manage invitation-only external examiner and visiting faculty identities.'],
+            ['code' => 'external_examiners.portal', 'name' => 'Use external examiner workspace', 'module' => 'institution', 'description' => 'Access only the signed-in external examiner’s own assignments and submissions.'],
             ['code' => 'examinations.view',          'name' => 'View examinations',         'module' => 'institution', 'description' => 'View examination schedules and results.'],
             ['code' => 'examinations.manage',        'name' => 'Manage examinations',       'module' => 'institution', 'description' => 'Create and edit examination schedules, components and hall duties.'],
             ['code' => 'examinations.record_marks',  'name' => 'Record examination marks',  'module' => 'institution', 'description' => 'Enter marks into examination components.'],
@@ -197,6 +199,7 @@ class PermissionSeeder extends Seeder
             'examinations.manage',
             'external_examiners.view',
             'external_examiners.manage',
+            'external_people.manage',
             'examinations.record_marks',
             'examinations.publish',
             'question_bank.view',
@@ -414,6 +417,7 @@ class PermissionSeeder extends Seeder
             'hr_officer' => $this->hrOfficerGrants(),
             'librarian' => $this->librarianGrants(),
             'parent_guardian' => $this->parentGuardianGrants(),
+            'external_examiner' => ['external_examiners.portal'],
         ];
 
         foreach ($grantMap as $roleCode => $grants) {

@@ -1,0 +1,45 @@
+/* External examiner screens share the same neutral surface, spacing and field rhythm as Attendance and Duty Roster. */
+.examiner-page{display:flex;flex-direction:column;gap:16px;min-width:0;padding:0}
+.examiner-page-header{display:flex;flex-direction:column;gap:5px;margin-bottom:2px}
+.examiner-page-header h1{margin:0;color:var(--text-primary);font-size:var(--font-size-2xl,1.65rem);font-weight:var(--font-weight-bold,700);letter-spacing:-.025em}
+.examiner-page-header p{margin:0;color:var(--text-secondary);font-size:var(--font-size-sm,.9rem);line-height:1.55}
+.examiner-panel{min-width:0;padding:16px;border:1px solid var(--border);border-radius:var(--radius-sm);background:var(--surface);box-shadow:var(--shadow-sm)}
+.examiner-section-heading{display:flex;flex-direction:column;gap:4px;margin-bottom:14px}
+.examiner-section-heading h2,.examiner-section-heading h3{margin:0;color:var(--text-primary);font-size:var(--font-size-lg,1.1rem);font-weight:var(--font-weight-semibold,600)}
+.examiner-section-heading p{margin:0;color:var(--text-secondary);font-size:var(--font-size-sm,.875rem);line-height:1.5}
+.examiner-muted{color:var(--text-secondary)}
+.examiner-table-wrap{width:100%;overflow-x:auto}
+.examiner-table{width:100%;border:1px solid var(--border);border-collapse:separate;border-spacing:0;border-radius:var(--radius-sm);background:var(--surface);color:var(--text-primary);font-size:var(--font-size-sm,.875rem);overflow:hidden}
+.examiner-table th{padding:11px 13px;border-bottom:1px solid var(--border-strong);background:var(--surface-secondary);color:var(--text-secondary);font-size:var(--font-size-xs,.75rem);font-weight:var(--font-weight-semibold,600);text-align:left;text-transform:uppercase;letter-spacing:.04em;white-space:nowrap}
+.examiner-table td{padding:12px 13px;border-bottom:1px solid var(--border);vertical-align:top}
+.examiner-table tbody tr:last-child td{border-bottom:0}
+.examiner-table tbody tr:hover{background:var(--surface-accent)}
+.examiner-table td small{display:block;margin-top:3px;color:var(--text-muted);font-size:var(--font-size-xs,.75rem)}
+.examiner-submission-details{margin-top:7px;font-size:var(--font-size-xs,.75rem)}
+.examiner-submission-details summary{color:var(--primary);cursor:pointer}
+.examiner-submission-details dl{display:grid;grid-template-columns:minmax(130px,1fr) 2fr;gap:5px 12px;margin:8px 0}
+.examiner-submission-details dl div{display:contents}
+.examiner-submission-details dt{text-transform:capitalize;color:var(--text-secondary)}
+.examiner-submission-details dd{margin:0;overflow-wrap:anywhere}
+.examiner-status{display:inline-flex;padding:4px 8px;border:1px solid var(--border);border-radius:var(--radius-sm);background:var(--surface-secondary);color:var(--text-secondary);font-size:var(--font-size-xs,.75rem);text-transform:capitalize;white-space:nowrap}
+.examiner-status-verified,.examiner-status-accepted,.examiner-status-completed{border-color:color-mix(in srgb,var(--success) 40%,var(--border));background:var(--success-bg);color:var(--success-strong)}
+.examiner-status-rejected,.examiner-status-declined,.examiner-status-cancelled{border-color:color-mix(in srgb,var(--danger) 40%,var(--border));background:var(--danger-bg);color:var(--danger-text)}
+.examiner-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.examiner-assignment{display:flex;flex-direction:column;gap:14px}
+.examiner-assignment-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding-bottom:12px;border-bottom:1px solid var(--border)}
+.examiner-assignment-heading h2{margin:0;color:var(--text-primary);font-size:var(--font-size-lg,1.1rem);font-weight:var(--font-weight-semibold,600)}
+.examiner-assignment-heading p{margin:5px 0 0;color:var(--text-secondary);font-size:var(--font-size-sm,.875rem)}
+.examiner-form-card{padding:14px;border:1px solid var(--border);border-radius:var(--radius-sm);background:var(--surface-secondary)}
+.examiner-field{display:flex;min-width:0;flex-direction:column;gap:6px}
+.examiner-field>label{color:var(--text-secondary);font-size:var(--font-size-xs,.75rem);font-weight:var(--font-weight-semibold,600);letter-spacing:.035em}
+.examiner-field>label span{color:var(--danger)}
+.examiner-form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px 16px;margin-top:14px}
+.examiner-field-wide{grid-column:1/-1}
+.examiner-field textarea{min-height:84px;resize:vertical}
+.examiner-checkbox{display:flex;align-items:center;gap:9px;min-height:40px;color:var(--text-primary);font-size:var(--font-size-sm,.875rem)}
+.examiner-checkbox input{width:16px;height:16px;accent-color:var(--primary)}
+.examiner-page nav{display:flex;flex-wrap:wrap;gap:8px}
+.examiner-page nav button,.examiner-page button{border-radius:var(--radius-sm)}
+.examiner-page main>section{min-width:0}
+@media(max-width:700px){.examiner-form-grid{grid-template-columns:minmax(0,1fr)}.examiner-field-wide{grid-column:auto}.examiner-panel{padding:12px}.examiner-assignment-heading{flex-direction:column}}
+@media print{.examiner-page{display:none}}

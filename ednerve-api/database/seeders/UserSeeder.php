@@ -6,18 +6,10 @@ use App\Models\User;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
-use Illuminate\Support\Str;
 use RuntimeException;
 
 class UserSeeder extends Seeder
 {
-    /**
-     * Resolved once per seeder run. Never hardcode demo passwords in source.
-     * Set DEMO_SEED_PASSWORD in .env for repeatable local dev, or leave unset to
-     * generate a strong random password that is printed once (new users only).
-     */
-    private ?string $resolvedSeedPassword = null;
-
     public function run(): void
     {
         $seedDemoUsers = filter_var(
@@ -360,26 +352,25 @@ class UserSeeder extends Seeder
             );
         }
 
-        $user = User::where('email', 'irshad_ahmad@hotmail.com')->first();
-        if ($user) {
-            if (
-                $user->account_type !== 'institution' ||
-                (int) $user->institution_id !== (int) $institution->id
-            ) {
-                throw new RuntimeException(
-                    'The existing irshad_ahmad@hotmail.com account is not a JSPM institution account; reconcile it manually.'
-                );
-            }
-        } else {
-            $user = User::create([
-                'account_type' => 'institution',
-                'institution_id' => $institution->id,
-                'name' => 'Irshad Ahmad',
-                'email' => 'irshad_ahmad@hotmail.com',
-                'password' => Hash::make($this->seedPassword()),
-                'status' => 'active',
-            ]);
+        $user = User::firstOrNew(['email' => 'irshadasami@gmail.com']);
+        if ($user->exists && (
+            $user->account_type !== 'institution' ||
+            (int) $user->institution_id !== (int) $institution->id
+        )) {
+            throw new RuntimeException(
+                'The existing irshadasami@gmail.com account is not a JSPM institution account; reconcile it manually.'
+            );
         }
+
+        // This is a designated seeded test identity. Keep its password aligned
+        // with the same configured value used by the other UserSeeder accounts.
+        $user->account_type = 'institution';
+        $user->institution_id = $institution->id;
+        $user->name = 'Irshad Ahmad';
+        $user->email = 'irshadasami@gmail.com';
+        $user->password = Hash::make(SeedPassword::resolve(fn (string $message) => $this->command?->warn($message)));
+        $user->status = 'active';
+        $user->save();
 
         $hasActiveStudentAssignment = DB::table('user_role_assignments')
             ->where('institution_id', $institution->id)
@@ -412,6 +403,52 @@ class UserSeeder extends Seeder
                 'updated_at' => now(),
             ]);
         }
+
+        // Preserve the pre-existing JSPM student identity used by installations
+        // that were seeded before the canonical test email was introduced. Do not
+        // rename it, change its email, or reset its password; simply ensure that
+        // its existing account retains the student role expected by the academic
+        // profile/enrolment seeders.
+        $legacyStudent = User::query()
+            ->where('email', 'irshad_ahmad@hotmail.com')
+            ->where('account_type', 'institution')
+            ->where('institution_id', $institution->id)
+            ->first();
+
+        if ($legacyStudent && (int) $legacyStudent->id !== (int) $user->id) {
+            $legacyAssignment = DB::table('user_role_assignments')
+                ->where('institution_id', $institution->id)
+                ->where('user_id', $legacyStudent->id)
+                ->where('role_id', $roleId)
+                ->where('academic_unit_id', $academicUnit->id)
+                ->first();
+
+            if ($legacyAssignment) {
+                DB::table('user_role_assignments')
+                    ->where('id', $legacyAssignment->id)
+                    ->update([
+                        'status' => 'active',
+                        'updated_at' => now(),
+                    ]);
+            } else {
+                DB::table('user_role_assignments')->insert([
+                    'institution_id' => $institution->id,
+                    'user_id' => $legacyStudent->id,
+                    'role_id' => $roleId,
+                    'academic_unit_id' => $academicUnit->id,
+                    'is_primary' => ! DB::table('user_role_assignments')
+                        ->where('institution_id', $institution->id)
+                        ->where('user_id', $legacyStudent->id)
+                        ->where('status', 'active')
+                        ->exists(),
+                    'status' => 'active',
+                    'starts_at' => null,
+                    'ends_at' => null,
+                    'created_at' => now(),
+                    'updated_at' => now(),
+                ]);
+            }
+        }
     }
 
     /**
@@ -431,41 +468,11 @@ class UserSeeder extends Seeder
         $user->status = 'active';
 
         // Reset password on every local demo seeding run.
-        $user->password = Hash::make($this->seedPassword());
+        $user->password = Hash::make(SeedPassword::resolve(fn (string $message) => $this->command?->warn($message)));
 
         $user->save();
 
         return $user;
     }
 
-    private function seedPassword(): string
-    {
-        if ($this->resolvedSeedPassword !== null) {
-            return $this->resolvedSeedPassword;
-        }
-
-        $configured = config('seeding.default_password');
-
-        if (is_string($configured) && $configured !== '') {
-            $this->resolvedSeedPassword = $configured;
-
-            return $this->resolvedSeedPassword;
-        }
-
-        $this->resolvedSeedPassword = Str::random(24);
-
-        $this->command?->warn(
-            'DEMO_SEED_PASSWORD is not configured; a random password was generated.'
-        );
-
-        $this->command?->warn(
-            'Generated password (save securely now): '.$this->resolvedSeedPassword
-        );
-
-        $this->command?->warn(
-            'Set DEMO_SEED_PASSWORD in .env for repeatable local seeding. Do not use shared seeding passwords for production accounts.'
-        );
-
-        return $this->resolvedSeedPassword;
-    }
 }

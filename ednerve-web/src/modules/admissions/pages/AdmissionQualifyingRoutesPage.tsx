@@ -1,3 +1,4 @@
+import { OolaAlert, OolaBadge, OolaFormField, OolaInput } from "../../../components";
 import { useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
@@ -10,15 +11,8 @@ import {
   type ProgrammeQualifyingRoute,
   type InstitutionSubjectOption,
 } from "../../../shared/services/admission-service";
-import "../admissions.css";
-import {
-  Alert,
-  Badge,
-  Button,
-  FormField,
-  Input,
-  Spinner,
-} from "../../../shared/ui";
+import { Button,
+  Spinner } from "../../../shared/ui";
 import { getApiErrorMessage } from "../../../shared/lib/api-error";
 
 export default function AdmissionQualifyingRoutesPage() {
@@ -185,13 +179,13 @@ export default function AdmissionQualifyingRoutesPage() {
   if (programmesQuery.isError || subjectsQuery.isError) {
     return (
       <div className="admissions-dashboard-state">
-        <Alert tone="error">
+        <OolaAlert role="alert" variant="error">
           Unable to load programmes or subjects.{" "}
           {getApiErrorMessage(
             programmesQuery.error ?? subjectsQuery.error,
             "Unable to load reference data.",
           )}
-        </Alert>
+        </OolaAlert>
         <Button variant="secondary" onClick={() => void programmesQuery.refetch()}>
           Retry
         </Button>
@@ -202,10 +196,10 @@ export default function AdmissionQualifyingRoutesPage() {
   if (programmes.length === 0) {
     return (
       <div className="admissions-dashboard-state">
-        <Alert tone="info">
+        <OolaAlert role="alert" variant="info">
           No programmes found. Create a programme first before configuring
           qualifying routes.
-        </Alert>
+        </OolaAlert>
       </div>
     );
   }
@@ -230,21 +224,23 @@ export default function AdmissionQualifyingRoutesPage() {
           </Button>
         </div>
         <div className="admissions-qualifying-routes-selector">
-          <label htmlFor="qualifying-routes-programme">Programme</label>
-          <select
-            id="qualifying-routes-programme"
-            value={String(selectedProgrammeId ?? "")}
-            onChange={(event) =>
-              changeProgramme(Number(event.target.value))
-            }
-          >
+          <div className="admissions-qualifying-routes-programme-control">
+            <label htmlFor="qualifying-routes-programme">Programme</label>
+            <select
+              id="qualifying-routes-programme"
+              value={String(selectedProgrammeId ?? "")}
+              onChange={(event) =>
+                changeProgramme(Number(event.target.value))
+              }
+            >
             <option value="">Select a programme</option>
             {programmes.map((programme) => (
               <option key={programme.id} value={programme.id}>
                 {programme.code} · {programme.name}
               </option>
             ))}
-          </select>
+            </select>
+          </div>
         </div>
         <div className="admissions-qualifying-routes-empty">
           <p>Select a programme to begin configuring qualifying routes.</p>
@@ -265,9 +261,9 @@ export default function AdmissionQualifyingRoutesPage() {
   if (routesQuery.isError) {
     return (
       <div className="admissions-dashboard-state">
-        <Alert tone="error">
+        <OolaAlert role="alert" variant="error">
           Unable to load qualifying routes for {selectedProgramme?.name}.
-        </Alert>
+        </OolaAlert>
         <Button variant="secondary" onClick={() => void routesQuery.refetch()}>
           Retry
         </Button>
@@ -294,21 +290,23 @@ export default function AdmissionQualifyingRoutesPage() {
           </p>
         </div>
         <div className="admissions-qualifying-routes-toolbar-actions">
-          <select
-            id="qualifying-routes-programme"
-            aria-label="Programme"
-            value={String(selectedProgrammeId ?? "")}
-            onChange={(event) =>
-              changeProgramme(Number(event.target.value))
-            }
-          >
+          <div className="admissions-qualifying-routes-programme-control">
+            <label htmlFor="qualifying-routes-programme">Programme</label>
+            <select
+              id="qualifying-routes-programme"
+              value={String(selectedProgrammeId ?? "")}
+              onChange={(event) =>
+                changeProgramme(Number(event.target.value))
+              }
+            >
             <option value="">Select a programme</option>
             {programmes.map((programme) => (
               <option key={programme.id} value={programme.id}>
                 {programme.code} · {programme.name}
               </option>
             ))}
-          </select>
+            </select>
+          </div>
           <Button
             variant="secondary"
             onClick={() => void routesQuery.refetch()}
@@ -336,19 +334,19 @@ export default function AdmissionQualifyingRoutesPage() {
       </div>
 
       <div className="admissions-qualifying-routes-summary">
-        <Badge tone={routeCount ? "success" : "warning"}>
+        <OolaBadge variant={routeCount ? "success" : "warning"}>
           {routeCount} route{routeCount !== 1 ? "s" : ""}
-        </Badge>
-        <Badge tone={activeCount === routeCount && routeCount > 0 ? "success" : "warning"}>
+        </OolaBadge>
+        <OolaBadge variant={activeCount === routeCount && routeCount > 0 ? "success" : "warning"}>
           {activeCount} active
-        </Badge>
+        </OolaBadge>
       </div>
 
       {subjects.length === 0 ? (
-        <Alert tone="warning">
+        <OolaAlert role="alert" variant="warning">
           No active subjects found. Add Physics, Chemistry, Mathematics and
           other qualifying subjects to the institution Subject Master first.
-        </Alert>
+        </OolaAlert>
       ) : null}
 
       {routes.map((route, routeIndex) => (
@@ -359,9 +357,9 @@ export default function AdmissionQualifyingRoutesPage() {
           <div className="admissions-qualifying-routes-card-header">
             <div className="admissions-qualifying-routes-card-heading">
               <h4>Route {routeIndex + 1}</h4>
-              <Badge
-                tone={route.is_active ? "success" : "neutral"}
-              >{route.is_active ? "Active" : "Inactive"}</Badge>
+              <OolaBadge
+                variant={route.is_active ? "success" : "neutral"}
+              >{route.is_active ? "Active" : "Inactive"}</OolaBadge>
             </div>
             <Button
               size="sm"
@@ -372,17 +370,17 @@ export default function AdmissionQualifyingRoutesPage() {
             </Button>
           </div>
           <div className="admissions-qualifying-routes-form">
-            <FormField label="Route code" htmlFor={`qroute-code-${routeIndex}`}>
-              <Input
+            <OolaFormField label="Route code" htmlFor={`qroute-code-${routeIndex}`}>
+              <OolaInput
                 id={`qroute-code-${routeIndex}`}
                 value={route.route_code}
                 onChange={(e) =>
                   updateRoute(routeIndex, { route_code: e.target.value })
                 }
               />
-            </FormField>
-            <FormField label="Route name" htmlFor={`qroute-name-${routeIndex}`}>
-              <Input
+            </OolaFormField>
+            <OolaFormField label="Route name" htmlFor={`qroute-name-${routeIndex}`}>
+              <OolaInput
                 id={`qroute-name-${routeIndex}`}
                 value={route.route_name}
                 onChange={(e) =>
@@ -390,8 +388,8 @@ export default function AdmissionQualifyingRoutesPage() {
                 }
                 placeholder="e.g. Higher Secondary - Science (PCM)"
               />
-            </FormField>
-            <FormField label="Qualification level" htmlFor={`qroute-level-${routeIndex}`}>
+            </OolaFormField>
+            <OolaFormField label="Qualification level" htmlFor={`qroute-level-${routeIndex}`}>
               <select
                 id={`qroute-level-${routeIndex}`}
                 value={route.qualification_level}
@@ -410,8 +408,8 @@ export default function AdmissionQualifyingRoutesPage() {
                 <option value="postgraduate">Postgraduate</option>
                 <option value="other">Other</option>
               </select>
-            </FormField>
-            <FormField label="Admission route type" htmlFor={`qroute-entry-type-${routeIndex}`}>
+            </OolaFormField>
+            <OolaFormField label="Admission route type" htmlFor={`qroute-entry-type-${routeIndex}`}>
               <select
                 id={`qroute-entry-type-${routeIndex}`}
                 value={route.entry_type}
@@ -424,9 +422,9 @@ export default function AdmissionQualifyingRoutesPage() {
                 <option value="regular">Regular entry</option>
                 <option value="lateral_entry">Lateral entry</option>
               </select>
-            </FormField>
-            <FormField label="Stream / discipline (optional)" htmlFor={`qroute-stream-${routeIndex}`}>
-              <Input
+            </OolaFormField>
+            <OolaFormField label="Stream / discipline (optional)" htmlFor={`qroute-stream-${routeIndex}`}>
+              <OolaInput
                 id={`qroute-stream-${routeIndex}`}
                 value={route.stream_or_discipline ?? ""}
                 onChange={(e) =>
@@ -436,9 +434,9 @@ export default function AdmissionQualifyingRoutesPage() {
                 }
                 placeholder="e.g. Science, Engineering, Mechanical Engineering"
               />
-            </FormField>
-            <FormField label="Minimum aggregate percentage (optional)" htmlFor={`qroute-min-${routeIndex}`}>
-              <Input
+            </OolaFormField>
+            <OolaFormField label="Minimum aggregate percentage (optional)" htmlFor={`qroute-min-${routeIndex}`}>
+              <OolaInput
                 id={`qroute-min-${routeIndex}`}
                 type="number"
                 min="0"
@@ -452,7 +450,7 @@ export default function AdmissionQualifyingRoutesPage() {
                   })
                 }
               />
-            </FormField>
+            </OolaFormField>
             <label className="admissions-qualifying-routes-checkbox">
               <input
                 type="checkbox"
@@ -482,7 +480,7 @@ export default function AdmissionQualifyingRoutesPage() {
                 className="admissions-qualifying-routes-subject-row"
                 key={`${routeIndex}-${subjectIndex}`}
               >
-                <FormField label="Subject Master" htmlFor={`qroute-${routeIndex}-subject-${subjectIndex}`}>
+                <OolaFormField label="Subject Master" htmlFor={`qroute-${routeIndex}-subject-${subjectIndex}`}>
                   <select
                     id={`qroute-${routeIndex}-subject-${subjectIndex}`}
                     value={subject.subject_id || ""}
@@ -504,8 +502,8 @@ export default function AdmissionQualifyingRoutesPage() {
                       </option>
                     ))}
                   </select>
-                </FormField>
-                <FormField label="Requirement" htmlFor={`qroute-${routeIndex}-requirement-${subjectIndex}`}>
+                </OolaFormField>
+                <OolaFormField label="Requirement" htmlFor={`qroute-${routeIndex}-requirement-${subjectIndex}`}>
                   <select
                     id={`qroute-${routeIndex}-requirement-${subjectIndex}`}
                     value={subject.requirement_type}
@@ -518,9 +516,9 @@ export default function AdmissionQualifyingRoutesPage() {
                     <option value="required">Required</option>
                     <option value="optional">Optional</option>
                   </select>
-                </FormField>
-                <FormField label="Minimum subject percentage (optional)" htmlFor={`qroute-${routeIndex}-subject-min-${subjectIndex}`}>
-                  <Input
+                </OolaFormField>
+                <OolaFormField label="Minimum subject percentage (optional)" htmlFor={`qroute-${routeIndex}-subject-min-${subjectIndex}`}>
+                  <OolaInput
                     id={`qroute-${routeIndex}-subject-min-${subjectIndex}`}
                     type="number"
                     min="0"
@@ -536,7 +534,7 @@ export default function AdmissionQualifyingRoutesPage() {
                       })
                     }
                   />
-                </FormField>
+                </OolaFormField>
                 <Button
                   size="sm"
                   variant="ghost"

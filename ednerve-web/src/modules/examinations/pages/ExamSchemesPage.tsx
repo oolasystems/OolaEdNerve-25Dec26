@@ -1,4 +1,3 @@
-import "../examinations.css";
 import { useMemo, useState } from "react";
 import { Layers3, Plus, Trash2, X } from "lucide-react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
@@ -21,6 +20,7 @@ import {
   Modal,
   Spinner,
   Alert,
+  Select,
 } from "../../../shared/ui";
 
 
@@ -185,14 +185,14 @@ const ExamSchemesPage = () => {
             <tbody>
               {schemes.map((s) => (
                 <tr key={s.id}>
-                  <td className="exam-data-table-cell"><button type="button" className="institution-link" onClick={() => openEdit(s)}><span className="institution-mono">{s.code}</span></button></td>
+                  <td className="exam-data-table-cell"><Button type="button" className="institution-link" onClick={() => openEdit(s)} variant="ghost"><span className="institution-mono">{s.code}</span></Button></td>
                   <td className="exam-data-table-cell">{s.name}</td>
                   <td className="exam-data-table-cell">{s.scope}</td>
                   <td className="exam-data-table-cell">{scopeNames.get(s.scope === "subject" ? s.subject_id ?? 0 : s.programme_id ?? 0) ?? "—"}</td>
                   <td className="exam-data-table-cell">{s.components.length}</td>
                   <td className="exam-data-table-cell"><Badge tone={s.status === "active" ? "success" : "warning"}>{s.status}</Badge></td>
                   <td className="exam-data-table-cell">
-                    {canManage && <button type="button" className="timetable-icon-btn" title="Delete" onClick={() => remove(s)}><Trash2 size={15} /></button>}
+                    {canManage && <Button type="button" className="timetable-icon-btn" title="Delete" onClick={() => remove(s)} variant="ghost"><Trash2 size={15} /></Button>}
                   </td>
                 </tr>
               ))}
@@ -207,25 +207,25 @@ const ExamSchemesPage = () => {
         <FormField label="Code" htmlFor="scheme-code" required><Input id="scheme-code" value={form.code} onChange={(e) => setForm({ ...form, code: e.target.value.toUpperCase() })} disabled={editing !== null} placeholder="BTCSE-INT" maxLength={30} /></FormField>
         <FormField label="Name" htmlFor="scheme-name" required><Input id="scheme-name" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} placeholder="BTCSE internal assessment" /></FormField>
         <FormField label="Scope" htmlFor="scheme-scope">
-          <select id="scheme-scope" className="filter-select" value={form.scope} onChange={(e) => setForm({ ...form, scope: e.target.value as AssessmentScheme["scope"] })}>
+          <Select id="scheme-scope" className="filter-select" value={form.scope} onChange={(e) => setForm({ ...form, scope: e.target.value as AssessmentScheme["scope"] })}>
             <option value="programme">Programme (default for all subjects)</option>
             <option value="subject">Subject (this subject only)</option>
-          </select>
+          </Select>
         </FormField>
         {form.scope === "programme" && (
           <FormField label="Programme" htmlFor="scheme-prog" required>
-            <select id="scheme-prog" className="filter-select" value={form.programme_id} onChange={(e) => setForm({ ...form, programme_id: e.target.value })}>
+            <Select id="scheme-prog" className="filter-select" value={form.programme_id} onChange={(e) => setForm({ ...form, programme_id: e.target.value })}>
               <option value="">Select…</option>
               {programmes.map((p) => <option key={p.id} value={p.id}>{p.code} — {p.name}</option>)}
-            </select>
+            </Select>
           </FormField>
         )}
         {form.scope === "subject" && (
           <FormField label="Subject" htmlFor="scheme-sub" required>
-            <select id="scheme-sub" className="filter-select" value={form.subject_id} onChange={(e) => setForm({ ...form, subject_id: e.target.value })}>
+            <Select id="scheme-sub" className="filter-select" value={form.subject_id} onChange={(e) => setForm({ ...form, subject_id: e.target.value })}>
               <option value="">Select…</option>
               {subjects.map((s) => <option key={s.id} value={s.id}>{s.code} — {s.name}</option>)}
-            </select>
+            </Select>
           </FormField>
         )}
         <FormField label="Description" htmlFor="scheme-desc"><Input id="scheme-desc" value={form.description} onChange={(e) => setForm({ ...form, description: e.target.value })} placeholder="Optional" /></FormField>
@@ -245,18 +245,18 @@ const ExamSchemesPage = () => {
               <tr key={i}>
                 <td className="exam-data-table-cell"><Input className="exam-schemes-compact-input" value={c.name} onChange={(e) => setComponent(i, { name: e.target.value })} placeholder="Sessional 1" /></td>
                 <td className="exam-data-table-cell">
-                  <select className="filter-select exam-schemes-kind-select" value={c.kind} onChange={(e) => setComponent(i, { kind: e.target.value as SchemeComponent["kind"] })}>
+                  <Select className="filter-select exam-schemes-kind-select" value={c.kind} onChange={(e) => setComponent(i, { kind: e.target.value as SchemeComponent["kind"] })}>
                     <option value="continuous">Continuous</option>
                     <option value="external">External</option>
                     <option value="practical">Practical</option>
                     <option value="viva">Viva</option>
                     <option value="project">Project</option>
-                  </select>
+                  </Select>
                 </td>
                 <td className="exam-data-table-cell"><Input className="exam-schemes-compact-input" type="number" min={1} value={c.max_marks} onChange={(e) => setComponent(i, { max_marks: e.target.value })} /></td>
                 <td className="exam-data-table-cell"><Input className="exam-schemes-compact-input" type="number" min={0} max={100} value={c.weightage ?? ""} onChange={(e) => setComponent(i, { weightage: e.target.value === "" ? null : Number(e.target.value) })} /></td>
                 <td className="exam-data-table-cell"><input type="checkbox" checked={c.is_external} onChange={(e) => setComponent(i, { is_external: e.target.checked })} aria-label="external" /></td>
-                <td className="exam-data-table-cell"><button type="button" className="timetable-icon-btn" onClick={() => removeComponent(i)} aria-label="Remove"><X size={15} /></button></td>
+                <td className="exam-data-table-cell"><Button type="button" className="timetable-icon-btn" onClick={() => removeComponent(i)} aria-label="Remove" variant="ghost"><X size={15} /></Button></td>
               </tr>
             ))}
           </tbody>

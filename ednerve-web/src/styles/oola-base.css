@@ -1,0 +1,11 @@
+/* Oola component base rules */
+.oola-card,.oola-alert,.oola-modal,.oola-data-table-wrap,.oola-tabs{box-sizing:border-box}
+.oola-card *,.oola-alert *,.oola-modal *,.oola-data-table-wrap *,.oola-tabs *{box-sizing:border-box}
+.oola-sr-only{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
+
+
+/* P13 accessibility primitives */
+.oola-visually-hidden:not(:focus):not(:active){position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
+.oola-live-region{min-width:0}
+.oola-skip-link{position:fixed;z-index:3000;top:8px;left:8px;transform:translateY(calc(-100% - 16px));padding:9px 13px;border:2px solid var(--primary);border-radius:var(--radius-sm);background:var(--surface);color:var(--text-primary);font-weight:var(--font-weight-semibold);text-decoration:none;box-shadow:0 4px 16px rgba(0,0,0,.16)}
+.oola-skip-link:focus{transform:translateY(0);outline:3px solid var(--primary);outline-offset:2px}

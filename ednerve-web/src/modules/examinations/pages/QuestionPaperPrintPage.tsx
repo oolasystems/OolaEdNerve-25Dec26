@@ -1,4 +1,3 @@
-import "../examinations.css";
 import { useParams, useSearchParams, Link } from "react-router-dom";
 import { Printer, ArrowLeft, Eye, EyeOff } from "lucide-react";
 import { useQuery } from "@tanstack/react-query";

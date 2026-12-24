@@ -26,6 +26,8 @@ class RoleSeeder extends Seeder
             ['code' => 'student', 'name' => 'Student', 'description' => 'Student portal and academic activities.'],
             ['code' => 'applicant', 'name' => 'Applicant', 'description' => 'Prospective student applying for admission.'],
             ['code' => 'parent_guardian', 'name' => 'Parent / Guardian', 'description' => 'Parent or guardian access.'],
+            ['code' => 'external_examiner', 'name' => 'External Examiner', 'description' => 'Invitation-only access to the examiner’s own examination assignments and submissions.'],
+            ['code' => 'visiting_faculty', 'name' => 'External & Visiting Faculty', 'description' => 'Invitation-only access to the faculty member’s own teaching engagements and submissions.'],
         ];
 
         foreach ($roles as $role) {

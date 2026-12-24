@@ -1,4 +1,4 @@
-import "../academic.css";
+import { OolaButton } from "../../../components";
 import {
   BookOpen, CheckCircle2, FileText, ListPlus, Search, SendHorizonal, Trash2, UploadCloud, Eye,
 } from "lucide-react";
@@ -96,22 +96,22 @@ const SyllabiPage = () => {
       key: "actions", header: "",
       render: (syllabus) => (
         <span className="institution-row-actions">
-          <button type="button" className="institution-icon-button" title="View syllabus" onClick={() => navigate(`/institution/academic/syllabi/${syllabus.id}`)}><Eye size={16} /></button>
+          <OolaButton type="button" className="institution-icon-button" title="View syllabus" onClick={() => navigate(`/institution/academic/syllabi/${syllabus.id}`)}><Eye size={16} /></OolaButton>
           {canManage && syllabus.status === "draft" && (
             <>
-              <button type="button" className="institution-icon-button" title="Edit draft" onClick={() => navigate(`/institution/academic/syllabi/${syllabus.id}/edit`)}><FileText size={16} /></button>
-              <button type="button" className="institution-icon-button" title="Submit for review" onClick={() => actionMutation.mutate({ action: "submit", id: syllabus.id })}><SendHorizonal size={16} /></button>
+              <OolaButton type="button" className="institution-icon-button" title="Edit draft" onClick={() => navigate(`/institution/academic/syllabi/${syllabus.id}/edit`)}><FileText size={16} /></OolaButton>
+              <OolaButton type="button" className="institution-icon-button" title="Submit for review" onClick={() => actionMutation.mutate({ action: "submit", id: syllabus.id })}><SendHorizonal size={16} /></OolaButton>
             </>
           )}
           {canManage && syllabus.status === "in_review" && (
             <>
-              <button type="button" className="institution-icon-button" title="Approve (separation of duties applies)" onClick={() => actionMutation.mutate({ action: "approve", id: syllabus.id })}><CheckCircle2 size={16} /></button>
-              <button type="button" className="institution-icon-button" title="Request changes" onClick={() => actionMutation.mutate({ action: "request-changes", id: syllabus.id })}><FileText size={16} /></button>
+              <OolaButton type="button" className="institution-icon-button" title="Approve (separation of duties applies)" onClick={() => actionMutation.mutate({ action: "approve", id: syllabus.id })}><CheckCircle2 size={16} /></OolaButton>
+              <OolaButton type="button" className="institution-icon-button" title="Request changes" onClick={() => actionMutation.mutate({ action: "request-changes", id: syllabus.id })}><FileText size={16} /></OolaButton>
             </>
           )}
-          {canManage && syllabus.status === "approved" && <button type="button" className="institution-icon-button" title="Publish syllabus" onClick={() => actionMutation.mutate({ action: "publish", id: syllabus.id })}><UploadCloud size={16} /></button>}
-          {canManage && (syllabus.status === "published" || syllabus.status === "archived") && <button type="button" className="institution-icon-button" title="Clone as new draft" onClick={() => actionMutation.mutate({ action: "clone", id: syllabus.id })}><ListPlus size={16} /></button>}
-          {canManage && (syllabus.status === "draft" || syllabus.status === "in_review") && <button type="button" className="institution-icon-button danger" title="Archive" onClick={() => actionMutation.mutate({ action: "archive", id: syllabus.id })}><Trash2 size={16} /></button>}
+          {canManage && syllabus.status === "approved" && <OolaButton type="button" className="institution-icon-button" title="Publish syllabus" onClick={() => actionMutation.mutate({ action: "publish", id: syllabus.id })}><UploadCloud size={16} /></OolaButton>}
+          {canManage && (syllabus.status === "published" || syllabus.status === "archived") && <OolaButton type="button" className="institution-icon-button" title="Clone as new draft" onClick={() => actionMutation.mutate({ action: "clone", id: syllabus.id })}><ListPlus size={16} /></OolaButton>}
+          {canManage && (syllabus.status === "draft" || syllabus.status === "in_review") && <OolaButton type="button" className="institution-icon-button danger" title="Archive" onClick={() => actionMutation.mutate({ action: "archive", id: syllabus.id })}><Trash2 size={16} /></OolaButton>}
         </span>
       ),
     },
@@ -134,7 +134,7 @@ const SyllabiPage = () => {
           {(Object.keys(STATUS_LABEL) as SyllabusStatus[]).map((status) => <option key={status} value={status}>{STATUS_LABEL[status]}</option>)}
         </FilterSelect>
       </div>
-      {syllabiQuery.isError && <Alert tone="error">Unable to load syllabi. <button type="button" onClick={() => void syllabiQuery.refetch()}>Retry</button></Alert>}
+      {syllabiQuery.isError && <Alert tone="error">Unable to load syllabi. <OolaButton type="button" onClick={() => void syllabiQuery.refetch()}>Retry</OolaButton></Alert>}
       <DataTable<Syllabus> columns={columns} rows={filteredSyllabi} rowKey={(syllabus) => syllabus.id}
         loading={syllabiQuery.isLoading} error={syllabiQuery.isError ? "Syllabi could not be loaded." : null}
         emptyMessage="No syllabi yet. Create the first syllabus for a subject." />

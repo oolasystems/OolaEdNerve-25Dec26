@@ -1,4 +1,3 @@
-import "../examinations.css";
 import { useEffect, useState } from "react";
 import { Award, Plus, Printer, Ban } from "lucide-react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
@@ -18,6 +17,7 @@ import {
   FormField,
   Input,
   Spinner,
+  Select,
 } from "../../../shared/ui";
 
 const STATUS_TONE: Record<string, "success" | "warning" | "danger"> = {
@@ -105,7 +105,7 @@ const CredentialsPage = () => {
     <>
       <div className="institution-directory-toolbar exam-credentials-toolbar">
         <label className="institution-mono exam-credentials-filter-label" htmlFor="cred-exam">Exam</label>
-        <select
+        <Select
           id="cred-exam"
           className="filter-select exam-credentials-exam-select"
           value={examId}
@@ -116,7 +116,7 @@ const CredentialsPage = () => {
           {publishedExams.map((exam) => (
             <option key={exam.id} value={exam.id}>{exam.title}</option>
           ))}
-        </select>
+        </Select>
         {canManage && (
           <Button onClick={issue} disabled={issuing || examId === ""}>
             <Plus size={16} /> {issuing ? "Issuing..." : "Issue credentials"}
@@ -158,13 +158,13 @@ const CredentialsPage = () => {
                   <td className="exam-credentials-table-cell">{String(credential.issued_at).slice(0, 10)}</td>
                   <td className="exam-credentials-table-cell"><Badge tone={STATUS_TONE[credential.status] ?? "info"}>{credential.status}</Badge></td>
                   <td className="exam-credentials-table-cell">
-                    <button type="button" className="timetable-icon-btn" onClick={() => printCredential(credential)} aria-label="Show QR / print">
+                    <Button type="button" className="timetable-icon-btn" onClick={() => printCredential(credential)} aria-label="Show QR / print" variant="ghost">
                       <Printer size={15} />
-                    </button>
+                    </Button>
                     {credential.status === "issued" && canManage && (
-                      <button type="button" className="timetable-icon-btn" onClick={() => setRevokeTarget(credential)} aria-label="Revoke">
+                      <Button type="button" className="timetable-icon-btn" onClick={() => setRevokeTarget(credential)} aria-label="Revoke" variant="ghost">
                         <Ban size={15} />
-                      </button>
+                      </Button>
                     )}
                   </td>
                 </tr>

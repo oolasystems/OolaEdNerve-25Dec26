@@ -29,10 +29,13 @@ class ExternalExaminerRolePermissionsTest extends TestCase
             $this->assertNotNull($roleId, "Expected role [{$roleCode}] to exist.");
 
             foreach (['external_examiners.view', 'external_examiners.manage'] as $permissionCode) {
-                $this->assertDatabaseHas('role_permission', [
-                    'role_id' => $roleId,
-                    'permission_id' => $permissionIds[$permissionCode],
-                ], "Role [{$roleCode}] should receive [{$permissionCode}].");
+                $this->assertTrue(
+                    DB::table('role_permission')
+                        ->where('role_id', $roleId)
+                        ->where('permission_id', $permissionIds[$permissionCode])
+                        ->exists(),
+                    "Role [{$roleCode}] should receive [{$permissionCode}]."
+                );
             }
         }
     }

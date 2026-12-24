@@ -8,8 +8,6 @@ import {
   Activity,
 } from "lucide-react";
 import { useQuery } from "@tanstack/react-query";
-import "./dashboard.css";
-
 import { dashboardService } from "../../shared/services/platform-dashboard-service";
 
 import { Alert, Spinner, StatCard } from "../../shared/ui";

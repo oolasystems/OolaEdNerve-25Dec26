@@ -1,4 +1,3 @@
-import "../examinations.css";
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
@@ -33,6 +32,7 @@ import {
   Input,
   Modal,
   Spinner,
+  Select,
 } from "../../../shared/ui";
 
 const STATUS_TONE: Record<PaperStatus, "info" | "warning" | "success" | "danger"> = {
@@ -244,16 +244,16 @@ const QuestionPapersPage = () => {
       {/* ============ Papers list ============ */}
       <div>
         <div className="institution-directory-toolbar exam-papers-toolbar">
-          <select className="filter-select" value={subjectId} onChange={(e) => setSubjectId(e.target.value === "" ? "" : Number(e.target.value))} aria-label="Filter by subject">
+          <Select className="filter-select" value={subjectId} onChange={(e) => setSubjectId(e.target.value === "" ? "" : Number(e.target.value))} aria-label="Filter by subject">
             <option value="">All subjects</option>
             {subjects.map((s) => (
               <option key={s.id} value={s.id}>{s.code} — {s.name}</option>
             ))}
-          </select>
-          <select className="filter-select" value={statusFilter} onChange={(e) => setStatusFilter(e.target.value as "" | PaperStatus)} aria-label="Filter by status">
+          </Select>
+          <Select className="filter-select" value={statusFilter} onChange={(e) => setStatusFilter(e.target.value as "" | PaperStatus)} aria-label="Filter by status">
             <option value="">All statuses</option>
             {(["draft", "prepared", "checked", "approved", "ratified", "final", "retired"] as PaperStatus[]).map((s) => <option key={s} value={s}>{s}</option>)}
-          </select>
+          </Select>
           <Button onClick={() => setGenOpen(true)}>
             <Wand2 size={16} /> Generate paper
           </Button>
@@ -262,7 +262,7 @@ const QuestionPapersPage = () => {
         {papersQuery.isError && (
           <Alert tone="error">
             Unable to load papers right now.
-            <button type="button" onClick={() => void papersQuery.refetch()}>Retry</button>
+            <Button type="button" onClick={() => void papersQuery.refetch()}>Retry</Button>
           </Alert>
         )}
         <div className="institution-admin-panel">
@@ -296,12 +296,12 @@ const QuestionPapersPage = () => {
                     <td className="exam-papers-table-cell"><Badge tone={STATUS_TONE[p.status]}>{p.status}</Badge>{p.is_confidential && <Badge tone="danger" title="Confidential">Confidential</Badge>}</td>
                     <td className="exam-papers-table-cell"><span className="institution-mono exam-papers-source">{p.source}</span></td>
                     <td className="exam-papers-table-cell">
-                      <button type="button" className="timetable-icon-btn" onClick={() => setSelectedId(p.id)} aria-label="Open">
+                      <Button type="button" className="timetable-icon-btn" onClick={() => setSelectedId(p.id)} aria-label="Open" variant="ghost">
                         <Eye size={13} />
-                      </button>
-                      <button type="button" className="timetable-icon-btn" onClick={() => void deletePaper(p.id)} aria-label="Delete draft paper" disabled={p.status !== "draft"}>
+                      </Button>
+                      <Button type="button" className="timetable-icon-btn" onClick={() => void deletePaper(p.id)} aria-label="Delete draft paper" disabled={p.status !== "draft"} variant="ghost">
                         <Trash2 size={13} />
-                      </button>
+                      </Button>
                     </td>
                   </tr>
                 ))}
@@ -416,9 +416,9 @@ const QuestionPapersPage = () => {
                         <td className="exam-papers-table-cell exam-papers-marks-cell">{item.marks}m</td>
                         {paper.status === "draft" && (
                           <td className="exam-papers-table-cell">
-                            <button type="button" className="timetable-icon-btn" onClick={() => removeItem(item.id)} aria-label="Remove question">
+                            <Button type="button" className="timetable-icon-btn" onClick={() => removeItem(item.id)} aria-label="Remove question" variant="ghost">
                               <Trash2 size={13} />
-                            </button>
+                            </Button>
                           </td>
                         )}
                       </tr>
@@ -432,7 +432,7 @@ const QuestionPapersPage = () => {
                 {/* Add question picker */}
                 {paper.status === "draft" && (
                   <div className="exam-papers-add-question">
-                    <select className="filter-select" defaultValue=""
+                    <Select className="filter-select" defaultValue=""
                       onChange={(e) => { if (e.target.value) { addItemToSection(section.id, Number(e.target.value)); e.target.value = ""; } }}
                       aria-label={`Add question to ${section.title}`}>
                       <option value="">+ Add question to {section.title}...</option>
@@ -443,7 +443,7 @@ const QuestionPapersPage = () => {
                             [{q.difficulty}] {q.unit ?? "general"} — {q.question_text.slice(0, 72)} ({Number(q.marks)}m)
                           </option>
                         ))}
-                    </select>
+                    </Select>
                   </div>
                 )}
               </div>
@@ -475,13 +475,13 @@ const QuestionPapersPage = () => {
         {genError && <div className="institution-form-alert" role="alert">{genError}</div>}
 
         <FormField label="Subject" htmlFor="gen-subject" required>
-          <select id="gen-subject" className="filter-select" value={gen.subject_id}
+          <Select id="gen-subject" className="filter-select" value={gen.subject_id}
             onChange={(e) => setGen((c) => ({ ...c, subject_id: e.target.value }))}>
             <option value="">Select subject...</option>
             {subjects.map((s) => (
               <option key={s.id} value={s.id}>{s.code} — {s.name}</option>
             ))}
-          </select>
+          </Select>
         </FormField>
 
         <div className="institution-form-grid">
@@ -513,21 +513,21 @@ const QuestionPapersPage = () => {
                   onChange={(e) => setGen((c) => ({ ...c, sections: c.sections.map((s, i) => i === index ? { ...s, marks: Number(e.target.value) } : s) }))} />
               </FormField>
               <FormField label="Difficulty" htmlFor={`sec-diff-${index}`}>
-                <select id={`sec-diff-${index}`} className="filter-select" value={section.difficulty}
+                <Select id={`sec-diff-${index}`} className="filter-select" value={section.difficulty}
                   onChange={(e) => setGen((c) => ({ ...c, sections: c.sections.map((s, i) => i === index ? { ...s, difficulty: e.target.value as "" | QuestionDifficulty } : s) }))}>
                   <option value="">Any</option>
                   {["easy", "medium", "hard"].map((d) => <option key={d} value={d}>{d}</option>)}
-                </select>
+                </Select>
               </FormField>
-              <button
+              <Button
                 type="button"
                 className="timetable-icon-btn"
                 aria-label="Remove section"
                 disabled={gen.sections.length <= 1}
                 onClick={() => setGen((c) => ({ ...c, sections: c.sections.filter((_, i) => i !== index) }))}
-              >
+               variant="ghost">
                 <Trash2 size={14} />
-              </button>
+              </Button>
             </div>
           ))}
           <Button variant="secondary" onClick={() => setGen((c) => ({ ...c, sections: [...c.sections, { title: `Section ${String.fromCharCode(65 + c.sections.length)}`, count: 2, marks: 10, difficulty: "" }] }))}>

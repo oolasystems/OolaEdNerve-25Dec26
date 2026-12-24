@@ -1,4 +1,4 @@
-import "../attendance.css";
+import { OolaButton } from "../../../components";
 import { useMemo, useState } from "react";
 import { CalendarDays, CheckCheck, ClipboardCheck, Save } from "lucide-react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
@@ -449,7 +449,7 @@ const AttendanceMarkPage = () => {
                             {(
                               ["present", "late", "absent"] as AttendanceStatus[]
                             ).map((value) => (
-                              <button
+                              <OolaButton
                                 key={value}
                                 type="button"
                                 className={`attendance-segment-btn attendance-segment-${value}${
@@ -474,7 +474,7 @@ const AttendanceMarkPage = () => {
                                 <span className="attendance-segment-label">
                                   {STATUS_META[value].label}
                                 </span>
-                              </button>
+                              </OolaButton>
                             ))}
                           </div>
                         </td>

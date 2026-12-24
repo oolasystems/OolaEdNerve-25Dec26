@@ -1,3 +1,4 @@
+import { OolaAlert, OolaBadge, OolaFormField, OolaInput } from "../../../components";
 import { useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Plus, Save, Send, Copy, Trash2 } from "lucide-react";
@@ -10,16 +11,9 @@ import type {
   AdmissionFormLevel,
   AdmissionFormVersion,
 } from "../../../shared/services/admission-service";
-import "../admissions.css";
-import {
-  Alert,
-  Badge,
-  Button,
+import { Button,
   Card,
-  FormField,
-  Input,
-  Select,
-} from "../../../shared/ui";
+  Select } from "../../../shared/ui";
 import { academicService } from "../../../shared/services/academic-service";
 
 type Field = AdmissionFormField;
@@ -212,7 +206,7 @@ export default function AdmissionFormBuilderPage() {
           <div className="admissions-form-builder-list-head">
             <h2>Form templates</h2>
             <div>
-              <Badge>{templates.length}</Badge>{" "}
+              <OolaBadge>{templates.length}</OolaBadge>{" "}
               <Button
                 size="sm"
                 variant="secondary"
@@ -238,7 +232,7 @@ export default function AdmissionFormBuilderPage() {
                   {t.intake_name ?? t.programme_level ?? t.status}
                 </small>
               </span>
-              <Badge>{t.status}</Badge>
+              <OolaBadge>{t.status}</OolaBadge>
             </button>
           ))}
           {templates.length === 0 && <p>No form templates yet.</p>}
@@ -248,16 +242,16 @@ export default function AdmissionFormBuilderPage() {
             <Card>
               <h2>Create admission form</h2>
               <div className="admissions-form-builder-grid">
-                <FormField label="Template name" htmlFor="form-name">
-                  <Input
+                <OolaFormField label="Template name" htmlFor="form-name">
+                  <OolaInput
                     id="form-name"
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     placeholder="e.g. UG Admission Form"
                   />
-                </FormField>
-                <FormField label="Template code" htmlFor="form-code">
-                  <Input
+                </OolaFormField>
+                <OolaFormField label="Template code" htmlFor="form-code">
+                  <OolaInput
                     id="form-code"
                     value={code}
                     onChange={(e) =>
@@ -269,8 +263,8 @@ export default function AdmissionFormBuilderPage() {
                     }
                     placeholder="UG-ADMISSION"
                   />
-                </FormField>
-                <FormField label="Admission level" htmlFor="form-level">
+                </OolaFormField>
+                <OolaFormField label="Admission level" htmlFor="form-level">
                   <Select
                     id="form-level"
                     value={level}
@@ -282,8 +276,8 @@ export default function AdmissionFormBuilderPage() {
                     <option value="PG">Postgraduate (PG)</option>
                     <option value="PHD">Doctoral (PHD)</option>
                   </Select>
-                </FormField>
-                <FormField
+                </OolaFormField>
+                <OolaFormField
                   label="Programme (optional)"
                   htmlFor="form-programme"
                 >
@@ -299,8 +293,8 @@ export default function AdmissionFormBuilderPage() {
                       </option>
                     ))}
                   </Select>
-                </FormField>
-                <FormField label="Intake (optional)" htmlFor="form-intake">
+                </OolaFormField>
+                <OolaFormField label="Intake (optional)" htmlFor="form-intake">
                   <Select
                     id="form-intake"
                     value={intakeId}
@@ -313,14 +307,14 @@ export default function AdmissionFormBuilderPage() {
                       </option>
                     ))}
                   </Select>
-                </FormField>
-                <FormField label="Description" htmlFor="form-description">
-                  <Input
+                </OolaFormField>
+                <OolaFormField label="Description" htmlFor="form-description">
+                  <OolaInput
                     id="form-description"
                     value={description}
                     onChange={(e) => setDescription(e.target.value)}
                   />
-                </FormField>
+                </OolaFormField>
               </div>
               <Button
                 disabled={!name.trim() || !code.trim() || create.isPending}
@@ -340,10 +334,10 @@ export default function AdmissionFormBuilderPage() {
                       {detail.template.description ??
                         "Configure sections and fields for this admission form."}
                     </p>
-                    <Badge>
+                    <OolaBadge>
                       {detail.version.status} · Version{" "}
                       {detail.version.version_number}
-                    </Badge>
+                    </OolaBadge>
                   </div>
                   <div className="admissions-form-builder-actions">
                     {detail.version.status === "published" && (
@@ -377,7 +371,7 @@ export default function AdmissionFormBuilderPage() {
                     )}
                   </div>
                 </div>
-                <FormField label="Version" htmlFor="form-version">
+                <OolaFormField label="Version" htmlFor="form-version">
                   <Select
                     id="form-version"
                     value={String(detail.version.id)}
@@ -393,16 +387,16 @@ export default function AdmissionFormBuilderPage() {
                       ),
                     )}
                   </Select>
-                </FormField>
+                </OolaFormField>
               </Card>
               {sections.map((section, si) => (
                 <Card key={`${section.section_key}-${si}`}>
                   <div className="admissions-form-builder-section-head">
-                    <FormField
+                    <OolaFormField
                       label="Section title"
                       htmlFor={`section-title-${si}`}
                     >
-                      <Input
+                      <OolaInput
                         id={`section-title-${si}`}
                         value={section.title}
                         disabled={!editable}
@@ -410,8 +404,8 @@ export default function AdmissionFormBuilderPage() {
                           updateSection(si, { title: e.target.value })
                         }
                       />
-                    </FormField>
-                    <FormField
+                    </OolaFormField>
+                    <OolaFormField
                       label="Section / step"
                       htmlFor={`section-key-${si}`}
                     >
@@ -441,7 +435,7 @@ export default function AdmissionFormBuilderPage() {
                           </option>
                         ))}
                       </Select>
-                    </FormField>
+                    </OolaFormField>
                     <label>
                       <input
                         type="checkbox"
@@ -481,11 +475,11 @@ export default function AdmissionFormBuilderPage() {
                       className="admissions-form-builder-field"
                       key={`${field.field_key}-${fi}`}
                     >
-                      <FormField
+                      <OolaFormField
                         label="Field label"
                         htmlFor={`field-label-${si}-${fi}`}
                       >
-                        <Input
+                        <OolaInput
                           id={`field-label-${si}-${fi}`}
                           value={field.label}
                           disabled={!editable}
@@ -493,12 +487,12 @@ export default function AdmissionFormBuilderPage() {
                             updateField(si, fi, { label: e.target.value })
                           }
                         />
-                      </FormField>
-                      <FormField
+                      </OolaFormField>
+                      <OolaFormField
                         label="Field key"
                         htmlFor={`field-key-${si}-${fi}`}
                       >
-                        <Input
+                        <OolaInput
                           id={`field-key-${si}-${fi}`}
                           value={field.field_key}
                           disabled={!editable}
@@ -506,8 +500,8 @@ export default function AdmissionFormBuilderPage() {
                             updateField(si, fi, { field_key: e.target.value })
                           }
                         />
-                      </FormField>
-                      <FormField
+                      </OolaFormField>
+                      <OolaFormField
                         label="Type"
                         htmlFor={`field-type-${si}-${fi}`}
                       >
@@ -534,12 +528,12 @@ export default function AdmissionFormBuilderPage() {
                             <option key={t}>{t}</option>
                           ))}
                         </Select>
-                      </FormField>
-                      <FormField
+                      </OolaFormField>
+                      <OolaFormField
                         label="Help text"
                         htmlFor={`field-help-${si}-${fi}`}
                       >
-                        <Input
+                        <OolaInput
                           id={`field-help-${si}-${fi}`}
                           value={field.help_text ?? ""}
                           disabled={!editable}
@@ -547,7 +541,7 @@ export default function AdmissionFormBuilderPage() {
                             updateField(si, fi, { help_text: e.target.value })
                           }
                         />
-                      </FormField>
+                      </OolaFormField>
                       <div className="admissions-form-builder-flags">
                         <label>
                           <input
@@ -625,7 +619,7 @@ export default function AdmissionFormBuilderPage() {
                         </Button>
                       </div>
                       {["select", "radio"].includes(field.field_type) && (
-                        <FormField
+                        <OolaFormField
                           label="Options (one value|label per line)"
                           htmlFor={`field-options-${si}-${fi}`}
                         >
@@ -653,7 +647,7 @@ export default function AdmissionFormBuilderPage() {
                               })
                             }
                           />
-                        </FormField>
+                        </OolaFormField>
                       )}
                     </div>
                   ))}
@@ -675,10 +669,10 @@ export default function AdmissionFormBuilderPage() {
                 <Plus size={15} /> Add section
               </Button>
               {!editable && (
-                <Alert tone="info">
+                <OolaAlert role="alert" variant="info">
                   Published versions are read-only. Create a new version to make
                   changes.
-                </Alert>
+                </OolaAlert>
               )}
             </>
           )}

@@ -1,4 +1,4 @@
-import "../academic.css";
+import { OolaButton } from "../../../components";
 import { ArrowLeft, BookOpenCheck, Pencil, Plus, Trash2 } from "lucide-react";
 import { useMemo, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
@@ -162,7 +162,7 @@ const ProgrammeSubjectsPage = () => {
   };
 
   if (programmeQuery.isLoading) return <div className="dashboard-state"><Spinner size={20} /><p>Loading programme curriculum...</p></div>;
-  if (programmeQuery.isError || !programmeQuery.data) return <div className="dashboard-state"><Alert tone="error">Unable to load the programme curriculum. Please try again.</Alert><button type="button" className="workspace-action-button" onClick={() => void programmeQuery.refetch()}>Retry</button></div>;
+  if (programmeQuery.isError || !programmeQuery.data) return <div className="dashboard-state"><Alert tone="error">Unable to load the programme curriculum. Please try again.</Alert><OolaButton type="button" className="workspace-action-button" onClick={() => void programmeQuery.refetch()}>Retry</OolaButton></div>;
 
   const programme = programmeQuery.data.programme;
   const inputNumber = (label: string, key: keyof CurriculumForm, min = 0, step = "1") => (
@@ -209,8 +209,8 @@ const ProgrammeSubjectsPage = () => {
             <div className="academic-programme-course-actions">
               <Badge tone={course.requirement_type === "core" ? "info" : "warning"}>{course.requirement_type}</Badge>
               {canManage && <>
-                <button type="button" className="institution-icon-button" title="Edit curriculum mapping" onClick={() => openEditModal(course)}><Pencil size={16} /></button>
-                <button type="button" className="institution-icon-button danger" title="Remove from programme" onClick={() => { if (window.confirm(`Remove "${course.subject?.name ?? "Subject"}" from this programme?`)) removeMutation.mutate(course.id); }}><Trash2 size={16} /></button>
+                <OolaButton type="button" className="institution-icon-button" title="Edit curriculum mapping" onClick={() => openEditModal(course)}><Pencil size={16} /></OolaButton>
+                <OolaButton type="button" className="institution-icon-button danger" title="Remove from programme" onClick={() => { if (window.confirm(`Remove "${course.subject?.name ?? "Subject"}" from this programme?`)) removeMutation.mutate(course.id); }}><Trash2 size={16} /></OolaButton>
               </>}
             </div>
           </div>)}

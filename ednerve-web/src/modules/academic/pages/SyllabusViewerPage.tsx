@@ -1,4 +1,3 @@
-import "../academic.css";
 import { ArrowLeft, BookOpen, CalendarDays, Printer } from "lucide-react";
 import { useQuery } from "@tanstack/react-query";
 import { useNavigate, useParams } from "react-router-dom";

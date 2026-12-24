@@ -1,11 +1,10 @@
+import { OolaAlert, OolaFormField, OolaInput } from "../../../components";
 import { useState, type FormEvent } from "react";
 import { Link, useParams } from "react-router-dom";
 import { applicantApi } from "../../../shared/services/applicant-portal-service";
 import { getApplicantApiError } from "../api-error";
-import { Alert, Button, FormField, Input } from "../../../shared/ui";
+import { Button } from "../../../shared/ui";
 import logo from "../../../assets/brand/oolaednerve-logo-light.svg";
-import "../applicant-portal.css";
-
 export default function ApplicantForgotPasswordPage() {
   const { institutionCode = "" } = useParams();
   const [email, setEmail] = useState("");
@@ -44,11 +43,11 @@ export default function ApplicantForgotPasswordPage() {
             Enter the email address associated with your applicant account. If it is eligible, we will send a secure reset link.
           </p>
           <form className="applicant-auth-form" onSubmit={submit}>
-            <FormField label="Email address" htmlFor="email" required>
-              <Input id="email" type="email" value={email} onChange={event => setEmail(event.target.value)} required autoComplete="email" />
-            </FormField>
-            {error && <Alert tone="error">{error}</Alert>}
-            {message && <Alert tone="success">{message} Check your inbox and spam folder.</Alert>}
+            <OolaFormField label="Email address" htmlFor="email" required>
+              <OolaInput id="email" type="email" value={email} onChange={event => setEmail(event.target.value)} required autoComplete="email" />
+            </OolaFormField>
+            {error && <OolaAlert role="alert" variant="error">{error}</OolaAlert>}
+            {message && <OolaAlert role="alert" variant="success">{message} Check your inbox and spam folder.</OolaAlert>}
             <Button type="submit" fullWidth loading={busy}>Send reset link</Button>
           </form>
           <p className="applicant-auth-links"><Link to={`/apply/${institutionCode}/login`}>Back to sign in</Link></p>

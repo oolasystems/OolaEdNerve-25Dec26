@@ -1,4 +1,3 @@
-import "../academic.css";
 import BulkDataPanel from "../../../shared/bulk-data/BulkDataPanel";
 import { BookOpen, GitBranch, Layers, Pencil, Plus, Trash2, X, Check } from "lucide-react";
 import { useMemo, useState } from "react";
@@ -13,21 +12,11 @@ import { isInstitutionAdmin } from "../../../shared/lib/rbac";
 import { getApiErrorMessage } from "../../../shared/lib/api-error";
 import { useDebouncedValue } from "../../../shared/lib/hooks/useDebouncedValue";
 
-import {
-  DataTable,
-  FilterSelect,
-} from "../../../shared/crud";
-import type { DataTableColumn } from "../../../shared/crud";
-import {
-  Alert,
-  Badge,
-  Button,
-  FormField,
-  Input,
-  Modal,
-  SearchInput,
-} from "../../../shared/ui";
+import { FilterSelect } from "../../../shared/crud";
+import type { OolaDataTableColumn } from "../../../components";
+import { Button, Modal, SearchInput } from "../../../shared/ui";
 import { Search } from "lucide-react";
+import { OolaAlert, OolaBadge, OolaFormField, OolaInput, OolaDataTable, OolaButton} from "../../../components";
 
 const EMPTY_LIST: never[] = [];
 
@@ -272,7 +261,7 @@ const AcademicSubjectsPage = () => {
     saveMutation.mutate();
   };
 
-  const columns: DataTableColumn<Subject>[] = [
+  const columns: OolaDataTableColumn<Subject>[] = [
     {
       key: "subject",
       header: "Subject",
@@ -298,7 +287,7 @@ const AcademicSubjectsPage = () => {
     {
       key: "type",
       header: "Type",
-      render: (subject) => <Badge tone="info">{subject.subject_type}</Badge>,
+      render: (subject) => <OolaBadge variant="info">{subject.subject_type}</OolaBadge>,
     },
     {
       key: "category",
@@ -309,9 +298,9 @@ const AcademicSubjectsPage = () => {
       key: "status",
       header: "Status",
       render: (subject) => (
-        <Badge tone={subject.status === "active" ? "success" : "warning"}>
+        <OolaBadge variant={subject.status === "active" ? "success" : "warning"}>
           {subject.status}
-        </Badge>
+        </OolaBadge>
       ),
     },
     ...(canManage
@@ -321,7 +310,7 @@ const AcademicSubjectsPage = () => {
             header: "",
             render: (subject: Subject) => (
               <span className="institution-row-actions">
-                <button
+                <OolaButton
                   type="button"
                   className="institution-icon-button"
                   title="Theory/Practical components"
@@ -331,8 +320,8 @@ const AcademicSubjectsPage = () => {
                   }}
                 >
                   <Layers size={16} />
-                </button>
-                <button
+                </OolaButton>
+                <OolaButton
                   type="button"
                   className="institution-icon-button"
                   title="Prerequisites"
@@ -342,16 +331,16 @@ const AcademicSubjectsPage = () => {
                   }}
                 >
                   <GitBranch size={16} />
-                </button>
-                <button
+                </OolaButton>
+                <OolaButton
                   type="button"
                   className="institution-icon-button"
                   title="Edit subject"
                   onClick={() => openEditModal(subject)}
                 >
                   <Pencil size={16} />
-                </button>
-                <button
+                </OolaButton>
+                <OolaButton
                   type="button"
                   className="institution-icon-button danger"
                   title="Deactivate subject"
@@ -359,10 +348,10 @@ const AcademicSubjectsPage = () => {
                   onClick={() => deactivateMutation.mutate(subject)}
                 >
                   <Trash2 size={16} />
-                </button>
+                </OolaButton>
               </span>
             ),
-          } as DataTableColumn<Subject>,
+          } as OolaDataTableColumn<Subject>,
         ]
       : []),
   ];
@@ -370,15 +359,15 @@ const AcademicSubjectsPage = () => {
   return (
     <>
       {subjectsQuery.isError && (
-        <Alert tone="error" className="institution-directory-error">
+        <OolaAlert variant="error" className="institution-directory-error">
           Unable to load subjects. Please try again.
-          <button
+          <OolaButton
             type="button"
             onClick={() => void subjectsQuery.refetch()}
           >
             Retry
-          </button>
-        </Alert>
+          </OolaButton>
+        </OolaAlert>
       )}
 
       <BulkDataPanel resource="subjects" title="Subject Master — Bulk Data" onImported={() => queryClient.invalidateQueries({ queryKey: ["academic", "subjects"] })} />
@@ -418,10 +407,10 @@ const AcademicSubjectsPage = () => {
         )}
       </div>
 
-      <DataTable<Subject>
+      <OolaDataTable<Subject>
         columns={columns}
-        rows={filteredSubjects}
-        rowKey={(subject) => subject.id}
+        data={filteredSubjects}
+        getRowKey={(subject) => subject.id}
         loading={subjectsQuery.isLoading}
         error={
           subjectsQuery.isError ? "Subjects could not be loaded." : null
@@ -442,7 +431,7 @@ const AcademicSubjectsPage = () => {
         {componentsSubject && (
           <div className="institution-subject-components">
             <div className="institution-form-grid">
-              <FormField label="Component" htmlFor="component-kind">
+              <OolaFormField label="Component" htmlFor="component-kind">
                 <select
                   id="component-kind"
                   className="filter-select"
@@ -456,9 +445,9 @@ const AcademicSubjectsPage = () => {
                   <option value="tutorial">Tutorial</option>
                   <option value="experiential">Experiential Learning</option>
                 </select>
-              </FormField>
-              <FormField label="Credits" htmlFor="component-credits">
-                <Input
+              </OolaFormField>
+              <OolaFormField label="Credits" htmlFor="component-credits">
+                <OolaInput
                   id="component-credits"
                   type="number"
                   min={0}
@@ -468,9 +457,9 @@ const AcademicSubjectsPage = () => {
                     setComponentForm((c) => ({ ...c, credits: Number(event.target.value) }))
                   }
                 />
-              </FormField>
-              <FormField label="Hours/week" htmlFor="component-hours">
-                <Input
+              </OolaFormField>
+              <OolaFormField label="Hours/week" htmlFor="component-hours">
+                <OolaInput
                   id="component-hours"
                   type="number"
                   min={0}
@@ -480,9 +469,9 @@ const AcademicSubjectsPage = () => {
                     setComponentForm((c) => ({ ...c, hours_per_week: Number(event.target.value) }))
                   }
                 />
-              </FormField>
-              <FormField label="Max marks" htmlFor="component-marks">
-                <Input
+              </OolaFormField>
+              <OolaFormField label="Max marks" htmlFor="component-marks">
+                <OolaInput
                   id="component-marks"
                   type="number"
                   min={0}
@@ -492,7 +481,7 @@ const AcademicSubjectsPage = () => {
                   }
                   placeholder="optional"
                 />
-              </FormField>
+              </OolaFormField>
             </div>
             <Button type="button" onClick={() => upsertComponentMutation.mutate()} disabled={upsertComponentMutation.isPending}>
               <Check size={14} /> Save component
@@ -510,14 +499,14 @@ const AcademicSubjectsPage = () => {
                     <td>{component.hours_per_week}</td>
                     <td>{component.max_marks ?? "—"}</td>
                     <td>
-                      <button
+                      <OolaButton
                         type="button"
                         className="institution-icon-button"
                         title="Remove component"
                         onClick={() => removeComponentMutation.mutate(component.kind)}
                       >
                         <X size={16} />
-                      </button>
+                      </OolaButton>
                     </td>
                   </tr>
                 ))}
@@ -526,7 +515,7 @@ const AcademicSubjectsPage = () => {
                 )}
               </tbody>
             </table>
-            {componentsQuery.isError && <Alert tone="error">Unable to load components.</Alert>}
+            {componentsQuery.isError && <OolaAlert variant="error">Unable to load components.</OolaAlert>}
           </div>
         )}
       </Modal>
@@ -573,19 +562,19 @@ const AcademicSubjectsPage = () => {
                   <span>
                     <strong>{row.prerequisite.code}</strong> — {row.prerequisite.name}
                   </span>
-                  <button
+                  <OolaButton
                     type="button"
                     className="institution-icon-button"
                     title="Remove prerequisite"
                     onClick={() => removePrereqMutation.mutate(row.id)}
                   >
                     <X size={16} />
-                  </button>
+                  </OolaButton>
                 </li>
               ))}
               {prereqs.length === 0 && <li>No prerequisites — this subject can be taken from day one.</li>}
             </ul>
-            {prereqsQuery.isError && <Alert tone="error">Unable to load prerequisites.</Alert>}
+            {prereqsQuery.isError && <OolaAlert variant="error">Unable to load prerequisites.</OolaAlert>}
           </>
         )}
       </Modal>
@@ -620,8 +609,8 @@ const AcademicSubjectsPage = () => {
         )}
 
         <div className="institution-form-grid">
-          <FormField label="Code" htmlFor="subject-code" required>
-            <Input
+          <OolaFormField label="Code" htmlFor="subject-code" required>
+            <OolaInput
               id="subject-code"
               value={form.code}
               onChange={(event) =>
@@ -629,10 +618,10 @@ const AcademicSubjectsPage = () => {
               }
               placeholder="CS301"
             />
-          </FormField>
+          </OolaFormField>
 
-          <FormField label="Credits" htmlFor="subject-credits">
-            <Input
+          <OolaFormField label="Credits" htmlFor="subject-credits">
+            <OolaInput
               id="subject-credits"
               type="number"
               min={0}
@@ -645,11 +634,11 @@ const AcademicSubjectsPage = () => {
                 }))
               }
             />
-          </FormField>
+          </OolaFormField>
         </div>
 
-        <FormField label="Name" htmlFor="subject-name" required>
-          <Input
+        <OolaFormField label="Name" htmlFor="subject-name" required>
+          <OolaInput
             id="subject-name"
             value={form.name}
             onChange={(event) =>
@@ -657,9 +646,9 @@ const AcademicSubjectsPage = () => {
             }
             placeholder="Data Structures and Algorithms"
           />
-        </FormField>
+        </OolaFormField>
 
-        <FormField label="Course category" htmlFor="subject-category">
+        <OolaFormField label="Course category" htmlFor="subject-category">
           <select
             id="subject-category"
             className="filter-select"
@@ -671,10 +660,10 @@ const AcademicSubjectsPage = () => {
               <option key={category.id} value={category.id}>{category.code} — {category.name}</option>
             ))}
           </select>
-        </FormField>
+        </OolaFormField>
 
         <div className="institution-form-grid">
-          <FormField label="Type (legacy classification)" htmlFor="subject-type">
+          <OolaFormField label="Type (legacy classification)" htmlFor="subject-type">
             <select
               id="subject-type"
               className="filter-select"
@@ -689,9 +678,9 @@ const AcademicSubjectsPage = () => {
               <option value="theory">Theory</option>
               <option value="practical">Practical</option>
             </select>
-          </FormField>
+          </OolaFormField>
 
-          <FormField label="Status" htmlFor="subject-status">
+          <OolaFormField label="Status" htmlFor="subject-status">
             <select
               id="subject-status"
               className="filter-select"
@@ -706,7 +695,7 @@ const AcademicSubjectsPage = () => {
               <option value="active">Active</option>
               <option value="inactive">Inactive</option>
             </select>
-          </FormField>
+          </OolaFormField>
         </div>
       </Modal>
       <Modal
@@ -728,17 +717,17 @@ const AcademicSubjectsPage = () => {
         }
       >
         {categoryError && <div className="institution-form-alert" role="alert">{categoryError}</div>}
-        <FormField label="Category code" htmlFor="category-code" required>
-          <Input id="category-code" value={categoryForm.code} onChange={(event) => setCategoryForm((v) => ({ ...v, code: event.target.value.toUpperCase() }))} placeholder="PCC" />
-        </FormField>
-        <FormField label="Category name" htmlFor="category-name" required>
-          <Input id="category-name" value={categoryForm.name} onChange={(event) => setCategoryForm((v) => ({ ...v, name: event.target.value }))} placeholder="Programme Core Course" />
-        </FormField>
-        <FormField label="Description" htmlFor="category-description">
-          <Input id="category-description" value={categoryForm.description} onChange={(event) => setCategoryForm((v) => ({ ...v, description: event.target.value }))} placeholder="Optional description" />
-        </FormField>
+        <OolaFormField label="Category code" htmlFor="category-code" required>
+          <OolaInput id="category-code" value={categoryForm.code} onChange={(event) => setCategoryForm((v) => ({ ...v, code: event.target.value.toUpperCase() }))} placeholder="PCC" />
+        </OolaFormField>
+        <OolaFormField label="Category name" htmlFor="category-name" required>
+          <OolaInput id="category-name" value={categoryForm.name} onChange={(event) => setCategoryForm((v) => ({ ...v, name: event.target.value }))} placeholder="Programme Core Course" />
+        </OolaFormField>
+        <OolaFormField label="Description" htmlFor="category-description">
+          <OolaInput id="category-description" value={categoryForm.description} onChange={(event) => setCategoryForm((v) => ({ ...v, description: event.target.value }))} placeholder="Optional description" />
+        </OolaFormField>
         <ul className="institution-elective-list">
-          {categories.map((category) => <li key={category.id}><span><strong>{category.code}</strong> — {category.name} ({category.subjects_count ?? 0} subjects)</span><Badge tone={category.status === "active" ? "success" : "warning"}>{category.status}</Badge></li>)}
+          {categories.map((category) => <li key={category.id}><span><strong>{category.code}</strong> — {category.name} ({category.subjects_count ?? 0} subjects)</span><OolaBadge variant={category.status === "active" ? "success" : "warning"}>{category.status}</OolaBadge></li>)}
         </ul>
       </Modal>
     </>

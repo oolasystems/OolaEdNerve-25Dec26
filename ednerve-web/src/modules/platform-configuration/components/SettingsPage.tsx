@@ -14,13 +14,7 @@ import { toast } from "sonner";
 
 import { settingsService } from "../../../shared/services/platform-configuration-service";
 import type { PlatformSettingItem, SettingType } from "../../../shared/types/platform-configuration";
-import "../configuration.css";
-
-import {
-  Alert,
-  Button,
-  Input,
-} from "../../../shared/ui";
+import { Button } from "../../../shared/ui";
 import { getApiErrorMessage } from "../../../shared/lib/api-error";
 
 export interface SettingsPageProps {
@@ -29,6 +23,7 @@ export interface SettingsPageProps {
   heading: string;
   description: string;
 }
+import { OolaAlert, OolaInput } from "../../../components";
 
 const GROUP_ICONS = {
   system: Settings,
@@ -179,7 +174,7 @@ const SettingsPage = ({ groups, heading, description }: SettingsPageProps) => {
         </div>
       </div>
 
-      {pageError && <Alert tone="error">{pageError}</Alert>}
+      {pageError && <OolaAlert variant="error">{pageError}</OolaAlert>}
 
       {settingsQuery.isLoading ? (
         <div className="settings-empty">
@@ -187,7 +182,7 @@ const SettingsPage = ({ groups, heading, description }: SettingsPageProps) => {
           <p>Loading settings...</p>
         </div>
       ) : settingsQuery.isError ? (
-        <Alert tone="error">Unable to load settings.</Alert>
+        <OolaAlert variant="error">Unable to load settings.</OolaAlert>
       ) : (
         <div className="settings-groups">
           {visible.map((group) => {
@@ -228,7 +223,7 @@ const SettingsPage = ({ groups, heading, description }: SettingsPageProps) => {
                             spellCheck={false}
                           />
                         ) : (
-                          <Input
+                          <OolaInput
                             type={inputTypeFor(item.type)}
                             value={String(valueFor(item))}
                             onChange={(event) => setDraft(item.key, event.target.value)}

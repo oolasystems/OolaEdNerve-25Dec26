@@ -1,3 +1,4 @@
+import { OolaAlert, OolaFormField, OolaInput } from "../../../components";
 import { useEffect, useState, type FormEvent } from "react";
 import { useLocation, useNavigate, useParams } from "react-router-dom";
 import {
@@ -14,17 +15,10 @@ import {
 } from "../../../shared/services/applicant-portal-service";
 import { useApplicantAuth } from "../auth-context";
 import { getApplicantApiError } from "../api-error";
-import {
-  Alert,
-  Button,
+import { Button,
   Card,
-  FormField,
-  Input,
   LoadingState,
-  Select,
-} from "../../../shared/ui";
-import "../applicant-portal.css";
-
+  Select } from "../../../shared/ui";
 type Step =
   | "programme"
   | "personal"
@@ -196,7 +190,7 @@ function DynamicField({
 
   if (field.field_type === "file") {
     return (
-      <FormField label={label} htmlFor={id} required={field.is_required}>
+      <OolaFormField label={label} htmlFor={id} required={field.is_required}>
         <input
           id={id}
           className="applicant-document-input"
@@ -228,7 +222,7 @@ function DynamicField({
           </small>
         )}
         {field.help_text && <small>{field.help_text}</small>}
-      </FormField>
+      </OolaFormField>
     );
   }
 
@@ -260,7 +254,7 @@ function DynamicField({
     field.options.length
   ) {
     return (
-      <FormField label={label} htmlFor={id} required={field.is_required}>
+      <OolaFormField label={label} htmlFor={id} required={field.is_required}>
         <Select
           id={id}
           value={current}
@@ -275,7 +269,7 @@ function DynamicField({
           ))}
         </Select>
         {field.help_text && <small>{field.help_text}</small>}
-      </FormField>
+      </OolaFormField>
     );
   }
 
@@ -288,8 +282,8 @@ function DynamicField({
           ? "email"
           : "text";
   return (
-    <FormField label={label} htmlFor={id} required={field.is_required}>
-      <Input
+    <OolaFormField label={label} htmlFor={id} required={field.is_required}>
+      <OolaInput
         id={id}
         type={type}
         required={field.is_required}
@@ -306,7 +300,7 @@ function DynamicField({
         disabled={disabled}
       />
       {field.help_text && <small>{field.help_text}</small>}
-    </FormField>
+    </OolaFormField>
   );
 }
 
@@ -1149,15 +1143,15 @@ export default function ApplicantApplicationEditorPage() {
       }),
     );
   const field = (key: string, label: string, type = "text") => (
-    <FormField key={key} label={label} htmlFor={key}>
-      <Input
+    <OolaFormField key={key} label={label} htmlFor={key}>
+      <OolaInput
         id={key}
         type={type}
         value={personal[key] ?? ""}
         onChange={(e) => updatePersonal(key, e.target.value)}
         disabled={!editable}
       />
-    </FormField>
+    </OolaFormField>
   );
 
   if (loading)
@@ -1165,18 +1159,18 @@ export default function ApplicantApplicationEditorPage() {
   if (!application || !formData)
     return (
       <div className="applicant-page">
-        <Alert tone="error">{error || "Application not found."}</Alert>
+        <OolaAlert role="alert" variant="error">{error || "Application not found."}</OolaAlert>
       </div>
     );
   return (
     <div className="applicant-page applicant-application-form-page">
       {!editable && (
-        <Alert tone="warning">
+        <OolaAlert role="alert" variant="warning">
           This application is no longer a draft and cannot be edited.
-        </Alert>
+        </OolaAlert>
       )}
-      {error && <Alert tone="error">{error}</Alert>}
-      {message && <Alert tone="success">{message}</Alert>}
+      {error && <OolaAlert role="alert" variant="error">{error}</OolaAlert>}
+      {message && <OolaAlert role="alert" variant="success">{message}</OolaAlert>}
       <Card>
         <div className="applicant-form-identity">
           <span className="public-portal-eyebrow">
@@ -1268,7 +1262,7 @@ export default function ApplicantApplicationEditorPage() {
                 {field("middle_name", "Middle name")}
                 {field("last_name", "Last name")}
                 {field("dob", "Date of birth", "date")}
-                <FormField label="Gender" htmlFor="gender">
+                <OolaFormField label="Gender" htmlFor="gender">
                   <Select
                     id="gender"
                     value={personal.gender ?? ""}
@@ -1282,8 +1276,8 @@ export default function ApplicantApplicationEditorPage() {
                       ),
                     )}
                   </Select>
-                </FormField>
-                <FormField label="Category" htmlFor="category">
+                </OolaFormField>
+                <OolaFormField label="Category" htmlFor="category">
                   <Select
                     id="category"
                     value={personal.category || "General"}
@@ -1294,7 +1288,7 @@ export default function ApplicantApplicationEditorPage() {
                       <option key={v}>{v}</option>
                     ))}
                   </Select>
-                </FormField>
+                </OolaFormField>
                 {field("nationality", "Nationality")}
                 {field("father_name", "Father's / guardian's name")}
                 {field("mother_name", "Mother's name")}
@@ -1317,14 +1311,14 @@ export default function ApplicantApplicationEditorPage() {
                 </div>
               </div>
               <div className="applicant-form-grid">
-                <FormField label="Email address" htmlFor="applicant-email">
-                  <Input
+                <OolaFormField label="Email address" htmlFor="applicant-email">
+                  <OolaInput
                     id="applicant-email"
                     type="email"
                     value={applicant?.email ?? ""}
                     disabled
                   />
-                </FormField>
+                </OolaFormField>
                 {field("phone", "Mobile number")}
                 {field("address_line", "Correspondence address")}
                 {field("city", "City")}
@@ -1447,7 +1441,7 @@ export default function ApplicantApplicationEditorPage() {
                   </div>
                   {editingQualificationIndex === index && (
                     <div className="applicant-form-grid applicant-qualification-fields">
-                      <FormField
+                      <OolaFormField
                         label="Qualification level"
                         htmlFor={`level-${index}`}
                       >
@@ -1477,9 +1471,9 @@ export default function ApplicantApplicationEditorPage() {
                             </option>
                           ))}
                         </Select>
-                      </FormField>
+                      </OolaFormField>
                       {formData?.qualifying_routes?.length ? (
-                        <FormField label="Qualifying admission route" htmlFor={`qualifying-route-${index}`}>
+                        <OolaFormField label="Qualifying admission route" htmlFor={`qualifying-route-${index}`}>
                           <Select
                             id={`qualifying-route-${index}`}
                             value={item.qualifying_route_id ? String(item.qualifying_route_id) : ""}
@@ -1493,13 +1487,13 @@ export default function ApplicantApplicationEditorPage() {
                               </option>
                             ))}
                           </Select>
-                        </FormField>
+                        </OolaFormField>
                       ) : null}
-                      <FormField
+                      <OolaFormField
                         label="Qualification / examination"
                         htmlFor={`name-${index}`}
                       >
-                        <Input
+                        <OolaInput
                           id={`name-${index}`}
                           value={item.qualification_name}
                           disabled={!editable}
@@ -1511,12 +1505,12 @@ export default function ApplicantApplicationEditorPage() {
                             )
                           }
                         />
-                      </FormField>
-                      <FormField
+                      </OolaFormField>
+                      <OolaFormField
                         label="Board / University"
                         htmlFor={`board-${index}`}
                       >
-                        <Input
+                        <OolaInput
                           id={`board-${index}`}
                           value={item.board_or_university ?? ""}
                           disabled={!editable}
@@ -1528,12 +1522,12 @@ export default function ApplicantApplicationEditorPage() {
                             )
                           }
                         />
-                      </FormField>
-                      <FormField
+                      </OolaFormField>
+                      <OolaFormField
                         label="School / College"
                         htmlFor={`institution-${index}`}
                       >
-                        <Input
+                        <OolaInput
                           id={`institution-${index}`}
                           value={item.institution_name ?? ""}
                           disabled={!editable}
@@ -1545,9 +1539,9 @@ export default function ApplicantApplicationEditorPage() {
                             )
                           }
                         />
-                      </FormField>
-                      <FormField label="Passing year" htmlFor={`year-${index}`}>
-                        <Input
+                      </OolaFormField>
+                      <OolaFormField label="Passing year" htmlFor={`year-${index}`}>
+                        <OolaInput
                           id={`year-${index}`}
                           type="number"
                           value={item.passing_year ?? ""}
@@ -1560,8 +1554,8 @@ export default function ApplicantApplicationEditorPage() {
                             )
                           }
                         />
-                      </FormField>
-                      <FormField
+                      </OolaFormField>
+                      <OolaFormField
                         label="Result status"
                         htmlFor={`result-${index}`}
                       >
@@ -1588,12 +1582,12 @@ export default function ApplicantApplicationEditorPage() {
                             </option>
                           ))}
                         </Select>
-                      </FormField>
-                      <FormField
+                      </OolaFormField>
+                      <OolaFormField
                         label="Total maximum marks"
                         htmlFor={`maximum-marks-${index}`}
                       >
-                        <Input
+                        <OolaInput
                           id={`maximum-marks-${index}`}
                           type="number"
                           min="0"
@@ -1608,12 +1602,12 @@ export default function ApplicantApplicationEditorPage() {
                             )
                           }
                         />
-                      </FormField>
-                      <FormField
+                      </OolaFormField>
+                      <OolaFormField
                         label="Total marks obtained"
                         htmlFor={`marks-obtained-${index}`}
                       >
-                        <Input
+                        <OolaInput
                           id={`marks-obtained-${index}`}
                           type="number"
                           min="0"
@@ -1628,12 +1622,12 @@ export default function ApplicantApplicationEditorPage() {
                             )
                           }
                         />
-                      </FormField>
-                      <FormField
+                      </OolaFormField>
+                      <OolaFormField
                         label="Percentage"
                         htmlFor={`percentage-${index}`}
                       >
-                        <Input
+                        <OolaInput
                           id={`percentage-${index}`}
                           type="number"
                           min="0"
@@ -1650,13 +1644,13 @@ export default function ApplicantApplicationEditorPage() {
                             )
                           }
                         />
-                      </FormField>
-                      <FormField
+                      </OolaFormField>
+                      <OolaFormField
                         label="CGPA"
                         htmlFor={`cgpa-${index}`}
                         hint="Use a 10-point scale (0–10). If your result is expressed only as a percentage, enter it in Percentage and leave CGPA blank."
                       >
-                        <Input
+                        <OolaInput
                           id={`cgpa-${index}`}
                           type="number"
                           min="0"
@@ -1669,12 +1663,12 @@ export default function ApplicantApplicationEditorPage() {
                             updateQualification(index, "cgpa", e.target.value)
                           }
                         />
-                      </FormField>
-                      <FormField
+                      </OolaFormField>
+                      <OolaFormField
                         label="Stream / subjects"
                         htmlFor={`subjects-${index}`}
                       >
-                        <Input
+                        <OolaInput
                           id={`subjects-${index}`}
                           value={item.stream_or_subjects ?? ""}
                           disabled={!editable}
@@ -1686,7 +1680,7 @@ export default function ApplicantApplicationEditorPage() {
                             )
                           }
                         />
-                      </FormField>
+                      </OolaFormField>
                       <section className="applicant-qualification-subjects">
                         <div className="applicant-step-heading">
                           <div>
@@ -1731,11 +1725,11 @@ export default function ApplicantApplicationEditorPage() {
                             className="applicant-form-grid"
                             key={`${subject.id ?? "new"}-${subjectIndex}`}
                           >
-                            <FormField
+                            <OolaFormField
                               label="Subject"
                               htmlFor={`subject-name-${index}-${subjectIndex}`}
                             >
-                              <Input
+                              <OolaInput
                                 id={`subject-name-${index}-${subjectIndex}`}
                                 value={subject.subject_name}
                                 disabled={!editable}
@@ -1748,12 +1742,12 @@ export default function ApplicantApplicationEditorPage() {
                                   )
                                 }
                               />
-                            </FormField>
-                            <FormField
+                            </OolaFormField>
+                            <OolaFormField
                               label="Maximum marks"
                               htmlFor={`subject-max-${index}-${subjectIndex}`}
                             >
-                              <Input
+                              <OolaInput
                                 id={`subject-max-${index}-${subjectIndex}`}
                                 type="number"
                                 min="0"
@@ -1768,12 +1762,12 @@ export default function ApplicantApplicationEditorPage() {
                                   )
                                 }
                               />
-                            </FormField>
-                            <FormField
+                            </OolaFormField>
+                            <OolaFormField
                               label="Marks obtained"
                               htmlFor={`subject-obtained-${index}-${subjectIndex}`}
                             >
-                              <Input
+                              <OolaInput
                                 id={`subject-obtained-${index}-${subjectIndex}`}
                                 type="number"
                                 min="0"
@@ -1788,12 +1782,12 @@ export default function ApplicantApplicationEditorPage() {
                                   )
                                 }
                               />
-                            </FormField>
-                            <FormField
+                            </OolaFormField>
+                            <OolaFormField
                               label="Grade (if applicable)"
                               htmlFor={`subject-grade-${index}-${subjectIndex}`}
                             >
-                              <Input
+                              <OolaInput
                                 id={`subject-grade-${index}-${subjectIndex}`}
                                 value={subject.grade ?? ""}
                                 disabled={!editable}
@@ -1806,7 +1800,7 @@ export default function ApplicantApplicationEditorPage() {
                                   )
                                 }
                               />
-                            </FormField>
+                            </OolaFormField>
                             <Button
                               type="button"
                               variant="ghost"
@@ -1891,11 +1885,11 @@ export default function ApplicantApplicationEditorPage() {
                     className="applicant-form-grid"
                     key={exam.id ?? `entrance-${index}`}
                   >
-                    <FormField
+                    <OolaFormField
                       label="Examination name"
                       htmlFor={`entrance-name-${index}`}
                     >
-                      <Input
+                      <OolaInput
                         id={`entrance-name-${index}`}
                         value={exam.exam_name}
                         disabled={!editable}
@@ -1909,12 +1903,12 @@ export default function ApplicantApplicationEditorPage() {
                           )
                         }
                       />
-                    </FormField>
-                    <FormField
+                    </OolaFormField>
+                    <OolaFormField
                       label="Examination year"
                       htmlFor={`entrance-year-${index}`}
                     >
-                      <Input
+                      <OolaInput
                         id={`entrance-year-${index}`}
                         value={exam.exam_year ?? ""}
                         disabled={!editable}
@@ -1928,12 +1922,12 @@ export default function ApplicantApplicationEditorPage() {
                           )
                         }
                       />
-                    </FormField>
-                    <FormField
+                    </OolaFormField>
+                    <OolaFormField
                       label="Registration number"
                       htmlFor={`entrance-reg-${index}`}
                     >
-                      <Input
+                      <OolaInput
                         id={`entrance-reg-${index}`}
                         value={exam.registration_number ?? ""}
                         disabled={!editable}
@@ -1950,12 +1944,12 @@ export default function ApplicantApplicationEditorPage() {
                           )
                         }
                       />
-                    </FormField>
-                    <FormField
+                    </OolaFormField>
+                    <OolaFormField
                       label="Roll number"
                       htmlFor={`entrance-roll-${index}`}
                     >
-                      <Input
+                      <OolaInput
                         id={`entrance-roll-${index}`}
                         value={exam.roll_number ?? ""}
                         disabled={!editable}
@@ -1969,12 +1963,12 @@ export default function ApplicantApplicationEditorPage() {
                           )
                         }
                       />
-                    </FormField>
-                    <FormField
+                    </OolaFormField>
+                    <OolaFormField
                       label="Score"
                       htmlFor={`entrance-score-${index}`}
                     >
-                      <Input
+                      <OolaInput
                         id={`entrance-score-${index}`}
                         type="number"
                         min="0"
@@ -1991,12 +1985,12 @@ export default function ApplicantApplicationEditorPage() {
                           )
                         }
                       />
-                    </FormField>
-                    <FormField
+                    </OolaFormField>
+                    <OolaFormField
                       label="Maximum score"
                       htmlFor={`entrance-max-${index}`}
                     >
-                      <Input
+                      <OolaInput
                         id={`entrance-max-${index}`}
                         type="number"
                         min="0"
@@ -2013,12 +2007,12 @@ export default function ApplicantApplicationEditorPage() {
                           )
                         }
                       />
-                    </FormField>
-                    <FormField
+                    </OolaFormField>
+                    <OolaFormField
                       label="Percentile"
                       htmlFor={`entrance-percentile-${index}`}
                     >
-                      <Input
+                      <OolaInput
                         id={`entrance-percentile-${index}`}
                         type="number"
                         min="0"
@@ -2036,9 +2030,9 @@ export default function ApplicantApplicationEditorPage() {
                           )
                         }
                       />
-                    </FormField>
-                    <FormField label="Rank" htmlFor={`entrance-rank-${index}`}>
-                      <Input
+                    </OolaFormField>
+                    <OolaFormField label="Rank" htmlFor={`entrance-rank-${index}`}>
+                      <OolaInput
                         id={`entrance-rank-${index}`}
                         type="number"
                         min="1"
@@ -2055,7 +2049,7 @@ export default function ApplicantApplicationEditorPage() {
                           )
                         }
                       />
-                    </FormField>
+                    </OolaFormField>
                     <Button
                       type="button"
                       variant="ghost"
@@ -2149,20 +2143,20 @@ export default function ApplicantApplicationEditorPage() {
                   </strong>
                 </div>
                 {Number(application.application_fee ?? 0) <= 0 ? (
-                  <Alert tone="success">
+                  <OolaAlert role="alert" variant="success">
                     No application fee is payable for this admission intake.
-                  </Alert>
+                  </OolaAlert>
                 ) : application.application_fee_paid ? (
-                  <Alert tone="success">
+                  <OolaAlert role="alert" variant="success">
                     Your application fee has been successfully verified by the
                     institution's payment server.
-                  </Alert>
+                  </OolaAlert>
                 ) : (
                   <>
-                    <Alert tone="warning">
+                    <OolaAlert role="alert" variant="warning">
                       Payment must be completed and verified before you can
                       submit your application.
-                    </Alert>
+                    </OolaAlert>
                     {editable && (
                       <Button
                         type="button"
@@ -2571,9 +2565,9 @@ export default function ApplicantApplicationEditorPage() {
                 </div>
               )}
               {!editable && (
-                <Alert tone="success">
+                <OolaAlert role="alert" variant="success">
                   Your application has been submitted and is now under review.
-                </Alert>
+                </OolaAlert>
               )}
             </>
           )}

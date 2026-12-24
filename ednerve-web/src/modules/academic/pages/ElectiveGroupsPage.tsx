@@ -1,4 +1,4 @@
-import "../academic.css";
+import { OolaButton } from "../../../components";
 import {
   ListChecks,
   Pencil,
@@ -289,23 +289,23 @@ const ElectiveGroupsPage = () => {
         <span className="institution-row-actions">
           {canManage && (
             <>
-              <button
+              <OolaButton
                 type="button"
                 className="institution-icon-button"
                 title="Manage offered subjects"
                 onClick={() => setAttachGroup(group)}
               >
                 <ListChecks size={16} />
-              </button>
-              <button
+              </OolaButton>
+              <OolaButton
                 type="button"
                 className="institution-icon-button"
                 title="Edit group"
                 onClick={() => openEditModal(group)}
               >
                 <Pencil size={16} />
-              </button>
-              <button
+              </OolaButton>
+              <OolaButton
                 type="button"
                 className="institution-icon-button danger"
                 title="Deactivate group"
@@ -313,7 +313,7 @@ const ElectiveGroupsPage = () => {
                 onClick={() => deactivateMutation.mutate(group)}
               >
                 <Trash2 size={16} />
-              </button>
+              </OolaButton>
             </>
           )}
         </span>
@@ -371,9 +371,9 @@ const ElectiveGroupsPage = () => {
       {groupsQuery.isError && (
         <Alert tone="error" className="institution-directory-error">
           Unable to load elective groups. Please try again.
-          <button type="button" onClick={() => void groupsQuery.refetch()}>
+          <OolaButton type="button" onClick={() => void groupsQuery.refetch()}>
             Retry
-          </button>
+          </OolaButton>
         </Alert>
       )}
 
@@ -557,7 +557,7 @@ const ElectiveGroupsPage = () => {
                     <strong>{programmeSubject.subject?.code}</strong> — {programmeSubject.subject?.name} ({programmeSubject.subject?.credits} credits)
                   </span>
                   {canManage && (
-                    <button
+                    <OolaButton
                       type="button"
                       className="institution-icon-button"
                       title="Remove from group"
@@ -566,7 +566,7 @@ const ElectiveGroupsPage = () => {
                       }
                     >
                       <X size={16} />
-                    </button>
+                    </OolaButton>
                   )}
                 </li>
               ))}

@@ -8,14 +8,13 @@ import { toast } from "sonner";
 import { accessService } from "../../../shared/services/platform-access-service";
 import { platformInstitutionsService } from "../../../shared/services/platform-institutions-service";
 import type { PlatformAssignmentListParams, RoleStatus } from "../../../shared/types/platform-access";
-import "../access.css";
-
-import { DataTable, FilterSelect, PaginationControls } from "../../../shared/crud";
+import { DataTable, FilterSelect } from "../../../shared/crud";
 import type { DataTableColumn } from "../../../shared/crud";
-import { Alert, SearchInput, StatusBadge } from "../../../shared/ui";
+import { SearchInput, StatusBadge } from "../../../shared/ui";
 import { useDebouncedValue } from "../../../shared/lib/hooks/useDebouncedValue";
 import { getApiErrorMessage } from "../../../shared/lib/api-error";
 import type { PlatformAssignment } from "../../../shared/types/platform-access";
+import { OolaAlert, OolaPagination } from "../../../components";
 
 const AssignmentsPage = () => {
   const queryClient = useQueryClient();
@@ -74,9 +73,6 @@ const AssignmentsPage = () => {
 
   const data = assignmentsQuery.data?.data ?? [];
   const total = assignmentsQuery.data?.total ?? 0;
-  const lastPage = assignmentsQuery.data?.last_page ?? 1;
-  const from = assignmentsQuery.data?.from ?? null;
-  const to = assignmentsQuery.data?.to ?? null;
 
   const resetToFirstPage = () => setCurrentPage(1);
 
@@ -252,7 +248,7 @@ const AssignmentsPage = () => {
         </button>
       </div>
 
-      {actionError && <Alert tone="error">{actionError}</Alert>}
+      {actionError && <OolaAlert variant="error">{actionError}</OolaAlert>}
 
       <DataTable
         columns={columns}
@@ -263,15 +259,11 @@ const AssignmentsPage = () => {
         emptyMessage="No role assignments found matching your criteria."
       />
 
-      <PaginationControls
+      <OolaPagination
         page={currentPage}
-        lastPage={lastPage}
+        pageSize={15}
         total={total}
-        from={from}
-        to={to}
-        loading={assignmentsQuery.isFetching}
         onPageChange={setCurrentPage}
-        itemLabel="assignments"
       />
     </div>
   );

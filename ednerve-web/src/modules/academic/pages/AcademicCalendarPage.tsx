@@ -1,4 +1,4 @@
-import "../academic.css";
+import { OolaButton } from "../../../components";
 import { useMemo, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { CalendarRange, Plus, Pencil, Trash2, Search } from "lucide-react";
@@ -239,15 +239,15 @@ const AcademicCalendarPage = () => {
             header: "",
             render: (event: AcademicCalendarEvent) => (
               <span className="institution-row-actions">
-                <button
+                <OolaButton
                   type="button"
                   className="institution-icon-button"
                   title="Edit event"
                   onClick={() => openEdit(event)}
                 >
                   <Pencil size={16} />
-                </button>
-                <button
+                </OolaButton>
+                <OolaButton
                   type="button"
                   className="institution-icon-button danger"
                   title="Delete event"
@@ -257,7 +257,7 @@ const AcademicCalendarPage = () => {
                   }}
                 >
                   <Trash2 size={16} />
-                </button>
+                </OolaButton>
               </span>
             ),
           } as DataTableColumn<AcademicCalendarEvent>,
@@ -269,9 +269,9 @@ const AcademicCalendarPage = () => {
     return (
       <Alert tone="error" className="institution-directory-error">
         Unable to load academic calendar.
-        <button type="button" onClick={() => void eventsQuery.refetch()}>
+        <OolaButton type="button" onClick={() => void eventsQuery.refetch()}>
           Retry
-        </button>
+        </OolaButton>
       </Alert>
     );
   }

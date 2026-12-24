@@ -22,6 +22,7 @@ function setAuth(overrides: Partial<ReturnType<typeof useAuth>> = {}) {
     completeMfa: vi.fn(),
     logout: vi.fn(),
     ...overrides,
+    updateUser: overrides.updateUser ?? vi.fn(),
   });
 }
 

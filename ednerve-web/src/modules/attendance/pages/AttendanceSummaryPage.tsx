@@ -1,4 +1,3 @@
-import "../attendance.css";
 import { useState } from "react";
 import { ChartBar, Info, Users } from "lucide-react";
 import { useQuery } from "@tanstack/react-query";

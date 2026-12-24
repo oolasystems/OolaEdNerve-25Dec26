@@ -1,6 +1,5 @@
 import { useState } from "react";
 import {
-  KeyRound,
   Plus,
   RefreshCw,
   ToggleLeft,
@@ -16,26 +15,14 @@ import { toast } from "sonner";
 
 import { accessService } from "../../../shared/services/platform-access-service";
 import type { PermissionListParams, RoleStatus } from "../../../shared/types/platform-access";
-import "../access.css";
-
+import { Button, Modal, StatusBadge } from "../../../shared/ui";
 import {
-  Alert,
-  Badge,
-  Button,
-  Modal,
-  FormField,
-  Input,
-  Textarea,
-  StatusBadge,
-  SearchInput,
-} from "../../../shared/ui";
-import {
-  DataTable,
   FilterSelect,
 } from "../../../shared/crud";
 import type { DataTableColumn } from "../../../shared/crud";
 import { useDebouncedValue } from "../../../shared/lib/hooks/useDebouncedValue";
 import { getApiErrorMessage } from "../../../shared/lib/api-error";
+import { OolaDataTable, OolaSearch, OolaAlert, OolaBadge, OolaFormField, OolaInput, OolaTextarea } from "../../../components";
 
 const moduleOptionsFrom = (items: Array<{ module: string }>) =>
   [...new Set(items.map((item) => item.module))].sort();
@@ -149,9 +136,9 @@ const PermissionsPage = () => {
       key: "system",
       header: "Type",
       render: (permission) => (
-        <Badge tone={permission.is_system ? "info" : "neutral"}>
+        <OolaBadge variant={permission.is_system ? "info" : "neutral"}>
           {permission.is_system ? "System" : "Custom"}
-        </Badge>
+        </OolaBadge>
       ),
     },
     {
@@ -184,11 +171,11 @@ const PermissionsPage = () => {
   return (
     <div className="institution-directory">
       <div className="institution-directory-toolbar">
-        <SearchInput
-          icon={KeyRound}
+        <OolaSearch
           placeholder="Search by code, name or description..."
           value={searchInput}
           onChange={(event) => setSearchInput(event.target.value)}
+          onClear={() => setSearchInput("")}
           aria-label="Search permissions"
         />
 
@@ -241,23 +228,27 @@ const PermissionsPage = () => {
         </Button>
       </div>
 
-      {actionError && <Alert tone="error">{actionError}</Alert>}
+      {actionError && <OolaAlert variant="error">{actionError}</OolaAlert>}
       {permissionsQuery.isError && (
-        <Alert tone="error">
+        <OolaAlert variant="error">
           Unable to load the permission catalogue.{" "}
           <button type="button" onClick={() => void permissionsQuery.refetch()}>
             Retry
           </button>
-        </Alert>
+        </OolaAlert>
       )}
 
-      <DataTable
-        columns={columns}
-        rows={items}
-        rowKey={(item) => item.id}
+      <OolaDataTable
+        columns={columns.map(({ align, ...column }) => ({
+          ...column,
+          className: align === "right" ? "oola-data-table__cell--right" : column.className,
+        }))}
+        data={items}
+        getRowKey={(item) => item.id}
         loading={permissionsQuery.isLoading}
-        error={permissionsQuery.isError ? "Catalogue could not be loaded." : null}
+        error={permissionsQuery.isError ? "Catalogue could not be loaded." : undefined}
         emptyMessage="No permissions match your filters."
+        caption="Permission catalogue"
       />
 
       <div className="pagination-bar access-permission-count">
@@ -287,11 +278,11 @@ const PermissionsPage = () => {
           </>
         }
       >
-        {actionError && <Alert tone="error">{actionError}</Alert>}
+        {actionError && <OolaAlert variant="error">{actionError}</OolaAlert>}
 
         <form className="auth-form access-create-form">
-          <FormField label="Code" htmlFor="permission-code" required hint="e.g. library.manage — lowercase, dots/underscores only">
-            <Input
+          <OolaFormField label="Code" htmlFor="permission-code" required hint="e.g. library.manage — lowercase, dots/underscores only">
+            <OolaInput
               id="permission-code"
               placeholder="e.g. library.manage"
               value={newPermission.code}
@@ -299,10 +290,10 @@ const PermissionsPage = () => {
                 setNewPermission((p) => ({ ...p, code: event.target.value }))
               }
             />
-          </FormField>
+          </OolaFormField>
 
-          <FormField label="Display Name" htmlFor="permission-name" required>
-            <Input
+          <OolaFormField label="Display Name" htmlFor="permission-name" required>
+            <OolaInput
               id="permission-name"
               placeholder="e.g. Manage library services"
               value={newPermission.name}
@@ -310,10 +301,10 @@ const PermissionsPage = () => {
                 setNewPermission((p) => ({ ...p, name: event.target.value }))
               }
             />
-          </FormField>
+          </OolaFormField>
 
-          <FormField label="Module" htmlFor="permission-module" required>
-            <Input
+          <OolaFormField label="Module" htmlFor="permission-module" required>
+            <OolaInput
               id="permission-module"
               placeholder="e.g. library"
               value={newPermission.module}
@@ -321,10 +312,10 @@ const PermissionsPage = () => {
                 setNewPermission((p) => ({ ...p, module: event.target.value }))
               }
             />
-          </FormField>
+          </OolaFormField>
 
-          <FormField label="Description" htmlFor="permission-description">
-            <Textarea
+          <OolaFormField label="Description" htmlFor="permission-description">
+            <OolaTextarea
               id="permission-description"
               rows={2}
               placeholder="What this permission allows"
@@ -333,7 +324,7 @@ const PermissionsPage = () => {
                 setNewPermission((p) => ({ ...p, description: event.target.value }))
               }
             />
-          </FormField>
+          </OolaFormField>
         </form>
       </Modal>
     </div>

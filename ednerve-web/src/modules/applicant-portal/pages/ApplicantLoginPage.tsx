@@ -1,12 +1,11 @@
+import { OolaAlert, OolaFormField, OolaInput } from "../../../components";
 import { useState, type FormEvent } from "react";
 import { Link, useNavigate, useParams, useSearchParams } from "react-router-dom";
 import { Eye, EyeOff, LogIn, ShieldCheck } from "lucide-react";
 import { useApplicantAuth } from "../auth-context";
 import { getApplicantApiError } from "../api-error";
-import { Alert, Button, FormField, Input } from "../../../shared/ui";
+import { Button } from "../../../shared/ui";
 import logo from "../../../assets/brand/oolaednerve-logo-light.svg";
-import "../applicant-portal.css";
-
 export default function ApplicantLoginPage() {
   const { institutionCode = "" } = useParams();
   const [searchParams] = useSearchParams();
@@ -41,18 +40,18 @@ export default function ApplicantLoginPage() {
           <h1 className="public-portal-title">Welcome back</h1>
           <p className="public-portal-subtitle">Sign in to continue to your applicant account.</p>
           <form className="applicant-auth-form" onSubmit={submit}>
-            <FormField label="Email address" htmlFor="email" required>
-              <Input id="email" type="email" value={email} onChange={e => setEmail(e.target.value)} autoComplete="username" required />
-            </FormField>
-            <FormField label="Password" htmlFor="password" required>
+            <OolaFormField label="Email address" htmlFor="email" required>
+              <OolaInput id="email" type="email" value={email} onChange={e => setEmail(e.target.value)} autoComplete="username" required />
+            </OolaFormField>
+            <OolaFormField label="Password" htmlFor="password" required>
               <div className="applicant-password-control">
-                <Input id="password" type={showPassword ? "text" : "password"} value={password} onChange={e => setPassword(e.target.value)} autoComplete="current-password" required />
+                <OolaInput id="password" type={showPassword ? "text" : "password"} value={password} onChange={e => setPassword(e.target.value)} autoComplete="current-password" required />
                 <button type="button" className="applicant-password-toggle" onClick={() => setShowPassword(value => !value)} aria-label={showPassword ? "Hide password" : "Show password"} aria-pressed={showPassword}>
                   {showPassword ? <EyeOff size={17} /> : <Eye size={17} />}
                 </button>
               </div>
-            </FormField>
-            {error && <Alert tone="error">{error}</Alert>}
+            </OolaFormField>
+            {error && <OolaAlert role="alert" variant="error">{error}</OolaAlert>}
             <Button type="submit" fullWidth loading={busy} icon={LogIn}>Sign in</Button>
           </form>
           <div className="applicant-auth-links applicant-auth-links-stack">

@@ -6,7 +6,6 @@ import { useNavigate } from "react-router-dom";
 
 import { useAuth } from "../../../contexts/AuthContext";
 import { useTheme } from "../../../contexts/ThemeProvider";
-import "../auth.css";
 import logo from "../../../assets/brand/oolaednerve-logo.svg";
 import logoLight from "../../../assets/brand/oolaednerve-logo-light.svg";
 

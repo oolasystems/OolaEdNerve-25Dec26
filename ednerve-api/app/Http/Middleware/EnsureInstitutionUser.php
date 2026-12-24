@@ -54,6 +54,30 @@ class EnsureInstitutionUser
         if ($path === 'institution') {
             return $read ? 'institution.settings.view' : 'institution.settings.manage';
         }
+        if ($path === 'external-portal/me' || $path === 'external-portal/profile') {
+            return 'external_examiners.portal';
+        }
+        if (preg_match('#^external-people/\\d+/verify-profile$#', $path)) {
+            return 'external_examiners.manage';
+        }
+        if (preg_match('#^external-examiner-workspace(?:/|$)#', $path)) {
+            return 'external_examiners.portal';
+        }
+        if (preg_match('#^external-examiner-form-templates(?:/|$)#', $path)) {
+            return $read ? 'external_examiners.view' : 'external_examiners.manage';
+        }
+        if (preg_match('#^external-examiner-form-submissions(?:/|$)#', $path)) {
+            return $read ? 'external_examiners.view' : 'external_examiners.manage';
+        }
+        if (preg_match('#^external-examiner-documents(?:/|$)#', $path)) {
+            return $read ? 'external_examiners.view' : 'external_examiners.manage';
+        }
+        if (preg_match('#^external-examiner-assignments(?:/|$)#', $path)) {
+            return $read ? 'external_examiners.view' : 'external_examiners.manage';
+        }
+        if (preg_match('#^external-examiners(?:/|$)#', $path)) {
+            return $read ? 'external_examiners.view' : 'external_examiners.manage';
+        }
         if (str_starts_with($path, 'bulk-data/')) {
             $admissionImport = false;
             if (preg_match('#^bulk-data/admission_applicants(?:/|$)#', $path)) {

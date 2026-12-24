@@ -1,9 +1,10 @@
+import { OolaAlert } from "../../../components";
 import { useEffect, useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { CheckCircle2, Circle, FilePlus2, Search } from "lucide-react";
 import { applicantApi, type AdmissionIntakeOption } from "../../../shared/services/applicant-portal-service";
 import { getApplicantApiError } from "../api-error";
-import { Alert, Button, Card, LoadingState } from "../../../shared/ui";
+import { Button, Card, LoadingState } from "../../../shared/ui";
 
 const PAGE_SIZE = 10;
 
@@ -93,7 +94,7 @@ export default function NewApplicantApplicationPage() {
         <p className="public-portal-subtitle">Find and select the programme and admission intake for which you wish to apply.</p>
       </Card>
 
-      {error && <Alert tone="error">{error}</Alert>}
+      {error && <OolaAlert role="alert" variant="error">{error}</OolaAlert>}
 
       {loading ? <LoadingState message="Loading available programmes and intakes..." /> :
         intakes.length === 0 ? (

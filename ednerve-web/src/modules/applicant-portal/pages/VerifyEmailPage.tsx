@@ -1,11 +1,10 @@
+import { OolaAlert } from "../../../components";
 import { useEffect, useRef, useState } from "react";
 import { Link, useNavigate, useParams, useSearchParams } from "react-router-dom";
 import { applicantApi } from "../../../shared/services/applicant-portal-service";
 import { getApplicantApiError } from "../api-error";
-import { Alert, LoadingState } from "../../../shared/ui";
+import { LoadingState } from "../../../shared/ui";
 import logo from "../../../assets/brand/oolaednerve-logo-light.svg";
-import "../applicant-portal.css";
-
 export default function VerifyEmailPage() {
   const [params] = useSearchParams();
   const { institutionCode: routeInstitutionCode = "" } = useParams();
@@ -17,7 +16,6 @@ export default function VerifyEmailPage() {
   const linkIsComplete = Boolean(token && institutionCode && email);
   const [state, setState] = useState<"loading" | "success" | "error">(linkIsComplete ? "loading" : "error");
   const [message, setMessage] = useState(linkIsComplete ? "" : "The verification link is incomplete.");
-
 
   useEffect(() => {
     if (!linkIsComplete) return;
@@ -49,7 +47,7 @@ export default function VerifyEmailPage() {
           <h1 className="public-portal-title">Verify your email</h1>
           {state === "loading" ? <LoadingState message="Verifying your email..." /> : (
             <>
-              <Alert tone={state === "success" ? "success" : "error"}>{message}</Alert>
+              <OolaAlert role="alert" variant={state === "success" ? "success" : "error"}>{message}</OolaAlert>
               {state === "success" && (
                 <div className="applicant-auth-actions">
                   <p>Your email address is verified. Continue to create your password and activate your applicant account.</p>

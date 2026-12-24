@@ -9,8 +9,6 @@ import {
 import { ROUTE_PATHS } from "../../../app/route-paths";
 import type { AuthUser } from "../../../shared/types/auth";
 import type { AppNotification } from "../../../shared/types/notification";
-import "../notifications.css";
-
 interface NotificationBellProps {
   user: AuthUser;
   isOpen: boolean;

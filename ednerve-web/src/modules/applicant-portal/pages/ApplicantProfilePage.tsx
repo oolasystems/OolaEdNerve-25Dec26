@@ -1,9 +1,10 @@
+import { OolaAlert, OolaFormField, OolaInput } from "../../../components";
 import { useCallback, useEffect, useState, type FormEvent } from "react";
 import { BadgeCheck, Mail, Phone, Save, ShieldCheck, UserRound } from "lucide-react";
 import { applicantApi, type ApplicantProfile } from "../../../shared/services/applicant-portal-service";
 import { getApplicantApiError } from "../api-error";
 import { useApplicantAuth } from "../auth-context";
-import { Alert, Button, Card, FormField, Input, LoadingState } from "../../../shared/ui";
+import { Button, Card, LoadingState } from "../../../shared/ui";
 
 type EditableProfile = { full_name: string; mobile_country_code: string; mobile: string };
 const emptyForm: EditableProfile = { full_name: "", mobile_country_code: "+91", mobile: "" };
@@ -104,7 +105,7 @@ export default function ApplicantProfilePage() {
       <div className="applicant-page">
         <span className="public-portal-eyebrow">Applicant workspace</span>
         <h1 className="public-portal-title">My profile</h1>
-        {error && <Alert tone="error">{error}</Alert>}
+        {error && <OolaAlert role="alert" variant="error">{error}</OolaAlert>}
         <Button variant="secondary" onClick={() => { setLoading(true); void loadProfile(); }}>Try again</Button>
       </div>
     );
@@ -133,8 +134,8 @@ export default function ApplicantProfilePage() {
         </div>
       </Card>
 
-      {error && <Alert tone="error">{error}</Alert>}
-      {message && <Alert tone="success">{message}</Alert>}
+      {error && <OolaAlert role="alert" variant="error">{error}</OolaAlert>}
+      {message && <OolaAlert role="alert" variant="success">{message}</OolaAlert>}
 
       <Card className="applicant-profile-edit-card">
         <div className="applicant-profile-card-heading">
@@ -142,20 +143,20 @@ export default function ApplicantProfilePage() {
           <ShieldCheck size={21} aria-hidden="true" />
         </div>
         <form className="applicant-profile-form" onSubmit={submit}>
-          <FormField label="Full name" htmlFor="full_name" required>
-            <Input id="full_name" value={form.full_name} onChange={event => update("full_name", event.target.value)} autoComplete="name" maxLength={150} required />
-          </FormField>
-          <FormField label="Email address" htmlFor="email">
-            <Input id="email" type="email" value={profile.email || applicant?.email || ""} disabled />
+          <OolaFormField label="Full name" htmlFor="full_name" required>
+            <OolaInput id="full_name" value={form.full_name} onChange={event => update("full_name", event.target.value)} autoComplete="name" maxLength={150} required />
+          </OolaFormField>
+          <OolaFormField label="Email address" htmlFor="email">
+            <OolaInput id="email" type="email" value={profile.email || applicant?.email || ""} disabled />
             <small className="field-hint">Your registered email address cannot be changed here.</small>
-          </FormField>
+          </OolaFormField>
           <div className="applicant-profile-phone-grid">
-            <FormField label="Country calling code" htmlFor="mobile_country_code">
-              <Input id="mobile_country_code" type="tel" value={form.mobile_country_code} onChange={event => update("mobile_country_code", event.target.value)} autoComplete="tel-country-code" maxLength={8} />
-            </FormField>
-            <FormField label="Mobile number" htmlFor="mobile">
-              <Input id="mobile" type="tel" value={form.mobile} onChange={event => update("mobile", event.target.value)} autoComplete="tel-national" maxLength={20} />
-            </FormField>
+            <OolaFormField label="Country calling code" htmlFor="mobile_country_code">
+              <OolaInput id="mobile_country_code" type="tel" value={form.mobile_country_code} onChange={event => update("mobile_country_code", event.target.value)} autoComplete="tel-country-code" maxLength={8} />
+            </OolaFormField>
+            <OolaFormField label="Mobile number" htmlFor="mobile">
+              <OolaInput id="mobile" type="tel" value={form.mobile} onChange={event => update("mobile", event.target.value)} autoComplete="tel-national" maxLength={20} />
+            </OolaFormField>
           </div>
           <div className="applicant-profile-form-actions">
             <p>Changes are saved to your applicant profile.</p>

@@ -1,18 +1,12 @@
+import { OolaAlert, OolaBadge, OolaFormField, OolaInput } from "../../../components";
 import { useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
 import { CheckCircle2, ClipboardCheck, RefreshCw, Save } from "lucide-react";
 import { eligibilityService, qualifyingRouteService, type ProgrammeQualifyingRoute, type InstitutionSubjectOption } from "../../../shared/services/admission-service";
 import type { EligibilityCriteria, EligibilityApplicant } from "../../../shared/services/admission-service";
-import "../admissions.css";
-import {
-  Alert,
-  Badge,
-  Button,
-  FormField,
-  Input,
-  Spinner,
-} from "../../../shared/ui";
+import { Button,
+  Spinner } from "../../../shared/ui";
 import { getApiErrorMessage } from "../../../shared/lib/api-error";
 
 const blankCriteria: EligibilityCriteria = {
@@ -74,7 +68,7 @@ export default function AdmissionEligibilityPage() {
   if (intakesQuery.isError)
     return (
       <div className="admissions-dashboard-state">
-        <Alert tone="error">Unable to load admission intakes.</Alert>
+        <OolaAlert role="alert" variant="error">Unable to load admission intakes.</OolaAlert>
         <Button variant="secondary" onClick={() => void intakesQuery.refetch()}>
           Retry
         </Button>
@@ -103,10 +97,10 @@ export default function AdmissionEligibilityPage() {
         </Button>
       </div>
       {!intakes.length ? (
-        <Alert tone="info">
+        <OolaAlert role="alert" variant="info">
           No admission intakes are available. Create an intake before
           configuring eligibility.
-        </Alert>
+        </OolaAlert>
       ) : (
         <>
           <div className="admissions-eligibility-intake">
@@ -136,9 +130,9 @@ export default function AdmissionEligibilityPage() {
               <p>Loading intake eligibility...</p>
             </div>
           ) : detailQuery.isError || !selected ? (
-            <Alert tone="error">
+            <OolaAlert role="alert" variant="error">
               Unable to load this intake's eligibility details.
-            </Alert>
+            </OolaAlert>
           ) : (
             <>
               <CriteriaConfiguration
@@ -163,16 +157,16 @@ export default function AdmissionEligibilityPage() {
                       assessment.
                     </p>
                   </div>
-                  <Badge>{selected.applications.length} applications</Badge>
+                  <OolaBadge>{selected.applications.length} applications</OolaBadge>
                 </div>
                 {!selected.criteria ? (
-                  <Alert tone="warning">
+                  <OolaAlert role="alert" variant="warning">
                     Save the approved criteria before assessing applicants.
-                  </Alert>
+                  </OolaAlert>
                 ) : selected.applications.length === 0 ? (
-                  <Alert tone="info">
+                  <OolaAlert role="alert" variant="info">
                     No applications have been received for this intake.
-                  </Alert>
+                  </OolaAlert>
                 ) : (
                   <div className="admissions-eligibility-applicants">
                     {selected.applications.map((applicant) => (
@@ -251,16 +245,16 @@ function CriteriaConfiguration({
             intake. Leave fields blank when they do not apply.
           </p>
         </div>
-        <Badge tone={configured ? "success" : "warning"}>
+        <OolaBadge variant={configured ? "success" : "warning"}>
           {configured ? "Configured" : "Not configured"}
-        </Badge>
+        </OolaBadge>
       </div>
       <div className="admissions-eligibility-form">
-        <FormField
+        <OolaFormField
           label="Minimum qualification level"
           htmlFor="elig-min-qualification"
         >
-          <Input
+          <OolaInput
             id="elig-min-qualification"
             value={criteria.minimum_qualification_level ?? ""}
             onChange={(event) =>
@@ -268,9 +262,9 @@ function CriteriaConfiguration({
             }
             placeholder="e.g. higher_secondary, bachelor, master"
           />
-        </FormField>
-        <FormField label="Minimum percentage" htmlFor="elig-min-percentage">
-          <Input
+        </OolaFormField>
+        <OolaFormField label="Minimum percentage" htmlFor="elig-min-percentage">
+          <OolaInput
             id="elig-min-percentage"
             type="number"
             min="0"
@@ -285,12 +279,12 @@ function CriteriaConfiguration({
             }
             placeholder="Not applicable"
           />
-        </FormField>
-        <FormField
+        </OolaFormField>
+        <OolaFormField
           label="Required entrance examination"
           htmlFor="elig-entrance-exam"
         >
-          <Input
+          <OolaInput
             id="elig-entrance-exam"
             value={criteria.entrance_exam_name ?? ""}
             onChange={(event) =>
@@ -298,9 +292,9 @@ function CriteriaConfiguration({
             }
             placeholder="e.g. JEE Main, CUET-PG"
           />
-        </FormField>
-        <FormField label="Minimum percentile" htmlFor="elig-min-percentile">
-          <Input
+        </OolaFormField>
+        <OolaFormField label="Minimum percentile" htmlFor="elig-min-percentile">
+          <OolaInput
             id="elig-min-percentile"
             type="number"
             min="0"
@@ -315,7 +309,7 @@ function CriteriaConfiguration({
             }
             placeholder="Not applicable"
           />
-        </FormField>
+        </OolaFormField>
         <label className="admissions-eligibility-checkbox">
           <input
             type="checkbox"
@@ -327,7 +321,7 @@ function CriteriaConfiguration({
           Require supporting documents to be verified
         </label>
       </div>
-      <FormField label="Administrator notes" htmlFor="elig-admin-notes">
+      <OolaFormField label="Administrator notes" htmlFor="elig-admin-notes">
         <textarea
           id="elig-admin-notes"
           className="admissions-eligibility-notes"
@@ -336,7 +330,7 @@ function CriteriaConfiguration({
           rows={2}
           placeholder="Reference policy, ordinance or approval details"
         />
-      </FormField>
+      </OolaFormField>
       <div className="admissions-eligibility-actions">
         <Button
           onClick={() => saveMutation.mutate()}
@@ -349,7 +343,6 @@ function CriteriaConfiguration({
     </section>
   );
 }
-
 
 function QualifyingRoutesEditor({
   programmeId,
@@ -422,27 +415,27 @@ function QualifyingRoutesEditor({
             Every required subject must be present in the applicant's marksheet; any configured route may satisfy eligibility.
           </p>
         </div>
-        <Badge tone={routes.length ? "success" : "warning"}>{routes.length ? `${routes.length} routes` : "Not configured"}</Badge>
+        <OolaBadge variant={routes.length ? "success" : "warning"}>{routes.length ? `${routes.length} routes` : "Not configured"}</OolaBadge>
       </div>
       {routesQuery.isLoading || subjectsQuery.isLoading ? (
         <div className="dashboard-state"><Spinner size={18} /><p>Loading qualifying master...</p></div>
       ) : routesQuery.isError || subjectsQuery.isError ? (
-        <Alert tone="error">Unable to load programme routes or the institution Subject Master.</Alert>
+        <OolaAlert role="alert" variant="error">Unable to load programme routes or the institution Subject Master.</OolaAlert>
       ) : (
         <>
           {!subjects.length ? (
-            <Alert tone="warning">No active subjects found. Add Physics, Chemistry, Mathematics and other qualifying subjects to the institution Subject Master first.</Alert>
+            <OolaAlert role="alert" variant="warning">No active subjects found. Add Physics, Chemistry, Mathematics and other qualifying subjects to the institution Subject Master first.</OolaAlert>
           ) : null}
           {routes.map((route, routeIndex) => (
             <div className="admissions-eligibility-panel" key={route.id ?? route.route_code} style={{ marginTop: 12 }}>
               <div className="admissions-eligibility-form">
-                <FormField label="Route code" htmlFor={`qroute-code-${routeIndex}`}>
-                  <Input id={`qroute-code-${routeIndex}`} value={route.route_code} onChange={(e) => updateRoute(routeIndex, { route_code: e.target.value })} />
-                </FormField>
-                <FormField label="Route name" htmlFor={`qroute-name-${routeIndex}`}>
-                  <Input id={`qroute-name-${routeIndex}`} value={route.route_name} onChange={(e) => updateRoute(routeIndex, { route_name: e.target.value })} placeholder="e.g. Higher Secondary - Science (PCM)" />
-                </FormField>
-                <FormField label="Qualification level" htmlFor={`qroute-level-${routeIndex}`}>
+                <OolaFormField label="Route code" htmlFor={`qroute-code-${routeIndex}`}>
+                  <OolaInput id={`qroute-code-${routeIndex}`} value={route.route_code} onChange={(e) => updateRoute(routeIndex, { route_code: e.target.value })} />
+                </OolaFormField>
+                <OolaFormField label="Route name" htmlFor={`qroute-name-${routeIndex}`}>
+                  <OolaInput id={`qroute-name-${routeIndex}`} value={route.route_name} onChange={(e) => updateRoute(routeIndex, { route_name: e.target.value })} placeholder="e.g. Higher Secondary - Science (PCM)" />
+                </OolaFormField>
+                <OolaFormField label="Qualification level" htmlFor={`qroute-level-${routeIndex}`}>
                   <select id={`qroute-level-${routeIndex}`} value={route.qualification_level} onChange={(e) => updateRoute(routeIndex, { qualification_level: e.target.value })}>
                     <option value="higher_secondary">Higher Secondary / Class XII</option>
                     <option value="diploma">Diploma</option>
@@ -451,19 +444,19 @@ function QualifyingRoutesEditor({
                     <option value="postgraduate">Postgraduate</option>
                     <option value="other">Other</option>
                   </select>
-                </FormField>
-                <FormField label="Admission route type" htmlFor={`qroute-entry-type-${routeIndex}`}>
+                </OolaFormField>
+                <OolaFormField label="Admission route type" htmlFor={`qroute-entry-type-${routeIndex}`}>
                   <select id={`qroute-entry-type-${routeIndex}`} value={route.entry_type} onChange={(e) => updateRoute(routeIndex, { entry_type: e.target.value as "regular" | "lateral_entry" })}>
                     <option value="regular">Regular entry</option>
                     <option value="lateral_entry">Lateral entry</option>
                   </select>
-                </FormField>
-                <FormField label="Stream / discipline (optional)" htmlFor={`qroute-stream-${routeIndex}`}>
-                  <Input id={`qroute-stream-${routeIndex}`} value={route.stream_or_discipline ?? ""} onChange={(e) => updateRoute(routeIndex, { stream_or_discipline: e.target.value })} placeholder="e.g. Science, Engineering, Mechanical Engineering" />
-                </FormField>
-                <FormField label="Minimum aggregate percentage (optional)" htmlFor={`qroute-min-${routeIndex}`}>
-                  <Input id={`qroute-min-${routeIndex}`} type="number" min="0" max="100" step="0.01" value={route.minimum_percentage ?? ""} onChange={(e) => updateRoute(routeIndex, { minimum_percentage: e.target.value === "" ? null : Number(e.target.value) })} />
-                </FormField>
+                </OolaFormField>
+                <OolaFormField label="Stream / discipline (optional)" htmlFor={`qroute-stream-${routeIndex}`}>
+                  <OolaInput id={`qroute-stream-${routeIndex}`} value={route.stream_or_discipline ?? ""} onChange={(e) => updateRoute(routeIndex, { stream_or_discipline: e.target.value })} placeholder="e.g. Science, Engineering, Mechanical Engineering" />
+                </OolaFormField>
+                <OolaFormField label="Minimum aggregate percentage (optional)" htmlFor={`qroute-min-${routeIndex}`}>
+                  <OolaInput id={`qroute-min-${routeIndex}`} type="number" min="0" max="100" step="0.01" value={route.minimum_percentage ?? ""} onChange={(e) => updateRoute(routeIndex, { minimum_percentage: e.target.value === "" ? null : Number(e.target.value) })} />
+                </OolaFormField>
                 <label className="admissions-eligibility-checkbox">
                   <input type="checkbox" checked={route.is_active} onChange={(e) => updateRoute(routeIndex, { is_active: e.target.checked })} /> Active route
                 </label>
@@ -474,7 +467,7 @@ function QualifyingRoutesEditor({
               </div>
               {route.subjects.map((subject, subjectIndex) => (
                 <div className="admissions-eligibility-form" key={`${routeIndex}-${subjectIndex}`}>
-                  <FormField label="Subject Master" htmlFor={`qroute-${routeIndex}-subject-${subjectIndex}`}>
+                  <OolaFormField label="Subject Master" htmlFor={`qroute-${routeIndex}-subject-${subjectIndex}`}>
                     <select id={`qroute-${routeIndex}-subject-${subjectIndex}`} value={subject.subject_id || ""} onChange={(e) => {
                       const selected = subjects.find((item) => item.id === Number(e.target.value));
                       updateSubject(routeIndex, subjectIndex, {
@@ -486,15 +479,15 @@ function QualifyingRoutesEditor({
                       <option value="">Select subject</option>
                       {subjects.map((item: InstitutionSubjectOption) => <option key={item.id} value={item.id}>{item.code} · {item.name}</option>)}
                     </select>
-                  </FormField>
-                  <FormField label="Requirement" htmlFor={`qroute-${routeIndex}-requirement-${subjectIndex}`}>
+                  </OolaFormField>
+                  <OolaFormField label="Requirement" htmlFor={`qroute-${routeIndex}-requirement-${subjectIndex}`}>
                     <select id={`qroute-${routeIndex}-requirement-${subjectIndex}`} value={subject.requirement_type} onChange={(e) => updateSubject(routeIndex, subjectIndex, { requirement_type: e.target.value as "required" | "optional" })}>
                       <option value="required">Required</option><option value="optional">Optional</option>
                     </select>
-                  </FormField>
-                  <FormField label="Minimum subject percentage (optional)" htmlFor={`qroute-${routeIndex}-subject-min-${subjectIndex}`}>
-                    <Input id={`qroute-${routeIndex}-subject-min-${subjectIndex}`} type="number" min="0" max="100" step="0.01" value={subject.minimum_percentage ?? ""} onChange={(e) => updateSubject(routeIndex, subjectIndex, { minimum_percentage: e.target.value === "" ? null : Number(e.target.value) })} />
-                  </FormField>
+                  </OolaFormField>
+                  <OolaFormField label="Minimum subject percentage (optional)" htmlFor={`qroute-${routeIndex}-subject-min-${subjectIndex}`}>
+                    <OolaInput id={`qroute-${routeIndex}-subject-min-${subjectIndex}`} type="number" min="0" max="100" step="0.01" value={subject.minimum_percentage ?? ""} onChange={(e) => updateSubject(routeIndex, subjectIndex, { minimum_percentage: e.target.value === "" ? null : Number(e.target.value) })} />
+                  </OolaFormField>
                   <Button size="sm" variant="ghost" onClick={() => removeSubject(routeIndex, subjectIndex)}>Remove</Button>
                 </div>
               ))}
@@ -539,9 +532,9 @@ function ApplicantCard({
             {applicant.status.replaceAll("_", " ")}
           </small>
         </div>
-        <Badge tone={tone}>
+        <OolaBadge variant={tone}>
           {statusLabel[applicant.assessment?.status ?? "pending_verification"]}
-        </Badge>
+        </OolaBadge>
       </div>
       <div className="admissions-eligibility-evidence">
         <div>
@@ -583,8 +576,8 @@ function ApplicantCard({
           {applicant.assessment.checks.map((check, index) => (
             <li key={`${check.criterion}-${index}`}>
               <span>{check.criterion}</span>
-              <Badge
-                tone={
+              <OolaBadge
+                variant={
                   check.result === "met"
                     ? "success"
                     : check.result === "not_met"
@@ -593,7 +586,7 @@ function ApplicantCard({
                 }
               >
                 {check.result.replaceAll("_", " ")}
-              </Badge>
+              </OolaBadge>
               <small>{check.detail}</small>
             </li>
           ))}

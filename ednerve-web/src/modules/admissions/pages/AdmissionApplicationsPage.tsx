@@ -1,5 +1,6 @@
+import { OolaDataTable } from "../../../components";
+import { OolaAlert, OolaBadge } from "../../../components";
 import { useState } from "react";
-import "../admissions.css";
 import {
   Search,
   X,
@@ -32,13 +33,8 @@ import { useDebouncedValue } from "../../../shared/lib/hooks/useDebouncedValue";
 import { getApiErrorMessage } from "../../../shared/lib/api-error";
 import BulkDataPanel from "../../../shared/bulk-data/BulkDataPanel";
 
-import {
-  DataTable,
-  FilterSelect,
-  PaginationControls,
-} from "../../../shared/crud";
-import type { DataTableColumn } from "../../../shared/crud";
-import { Alert, Badge, Button, Modal, SearchInput } from "../../../shared/ui";
+import { FilterSelect, PaginationControls } from "../../../shared/crud";
+import { Button, Modal, SearchInput } from "../../../shared/ui";
 
 const STATUS_META: Record<
   ApplicationStatus,
@@ -369,7 +365,7 @@ const AdmissionApplicationsPage = () => {
   const selectedStatus = selected ? String(selected.status) : "";
   const review = detailQuery.data?.review;
 
-  const columns: DataTableColumn<ApplicationRow>[] = [
+  const columns: import("../../../components").OolaDataTableColumn<ApplicationRow>[] = [
     {
       key: "application",
       header: (
@@ -455,7 +451,7 @@ const AdmissionApplicationsPage = () => {
       header: "Status",
       render: (row) => {
         const meta = getApplicationStatusMeta(row.status);
-        return <Badge tone={meta.tone}>{meta.label}</Badge>;
+        return <OolaBadge variant={meta.tone}>{meta.label}</OolaBadge>;
       },
     },
     {
@@ -469,15 +465,15 @@ const AdmissionApplicationsPage = () => {
         return (
           <div className="admissions-queue-document-state">
             {pending > 0 ? (
-              <Badge tone="warning">{pending} pending</Badge>
+              <OolaBadge variant="warning">{pending} pending</OolaBadge>
             ) : null}
             {returned > 0 ? (
-              <Badge tone="danger">{returned} returned</Badge>
+              <OolaBadge variant="danger">{returned} returned</OolaBadge>
             ) : null}
             {total > 0 && pending === 0 && returned === 0 ? (
-              <Badge tone="success">
+              <OolaBadge variant="success">
                 {verified}/{total} verified
-              </Badge>
+              </OolaBadge>
             ) : null}
             {total === 0 ? (
               <span className="admissions-mono">No files</span>
@@ -502,7 +498,7 @@ const AdmissionApplicationsPage = () => {
   return (
     <>
       {applicationsQuery.isError && (
-        <Alert tone="error" className="admissions-error">
+        <OolaAlert role="alert" variant="error" className="admissions-error">
           Unable to load applications. Please try again.
           <button
             type="button"
@@ -510,7 +506,7 @@ const AdmissionApplicationsPage = () => {
           >
             Retry
           </button>
-        </Alert>
+        </OolaAlert>
       )}
 
       {canReview && (
@@ -590,10 +586,10 @@ const AdmissionApplicationsPage = () => {
         </FilterSelect>
       </div>
 
-      <DataTable<ApplicationRow>
+      <OolaDataTable
         columns={columns}
-        rows={applications}
-        rowKey={(row) => row.id}
+        data={applications}
+        getRowKey={(row) => row.id}
         loading={applicationsQuery.isLoading}
         error={
           applicationsQuery.isError ? "Applications could not be loaded." : null
@@ -761,12 +757,12 @@ const AdmissionApplicationsPage = () => {
         {detailQuery.isLoading ? (
           <p>Loading application details...</p>
         ) : detailQuery.isError ? (
-          <Alert tone="error" className="admissions-error">
+          <OolaAlert role="alert" variant="error" className="admissions-error">
             Unable to load this application. Please try again.
             <button type="button" onClick={() => void detailQuery.refetch()}>
               Retry
             </button>
-          </Alert>
+          </OolaAlert>
         ) : !selected ? (
           <p>Application details are unavailable.</p>
         ) : (
@@ -781,9 +777,9 @@ const AdmissionApplicationsPage = () => {
                   {selected.application_number}
                 </div>
               </div>
-              <Badge tone={getApplicationStatusMeta(selected.status).tone}>
+              <OolaBadge variant={getApplicationStatusMeta(selected.status).tone}>
                 {getApplicationStatusMeta(selected.status).label}
-              </Badge>
+              </OolaBadge>
             </div>
 
             {canViewDocuments && review?.can_view_documents && (
@@ -994,8 +990,6 @@ const AdmissionApplicationsPage = () => {
               </section>
             )}
 
-
-
             {(review?.form_sections ?? []).map((section) => (
               <section className="admissions-review-section" key={section.id}>
                 <h3>{section.title}</h3>
@@ -1140,8 +1134,8 @@ const AdmissionApplicationsPage = () => {
                               ? `${(document.file_size / 1024).toFixed(0)} KB`
                               : "Size unavailable"}
                           </small>
-                          <Badge
-                            tone={
+                          <OolaBadge
+                            variant={
                               document.verification_status === "verified"
                                 ? "success"
                                 : document.verification_status === "returned"
@@ -1150,7 +1144,7 @@ const AdmissionApplicationsPage = () => {
                             }
                           >
                             {document.verification_status.replaceAll("_", " ")}
-                          </Badge>
+                          </OolaBadge>
                           {document.reviewed_at && (
                             <small>
                               Reviewed:{" "}
@@ -1253,8 +1247,8 @@ const AdmissionApplicationsPage = () => {
                   <div className="admissions-clarification-card" key={item.id}>
                     <div>
                       <strong>{item.request_text}</strong>
-                      <Badge
-                        tone={
+                      <OolaBadge
+                        variant={
                           item.status === "resolved"
                             ? "success"
                             : item.status === "responded"
@@ -1263,7 +1257,7 @@ const AdmissionApplicationsPage = () => {
                         }
                       >
                         {item.status}
-                      </Badge>
+                      </OolaBadge>
                     </div>
                     {item.requested_fields.length > 0 && (
                       <small>

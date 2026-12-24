@@ -16,6 +16,7 @@ class DatabaseSeeder extends Seeder
             AdmissionWorkflowPermissionSeeder::class,
             AcademicUnitSeeder::class,
             UserSeeder::class,
+            ExternalExaminerSeeder::class,
             AcademicSnapshotSeeder::class,
 
             // Apply the JSPM BTCSE Semester I source curriculum after the

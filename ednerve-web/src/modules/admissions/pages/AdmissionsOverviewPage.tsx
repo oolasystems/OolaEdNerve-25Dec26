@@ -1,3 +1,4 @@
+import { OolaAlert, OolaBadge } from "../../../components";
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "react-router-dom";
 import {
@@ -11,8 +12,7 @@ import {
 } from "lucide-react";
 
 import { admissionService } from "../../../shared/services/admission-service";
-import "../admissions.css";
-import { Alert, Badge, Button, Spinner } from "../../../shared/ui";
+import { Button, Spinner } from "../../../shared/ui";
 
 const numberFormat = new Intl.NumberFormat();
 const dateFormat = new Intl.DateTimeFormat(undefined, { day: "numeric", month: "short", year: "numeric" });
@@ -41,7 +41,7 @@ const AdmissionsOverviewPage = () => {
   if (query.isError || !query.data) {
     return (
       <div className="admissions-dashboard-state">
-        <Alert tone="error">Unable to load the admissions overview.</Alert>
+        <OolaAlert role="alert" variant="error">Unable to load the admissions overview.</OolaAlert>
         <Button variant="secondary" onClick={() => void query.refetch()}><RefreshCw size={15} /> Retry</Button>
       </div>
     );
@@ -120,7 +120,7 @@ const AdmissionsOverviewPage = () => {
                 return <div className="admissions-intake-row" key={intake.id}>
                   <div className="admissions-intake-row-heading">
                     <div><strong>{intake.programme?.name ?? intake.name}</strong><small>{intake.session?.name ?? "Academic session not set"} · {intake.applications_count} applications</small></div>
-                    <Badge tone={intake.status === "open" ? "success" : "neutral"}>{intake.status === "open" ? "Open" : "Closed"}</Badge>
+                    <OolaBadge variant={intake.status === "open" ? "success" : "neutral"}>{intake.status === "open" ? "Open" : "Closed"}</OolaBadge>
                   </div>
                   <div className="admissions-progress-track"><span style={{ width: `${percent}%` }} /></div>
                   <div className="admissions-intake-capacity"><span>{intake.enrolled_count} / {intake.seat_capacity} enrolled</span><span>{intake.seats_remaining} seats remaining</span></div>
@@ -144,7 +144,7 @@ const AdmissionsOverviewPage = () => {
               const meta = STATUS[application.status] ?? { label: application.status.replaceAll("_", " "), tone: "neutral" as const };
               return <Link className="admissions-recent-row" to="/institution/admissions/applications" key={application.id}>
                 <div><strong>{application.applicant_name}</strong><small>{application.application_number} · {application.programme ?? "Programme unavailable"}</small></div>
-                <div className="admissions-recent-meta"><Badge tone={meta.tone}>{meta.label}</Badge><small>{dateFormat.format(new Date(application.created_at))}</small></div>
+                <div className="admissions-recent-meta"><OolaBadge variant={meta.tone}>{meta.label}</OolaBadge><small>{dateFormat.format(new Date(application.created_at))}</small></div>
               </Link>;
             })}
           </div>

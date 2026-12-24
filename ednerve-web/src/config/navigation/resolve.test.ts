@@ -70,10 +70,17 @@ describe("config/navigation/resolve", () => {
     );
 
     expect(examinerSection?.title).toBe("EXTERNAL EXAMINER MANAGEMENT");
-    expect(examinerSection?.items).toHaveLength(1);
-    expect(examinerSection?.items[0].id).toBe("external-examiner-management");
+    expect(examinerSection?.items.map((item) => item.id)).toEqual([
+      "external-examiner-management",
+      "external-examiner-forms",
+      "my-examiner-workspace",
+    ]);
     expect(examinerItem?.area.id).toBe("examinations");
     expect(examinerItem?.item.permissions).toContain("external_examiners.view");
+    expect(findItemByRoute("/institution/examinations/external-examiner-forms")?.item.id)
+      .toBe("external-examiner-forms");
+    expect(findItemByRoute("/institution/examinations/my-examiner-workspace")?.item.id)
+      .toBe("my-examiner-workspace");
     expect(
       examination?.sections
         .find((section) => section.id === "exam-planning-setup")
@@ -123,6 +130,8 @@ describe("config/navigation/resolve", () => {
     expect(section?.title).toBe("EXTERNAL EXAMINER MANAGEMENT");
     expect(section?.items.map((entry) => entry.id)).toEqual([
       "external-examiner-management",
+      "external-examiner-forms",
+      "my-examiner-workspace",
     ]);
     expect(item?.area.id).toBe("examinations");
     expect(item?.item.permissions).toContain("external_examiners.view");
