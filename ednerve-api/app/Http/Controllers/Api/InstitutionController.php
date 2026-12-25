@@ -8,19 +8,23 @@ use App\Http\Requests\IndexInstitutionRequest;
 use App\Http\Requests\StoreInstitutionRequest;
 use App\Http\Requests\UpdateInstitutionRequest;
 use App\Http\Requests\UpdateInstitutionStatusRequest;
+use App\Models\File;
 use App\Models\Institution;
 use App\Models\User;
 use App\Services\AuditService;
+use App\Services\FileStorageService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Storage;
 
 class InstitutionController extends Controller
 {
     use RequiresAccountType;
 
     public function __construct(
-        private readonly AuditService $audit
+        private readonly AuditService $audit,
+        private readonly FileStorageService $storage
     ) {}
 
     public function dashboard(Request $request)
@@ -430,6 +434,108 @@ class InstitutionController extends Controller
 
         return response()->json([
             'message' => 'Institution status updated successfully.',
+            'institution' => $institution->fresh(),
+        ]);
+    }
+
+    /**
+     * Upload/replace the institution logo.
+     * Institution Administrator only.
+     */
+    public function uploadLogo(Request $request)
+    {
+        $this->ensureInstitutionAdmin($request);
+
+        $request->validate([
+            'logo' => ['required', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
+        ]);
+
+        $institution = $request->user()->institution()->firstOrFail();
+        $oldLogo = $institution->logo_path;
+
+        // Remove previous logo file if tracked in file_metadata.
+        $fileRecord = File::where('collection', 'institution_logo')
+            ->where('institution_id', $institution->id)
+            ->where('is_current', true)
+            ->first();
+
+        if ($fileRecord) {
+            $this->storage->remove($fileRecord->id, $request->user());
+        } elseif ($oldLogo && str_starts_with($oldLogo, 'institution-logos/' . $institution->id . '/')) {
+            Storage::disk('public')->delete($oldLogo);
+        }
+
+        $stored = $this->storage->upload(
+            $request->file('logo'),
+            'institution_logo',
+            $request->user()->id,
+            $institution->id,
+            []
+        );
+
+        $institution->forceFill(['logo_path' => $stored->path])->save();
+
+        $this->audit->record(
+            $request,
+            'institution.logo.updated',
+            'institution',
+            $institution,
+            ['logo_path' => $oldLogo],
+            ['logo_path' => $stored->path, 'file_id' => $stored->id],
+            'Institution logo updated.',
+            $institution->id,
+            $request->user()->id
+        );
+
+        return response()->json([
+            'message' => 'Institution logo uploaded successfully.',
+            'logo_path' => $stored->path,
+            'logo_url' => $stored->publicUrl(),
+            'file_id' => $stored->id,
+            'institution' => $institution->fresh(),
+        ], 201);
+    }
+
+    /**
+     * Remove the institution logo.
+     * Institution Administrator only.
+     */
+    public function removeLogo(Request $request)
+    {
+        $this->ensureInstitutionAdmin($request);
+
+        $institution = $request->user()->institution()->firstOrFail();
+        $oldLogo = $institution->logo_path;
+
+        $fileRecord = File::where('collection', 'institution_logo')
+            ->where('institution_id', $institution->id)
+            ->where('is_current', true)
+            ->first();
+
+        if ($fileRecord) {
+            $this->storage->remove($fileRecord->id, $request->user());
+        } elseif ($oldLogo && str_starts_with($oldLogo, 'institution-logos/' . $institution->id . '/')) {
+            Storage::disk('public')->delete($oldLogo);
+        }
+
+        $institution->forceFill(['logo_path' => null])->save();
+
+        $this->audit->record(
+            $request,
+            'institution.logo.removed',
+            'institution',
+            $institution,
+            ['logo_path' => $oldLogo],
+            null,
+            'Institution logo removed.',
+            $institution->id,
+            $request->user()->id
+        );
+
+        return response()->json([
+            'message' => 'Institution logo removed successfully.',
+            'logo_path' => null,
+            'logo_url' => null,
             'institution' => $institution->fresh(),
         ]);
     }

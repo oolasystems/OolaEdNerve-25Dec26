@@ -1,56 +1,58 @@
+/* Visiting Faculty module styles — Academic module */
 .visiting-faculty-page {
     display: grid;
-    gap: 1rem;
-    padding: 0;
-    color: var(--foreground)
+    gap: var(--space-4);
+    min-width: 0;
+    color: var(--text-primary);
 }
 
 .visiting-faculty-header {
     display: flex;
     align-items: flex-start;
     justify-content: space-between;
-    gap: 1rem
+    gap: var(--space-4);
 }
 
 .visiting-faculty-header h1 {
     font-size: 1.35rem;
     font-weight: 650;
-    margin: 0
+    margin: 0;
+    color: var(--text-primary);
 }
 
 .visiting-faculty-header p,
 .vf-note {
-    color: var(--muted-foreground);
+    color: var(--text-secondary);
     font-size: .875rem;
-    margin: .25rem 0 0
+    margin: .25rem 0 0;
 }
 
 .vf-panel {
     border: 1px solid var(--border);
-    border-radius: .5rem;
-    padding: 1rem;
-    background: var(--card, transparent);
+    border-radius: var(--radius-sm);
+    padding: var(--space-3);
+    background: var(--card);
     display: grid;
-    gap: 1rem
+    gap: var(--space-2);
 }
 
 .vf-panel h2 {
     font-size: 1rem;
     font-weight: 600;
-    margin: 0
+    margin: 0;
 }
 
 .vf-form-grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: .8rem
+    gap: .8rem;
 }
 
 .vf-form-grid label {
     display: grid;
     gap: .35rem;
     font-size: .8rem;
-    color: var(--muted-foreground)
+    color: var(--text-secondary);
 }
 
 .vf-form-grid input,
@@ -60,9 +62,9 @@
     border: 1px solid var(--border);
     border-radius: .35rem;
     padding: .55rem .65rem;
-    background: transparent;
-    color: var(--foreground);
-    font: inherit
+    background: var(--surface-secondary);
+    color: var(--text-primary);
+    font: inherit;
 }
 
 .vf-actions,
@@ -70,7 +72,7 @@
     display: flex;
     align-items: center;
     gap: .5rem;
-    flex-wrap: wrap
+    flex-wrap: wrap;
 }
 
 .vf-button,
@@ -79,28 +81,28 @@
     border-radius: .35rem;
     padding: .5rem .75rem;
     background: transparent;
-    color: var(--foreground);
-    font-size: .85rem
+    color: var(--text-primary);
+    font-size: .85rem;
 }
 
 .vf-button:disabled,
 .vf-row-actions button:disabled {
     opacity: .45;
-    cursor: not-allowed
+    cursor: not-allowed;
 }
 
 .vf-button-muted {
-    background: var(--muted, transparent)
+    background: var(--surface-secondary);
 }
 
 .vf-table-wrap {
-    overflow-x: auto
+    overflow-x: auto;
 }
 
 .vf-table {
     width: 100%;
     border-collapse: collapse;
-    font-size: .85rem
+    font-size: .85rem;
 }
 
 .vf-table th,
@@ -108,30 +110,30 @@
     text-align: left;
     padding: .7rem .6rem;
     border-bottom: 1px solid var(--border);
-    vertical-align: middle
+    vertical-align: middle;
 }
 
 .vf-table th {
     font-weight: 600;
-    color: var(--muted-foreground);
-    white-space: nowrap
+    color: var(--text-secondary);
+    white-space: nowrap;
 }
 
 .vf-row-actions button {
     display: inline-flex;
     padding: .4rem;
     align-items: center;
-    justify-content: center
+    justify-content: center;
 }
 
 .vf-modal-backdrop {
     position: fixed;
     inset: 0;
     z-index: 1000;
-    background: #0008;
+    background: rgba(15, 23, 42, 0.48);
     display: grid;
     place-items: center;
-    padding: 1rem
+    padding: 1rem;
 }
 
 .vf-modal {
@@ -140,64 +142,64 @@
     overflow: auto;
     border: 1px solid var(--border);
     border-radius: .5rem;
-    background: var(--background);
-    padding: 1rem
+    background: var(--surface);
+    padding: 1rem;
 }
 
 .vf-modal header {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 1rem
+    margin-bottom: 1rem;
 }
 
 .vf-modal h2 {
     font-size: 1.05rem;
-    font-weight: 600
+    font-weight: 600;
+    color: var(--text-primary);
 }
 
 .vf-modal dl {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: .75rem
+    gap: .75rem;
 }
 
 .vf-modal dl div {
     border-bottom: 1px solid var(--border);
-    padding: .45rem 0
+    padding: .45rem 0;
 }
 
 .vf-modal dt {
     text-transform: capitalize;
     font-size: .75rem;
-    color: var(--muted-foreground)
+    color: var(--text-secondary);
 }
 
 .vf-modal dd {
     font-size: .9rem;
     margin: .2rem 0 0;
-    overflow-wrap: anywhere
+    overflow-wrap: anywhere;
 }
 
-@media(max-width:760px) {
+@media (max-width: 760px) {
     .vf-form-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr))
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
     .visiting-faculty-header {
-        flex-direction: column
+        flex-direction: column;
     }
 }
 
-@media(max-width:480px) {
-
+@media (max-width: 480px) {
     .vf-form-grid,
     .vf-modal dl {
-        grid-template-columns: 1fr
+        grid-template-columns: 1fr;
     }
 
     .visiting-faculty-page {
-        padding: .75rem
+        padding: .75rem;
     }
 }
 
@@ -205,5 +207,5 @@
     display: flex;
     align-items: center;
     justify-content: flex-start;
-    gap: .5rem
+    gap: .5rem;
 }

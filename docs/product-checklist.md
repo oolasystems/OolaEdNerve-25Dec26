@@ -3,7 +3,7 @@
 **Document type:** Canonical product requirements and delivery-status register  
 **Product:** OolaEdNerve — AI-ready Higher Education ERP  
 **Owner:** Oola Systems  
-**Status baseline:** 23 December 2026 — External Examiner and External & Visiting Faculty scope update  
+**Status baseline:** 25 December 2026  
 **Scope:** Web application, Mobile application and the EdNerve API platform, including user-facing workflows, backend capabilities, integrations and planned institutional extensions.
 
 ---
@@ -110,8 +110,8 @@ Admissions is a flagship product module. Public applicant journeys, authenticate
 | 14 | Application draft/save | Save and resume an incomplete application. | 95% [L] | Verify persistence, concurrency and expiry behaviour. |
 | 15 | Qualification details | Capture previous qualification and board/university information. | 90% [L] | Validate institution-specific qualification variants. |
 | 16 | Subject-wise marks | Capture qualifying subjects and marks/grades. | 90% [L] | Validate route-specific subjects and numeric precision. |
-| 17 | Document upload | Upload PDF and image documents with type/size validation. | 90% [L] | Verify retries, replacement and persistence. |
-| 18 | Document replacement | Replace a previously uploaded document while retaining correct audit/history. | 90% [L] | Verify final submission references the current document version. |
+| 17 | Document upload | Upload PDF and image documents with type/size validation. | 85% [~] | Applicant upload UI and validation exist; durable storage, metadata linkage, authenticated retrieval and cross-role access require completion and regression. |
+| 18 | Document replacement | Replace a previously uploaded document while retaining correct audit/history. | 75% [~] | Replacement flow exists in part; verify persisted file versions, stale-file cleanup, audit and final-submission linkage. |
 | 19 | AI/OCR extraction | Extract details from marksheets and supporting documents. | 85% [~] | Accuracy, page-level retry and fallback require representative UAT. |
 | 20 | OCR review and pre-population | Present extracted DOB, marks and profile fields for applicant confirmation before saving. | 85% [~] | AI must not silently overwrite applicant-confirmed values. |
 | 21 | Application validation/submission | Validate mandatory fields, documents and eligibility before final submission. | 90% [L] | End-to-end UAT remains. |
@@ -133,6 +133,28 @@ Admissions is a flagship product module. Public applicant journeys, authenticate
 | 37 | Applicant-to-student enrolment | Convert accepted applicant into student identity/enrolment. | 100% [L] | Transactional, retry-safe linkage and PRN allocation reported locally verified. |
 | 38 | PRN allocation | Generate institution-configured student identifiers. | 100% [L] | Mapping-dependent; missing mappings must fail safely without partial enrolment. |
 | 39 | Anonymous submission retirement | Prevent legacy anonymous application creation. | 100% [L] | Retired path reported returning `ACCOUNT_REQUIRED`; verify deployed behaviour. |
+
+## 4A. Cross-module priority — File storage, profile images and generated documents
+
+**Priority:** P0 — complete before starting External & Visiting Faculty Management. This is a shared platform capability required by Admissions, Students, Examinations, Finance, External Examiner Management and future Visiting Faculty workflows.
+
+**Storage policy:** use Laravel's `public` disk (`storage/app/public`, exposed through `public/storage`) only for assets explicitly approved for public delivery, such as institution logos/branding and user profile photos where institutional policy permits. Applicant identity/qualification documents, certificates, marksheets, examiner/faculty evidence and other personal or academic records must use private storage (for example `storage/app/private` or a dedicated private disk) and be delivered only through authenticated, tenant-scoped, permission-checked API endpoints or short-lived authorized downloads. Do not expose sensitive documents through a public symlink or guessable public URLs.
+
+| # | Capability | Product acceptance requirements | Status | Remarks / next action |
+|---:|---|---|---:|---|
+| 1 | Institution branding assets | Upload, replace, preview and remove institution logo and approved branding assets; institution-scoped settings; display logo consistently in ERP shell, login/portal and approved generated documents. | 0% [?] | Audit current institution settings and asset fields; define logo variants, dimensions, validation and fallback branding. |
+| 2 | User profile photos | Upload, crop/preview, replace and remove profile photo; store public-safe image variants; show consistently in profile, user menus and permitted staff/student views. | 0% [?] | Confirm existing profile-photo fields and upload endpoints; enforce image-only MIME/content validation, size limits and tenant ownership. |
+| 3 | Applicant document persistence | Persist each application document with institution, applicant, application, document type, disk/path, MIME, size, checksum, uploader and timestamps. | 0% [?] | Audit current upload implementation; ensure file bytes and DB metadata are committed consistently and survive logout/redeployment. |
+| 4 | Applicant document review and replacement | Applicant can view/replace permitted documents after login; authorised University Admin and Examination Officer can preview/download according to permissions; preserve versions, verification state, reviewer comments and audit. | 0% [?] | Define permission matrix and state transitions; replacement must not silently erase previously reviewed evidence. |
+| 5 | Student document access | Reuse the same document service for converted students; student self-service access is limited to own permitted files; staff access is permission-scoped. | 0% [?] | Reconcile with existing Student Document Vault and avoid creating a second document repository. |
+| 6 | Generated marksheets and certificates | Generate PDF marksheets, transcripts and certificates from approved records/templates; store immutable versioned output privately; retain issuer, issue date, template version, verification identifier and revocation/reissue history. | 0% [?] | Reuse existing certificate issuance where possible; marksheet generation and archival must link to approved result snapshots. |
+| 7 | Secure preview/download | Authenticated preview/download with tenant isolation, record-level authorization, access audit, safe content disposition and expiring links where needed. | 0% [?] | No direct public URLs for private files; verify IDOR and cross-tenant negative tests. |
+| 8 | Retention, cleanup and recovery | Retain superseded versions per policy; safely clean abandoned temporary uploads; define backup/restore, retention and deletion/legal-hold rules. | 0% [?] | Avoid deleting files still referenced by applications, audit history or issued credentials. |
+| 9 | Storage operations and validation | Configure storage disks and symlink, production permissions, upload limits, MIME/content checks, checksum, optional malware scanning, logging and failure recovery. | 0% [?] | Verify local XAMPP and MilesWeb deployment separately; do not assume symlink or filesystem permissions are identical. |
+
+**Delivery sequence:** (1) repository/API/database audit and document classification; (2) storage disks, path conventions and metadata/version model; (3) institution logo and profile photo; (4) applicant uploads, authenticated preview/download and replacement; (5) student vault integration; (6) generated marksheets/certificates; (7) retention, audit, migration/backfill and deployment verification.
+
+**Definition of done:** files persist across sessions and deployments; every record is institution-scoped; private documents cannot be fetched without authentication and record-level permission; profile images and logos render in approved ERP locations; replacement/version history is auditable; generated documents are reproducible from approved source snapshots; API/Web tests cover success, invalid files, unauthorized access, IDOR, tenant isolation, replacement and storage failures; and a complete applicant-to-admission-to-student document journey passes UAT.
 
 ## 5. Web application — Academic core
 
@@ -267,21 +289,23 @@ Finance must use one authoritative fee ledger and allocation model. Student and 
 
 ## 12. Web application — External Examiner Management
 
-The current API/Web source snapshots contain an External Examiner profile/assignment foundation and an institution-side navigation/page entry. These are partial foundations, not a completed examiner portal or end-to-end post-examination workflow. External examiners must receive invitation-based, least-privilege access to their own assignments only.
+**Current delivery status (25 December 2026): partially implemented; not end-to-end complete.** The latest implementation history reports an institution-side examiner directory/profile and assignment foundation, plus partial invitation/portal/profile and online form/document workflow work. Some phase patches were prepared, but full repository quality gates and institution UAT have not been evidenced. Staff-side document preview/download, complete external examiner task execution, post-examination verification and Finance settlement remain open. Do not mark this module complete until the end-to-end acceptance criteria below pass.
 
 | # | Name | Description | Status (%) | Remark |
 |---:|---|---|---:|---|
-| 1 | Examiner directory and profile | Maintain identity, institution/department affiliation, qualifications, subject expertise, contact details, availability and status. | 25% [~] | API model/controller and Web management surface exist in the supplied snapshots; verify full CRUD, validation, document handling and UAT. |
-| 2 | Nomination, empanelment and approval | Nominate, verify eligibility, declare conflicts, approve and maintain appointment history. | 10% [~] | Workflow and separation-of-duties coverage remain to be completed. |
-| 3 | Examination assignment and scheduling | Assign examiners to practical/project/viva/paper assessments; prevent conflicts and over-allocation; maintain schedule and history. | 20% [~] | Assignment foundation exists; verify complete lifecycle and scheduling rules. |
-| 4 | Invitation and acceptance | Send secure invitations; accept/decline; manage expiry, reminders and replacement. | 15% [~] | Invitation response foundation exists; account provisioning and complete invitation lifecycle remain. |
-| 5 | External examiner login and workspace | Provision/activate a dedicated role and show only the examiner's own assignments, deadlines, documents and tasks. | 0% [ ] | Not implemented as a complete authenticated external portal in the supplied source snapshot. |
-| 6 | Examination attendance and joint verification | Record attendance/absentees and joint internal/external verification, with controlled corrections. | 0% [ ] | Add configurable institution/exam-type forms and evidence. |
-| 7 | Marks statement and verification | Freeze submitted marks, generate versioned statements, capture required signatures and external verification acknowledgement. | 0% [ ] | Integrate with marks/result workflow; post-signature changes must trigger re-verification. |
-| 8 | Post-examination document pack | Generate/upload attendance report, marks statement, duty certificate and examiner feedback/scrutiny report. | 0% [ ] | Institution-configurable templates, required documents and signature policy. |
-| 9 | Honorarium and TA/DA claims | Calculate configured rates, capture travel/allowances, attach evidence and submit claims. | 15% [~] | Basic claim/status foundation exists; rate engine, supporting documents and full workflow remain. |
+| 1 | Examiner directory and profile | Maintain identity, institution/department affiliation, qualifications, subject expertise, contact details, availability and status. | 50% [~] | API model/controller and Web management surface are present; verify full CRUD, validation, document handling and UAT. |
+| 2 | Nomination, empanelment and approval | Nominate, verify eligibility, declare conflicts, approve and maintain appointment history. | 20% [~] | Foundation/workflow work exists; maker-checker approval, eligibility and conflict controls remain to be verified/completed. |
+| 3 | Examination assignment and scheduling | Assign examiners to practical/project/viva/paper assessments; prevent conflicts and over-allocation; maintain schedule and history. | 45% [~] | Assignment foundation is implemented; complete lifecycle, conflict checks, scheduling rules and audit need regression. |
+| 4 | Invitation and acceptance | Send secure invitations; accept/decline; manage expiry, reminders and replacement. | 30% [~] | Invitation response and portal foundation work exists; verify account/profile synchronization, expiry, retry and full lifecycle. |
+| 5 | External examiner login and workspace | Provision/activate a dedicated role and show only the examiner's own assignments, deadlines, documents and tasks. | 25% [~] | Portal/profile foundation was prepared; complete assignment workspace, least-privilege access and staff-side preview/download remain. |
+| 6 | Examination attendance and joint verification | Record attendance/absentees and joint internal/external verification, with controlled corrections. | 10% [~] | Form/document workflow foundation only; end-to-end configurable attendance and joint verification are not verified. |
+| 7 | Marks statement and verification | Freeze submitted marks, generate versioned statements, capture required signatures and external verification acknowledgement. | 0% [ ] | Integrate with approved marks/result snapshots; post-signature changes must trigger re-verification. |
+| 8 | Post-examination document pack | Generate/upload attendance report, marks statement, duty certificate and examiner feedback/scrutiny report. | 20% [~] | Upload/form foundation exists; generated, versioned, institution-branded and approved document pack remains incomplete. |
+| 9 | Honorarium and TA/DA claims | Calculate configured rates, capture travel/allowances, attach evidence and submit claims. | 20% [~] | Basic claim/status foundation exists; rate engine, supporting documents and full approval workflow remain. |
 | 10 | Approval and Finance settlement | HoD/Exam Cell/authorised approver review; Accounts verification; duplicate-safe payable/payment posting and payment status. | 0% [ ] | Integrate with Finance; enforce maker-checker and no self-approval. |
 | 11 | Examiner reports and audit | Report workload, assignment status, pending documents, claims and payment; preserve immutable audit history. | 0% [ ] | Complete after workflow and Finance integration. |
+
+**Verification caveat:** these percentages are conservative delivery estimates from the latest reported work, not a fresh source audit or passing test report. Run API tests, Web lint/build/tests, tenant/permission tests and a sample-examiner UAT before raising statuses or declaring completion.
 
 ## 13. Web application — Training and placement
 
@@ -390,6 +414,26 @@ The current student portal has some observed surfaces. The broader student/paren
 | 12 | Multilingual UI | Support additional languages and locale formats. | 0% [D] | Deferred. |
 | 13 | OpenAPI documentation | Publish versioned API contract documentation. | 0% [?] | Not confirmed; API documentation is platform engineering, not a separate end-user product. |
 | 14 | AI-assisted analytics | Provide governed AI insights over approved data. | 0% [D] | Requires privacy, explainability and governance design. |
+| 15 | Online assignments and coursework | Publish assignments, deadlines, submission rules, extensions, plagiarism/originality integration and resubmission. | 0% [ ] | LMS capability; assignment records and submissions must be auditable. |
+| 16 | Quizzes and formative assessment | Question pools, timed quizzes, attempts, auto/manual grading and feedback. | 0% [ ] | Keep summative examination controls separate. |
+| 17 | Feedback and survey management | Student course/faculty feedback, institutional surveys, anonymity options, response analysis and action tracking. | 0% [ ] | Protect respondent identity where policy requires anonymity. |
+| 18 | Event management | Proposals, approvals, calendar, registrations, attendance, venues, budgets and post-event reports. | 0% [ ] | Reuse calendar, facilities, finance and communication services. |
+| 19 | Classroom and space management | Room inventory, capacity, equipment, availability, allocation and utilisation. | 0% [ ] | Integrate with timetable and facilities. |
+| 20 | Faculty profile and expertise | Qualifications, experience, designation, department, publications, skills and verified credentials. | 50% [~] | Faculty foundation exists; complete lifecycle and self-service require verification. |
+| 21 | Faculty schedule and availability | Teaching, examination, consultation, leave and availability calendar. | 50% [~] | Reconcile with timetable, workload and leave. |
+| 22 | Faculty workload planning | Teaching, research, administrative and examination workload with policy-based limits. | 70% [~] | Existing teaching workload foundation; broader workload categories remain. |
+| 23 | Online score card and grade card | Publish approved student score cards, subject results, grades and GPA statements. | 70% [~] | Dependent on examination approval and result publication. |
+| 24 | Student ID card lifecycle | Generate branded digital/printable ID cards with QR/barcode, validity and replacement controls. | 0% [?] | Verify existing implementation before estimating. |
+| 25 | Parent/guardian portal | Verified relationship, consent, student-linked attendance, fees, results and notices. | 0% [D] | Deferred until relationship verification and consent are implemented. |
+| 26 | Student mentoring and counselling | Mentor allocation, appointments, interventions, referrals and progression tracking. | 65% [~] | Mentoring foundation exists; confidential counselling needs separate controls. |
+| 27 | Grievance and redressal | Confidential intake, assignment, escalation, hearing, appeal and resolution. | 0% [ ] | Restrict case visibility and preserve statutory evidence. |
+| 28 | Alumni management | Alumni profiles, verification, events, mentoring, donations and outcomes. | 0% [D] | Optional institutional module. |
+| 29 | Research and grants | Proposals, ethics, projects, grants, utilisation, publications, patents and collaborations. | 0% [D] | Optional institutional module. |
+| 30 | Public website and CMS | Manage institutional pages, public notices, news, events and approved documents. | 0% [D] | Separate public publishing from authenticated ERP content. |
+| 31 | Internal messaging | Secure direct/group messages, attachments, read status, moderation and retention. | 0% [ ] | Must respect institutional roles and records policy. |
+| 32 | Parent/student service requests | Bonafide, transcripts, corrections, leave, certificates and other configurable requests. | 65% [~] | Existing student service-request foundation; expand request catalogue and workflows. |
+| 33 | Institutional accreditation and ranking | NAAC, NBA, NIRF, AISHE and other framework-specific data/evidence workflows. | 35% [~] | IQAC foundation exists; validate current official framework definitions. |
+| 34 | Comprehensive institutional reporting | Cross-module reports, dashboards, scheduled delivery, exports and drill-down. | 50% [~] | Shared report registry, metric definitions and row-level permissions remain. |
 
 ---
 
@@ -668,7 +712,7 @@ For every feature promoted to `[P]`, record:
 - screenshots or logs with sensitive information removed;
 - known limitations and product-owner/UAT sign-off.
 
-## 31. Source consolidation notes
+## 31. Product-wide module and feature coverage
 
 This checklist consolidates the supplied:
 - product-checklist versions and tabular-checklist;
@@ -968,6 +1012,26 @@ The following domains are added to avoid treating a higher-education ERP as comp
 | 5 | Learning analytics | Participation and completion indicators with transparent definitions and privacy controls. | 0% [ ] |
 | 6 | Interoperability | Evaluate standards such as LTI/OneRoster where appropriate; avoid proprietary lock-in. | 0% [ ] |
 
+### 35.11 Additional institutional domains — API, Web and Mobile
+
+| # | Name | Description | Status (%) | Remark |
+|---:|---|---|---:|---|
+| 1 | LMS and assignments API | Course spaces, content metadata, assignment lifecycle, submissions, grading and feedback contracts for Web/Mobile clients. | 0% [ ] | Planned. |
+| 2 | Feedback and surveys API | Survey templates, anonymity policy, response submission and aggregate reporting. | 0% [ ] | Planned. |
+| 3 | Event management API | Event proposals, approvals, registration, attendance, venue and budget integration. | 0% [ ] | Planned. |
+| 4 | HR and payroll API | Employee master, recruitment, leave, attendance, payroll, payslips and statutory reports. | 0% [D] | Deferred optional module. |
+| 5 | Library API | Catalogue, acquisition, circulation, reservations, fines and digital entitlements. | 0% [D] | Deferred optional module. |
+| 6 | Hostel API | Inventory, applications, allocation, resident services, mess and billing. | 0% [D] | Deferred optional module. |
+| 7 | Transport API | Fleet, routes, stops, allocation, billing, trip and safety services. | 0% [D] | Deferred optional module. |
+| 8 | Facilities and assets API | Room/facility inventory, asset lifecycle, maintenance and utilisation. | 0% [D] | Deferred optional module. |
+| 9 | Research and grants API | Project, ethics, grant, utilisation, publication and patent services. | 0% [D] | Deferred optional module. |
+| 10 | Alumni API | Verified alumni identity, engagement, events, donations and outcomes. | 0% [D] | Deferred optional module. |
+| 11 | Grievance and discipline API | Confidential cases, assignment, hearings, decisions, appeals and retention. | 0% [ ] | Planned; sensitive-case security is mandatory. |
+| 12 | Governance and committees API | Committee membership, meetings, agendas, minutes, resolutions and actions. | 0% [ ] | Planned. |
+| 13 | Parent/guardian services API | Verified relationships, consent, delegated access and student-scoped read access. | 0% [D] | Deferred until identity/consent design is approved. |
+| 14 | ID cards and credentials API | Card generation, QR verification, expiry, reissue and revocation. | [?] | Inspect current card capabilities before implementation claims. |
+| 15 | Internal messaging API | Conversation membership, message delivery, attachments, read state and moderation. | 0% [ ] | Planned. |
+
 ## 36. Cross-domain capabilities and product-wide requirements
 
 | # | Capability | Required scope | Status |
@@ -1075,31 +1139,33 @@ A database table, model, controller, route, sidebar item or test file alone is n
 5. **API quality gate:** run the current PHP test suite and authorization/tenant-isolation tests in a safe test database. Record exact counts. Confirm migrations are safe and production-compatible; do not infer production readiness from source presence.
 6. **Integration regression:** exercise at least one complete institution journey across API and Web for applicant → admission decision → account activation → student record → fee ledger, plus one examination-to-result journey.
 
-### 40.4 Recommended next delivery — External Examiner Management and External & Visiting Faculty
+### 40.4 Revised delivery priority — Storage foundation first, then External & Visiting Faculty
 
-**Recommendation: deliver these as two coordinated capabilities sharing one secure external-person portal foundation**, after the release blockers in 40.3 are addressed. External Examiner Management remains under Examination. External & Visiting Faculty is an Academic faculty-engagement capability for CHB, visiting, adjunct and industry-expert engagements. They share identity, invitation, document-template, notification, audit and Finance services, but retain separate business workflows and permissions. This is not a revival of the deferred Training & Placement module.
+**Product-owner priority:** complete the shared file-storage and document-lifecycle capability in Section 4A before starting External & Visiting Faculty Management. This closes an important dependency for applicant admissions, student records, institution branding, generated credentials and external-person workflows.
 
-Suggested delivery sequence:
-
-| Order | Deliverable | Scope / acceptance |
+| Order | Delivery item | Scope / exit criteria |
 |---:|---|---|
-| 1 | Examiner master and directory | External examiner profile, institution/department affiliation, expertise, qualifications, contact verification, availability, conflict-of-interest declarations and status. |
-| 2 | Nomination and approval | Nomination by authorised department/exam officers, eligibility checks, maker-checker approval, duplicate/conflict prevention and audit trail. |
-| 3 | Examination/paper assignment | Assign approved examiners to programme/subject/exam/paper, define roles and deadlines, prevent conflicts and over-allocation, and maintain assignment history. |
-| 4 | Examiner workspace | Secure, time-bound access to assigned work only; task acknowledgement, document access, submission/status tracking and controlled communication. |
-| 5 | Honorarium and TA/DA | Institution-configured rates, eligible claims, supporting documents, calculation preview and approval. Keep policy/rate configuration institution-specific. |
-| 6 | Finance posting and payment tracking | Approved claims flow to Finance as payable/payment records; reconcile payment status and prevent duplicate posting. |
-| 7 | Reports and operational controls | Examiner workload, pending assignments, deadlines, conflicts, honorarium liabilities and payment status with permission-scoped exports. |
+| 1 | Shared file-storage foundation | Audit existing upload/download code, migrations, models and disk configuration; define public-safe versus private document classes; establish institution-scoped metadata, path conventions, versioning, audit and retention. |
+| 2 | Institution branding and profile photos | Upload/replace/remove logo and profile photos; display institution branding consistently in the ERP and approved generated documents; validate image content and access. |
+| 3 | Applicant document persistence and staff review | Persist uploaded documents and metadata; applicant can view/replace after login; authorised University Admin and Examination Officer can preview/download; preserve verification and replacement history. |
+| 4 | Student document vault integration | Reuse the existing Student Document Vault and secure download authorization; avoid duplicate repositories. |
+| 5 | Generated academic documents | Store versioned marksheets, transcripts and certificates privately from approved records/templates; support verification, reissue and revocation history. |
+| 6 | Storage security, migration and UAT | Test tenant isolation, IDOR, unauthorized downloads, upload validation, storage failures, retention, backups and local/production filesystem configuration. Complete applicant → admission → student document journey. |
+| 7 | External & Visiting Faculty Management | Begin the Academic faculty-engagement module using the now-established shared document service; deliver requirement/approval, profile/KYC, appointment, engagement allocation, session/clock-hour records, attendance linkage, claims and Finance workflow in phases. |
 
-**Implementation order:** API domain models/migrations, policies/permissions, validation and workflow services first; then Web directory/nomination/assignment/workspace/claims screens; then notifications, reports and integration tests. Keep the module in the existing Laravel modular monolith. Do not introduce microservices for this scope.
+**Storage implementation rules:** keep public-disk content limited to institution logos and approved profile photos. Applicant documents, identity/qualification evidence, generated marksheets/certificates and examiner/faculty documents remain private and are served through authenticated, tenant- and record-scoped endpoints. Never store private academic records at publicly addressable paths merely to satisfy a single-folder convention.
 
-**Definition of done:** tenant and organisation-unit isolation; separation of nomination/approval/payment duties; no self-approval; conflict-of-interest checks; time-limited least-privilege examiner access; immutable assignment/claim audit; duplicate-safe Finance posting; email/notification retry visibility; API and Web tests; and end-to-end UAT with a sample examination.
+**External Examiner Management remains partially implemented** as described in Section 12. Its remaining examiner workspace, attendance/verification, marks statement, document pack, honorarium, Finance and reports work should be scheduled after the shared storage foundation or alongside later Visiting Faculty phases where common services can be reused; it must not be represented as complete.
 
-**Subsequent module order (subject to pilot priorities):** HR & Employee Lifecycle/Payroll → Library → Hostel → Transport → Research & Grants → Alumni → Grievance/Student Welfare → Governance/Committees → LMS. Training & Placement remains explicitly deferred unless the product owner changes scope.
+**External & Visiting Faculty scope:** CHB/clock-hour faculty, visiting faculty, adjunct professors, Professors of Practice and industry experts. Keep this separate from permanent employee records and from the deferred Training & Placement module. Reuse the external-person identity, secure portal, document service, notifications, audit and Finance primitives, but maintain distinct faculty engagement permissions and workflows.
+
+**Definition of done for the next development item:** the shared storage service is secure and regression-tested before faculty onboarding begins; faculty engagement is institution-scoped; sensitive credentials/bank/KYC data are restricted and masked; approvals are maker-checker; verified teaching hours reconcile with approved allocations and attendance; claims are duplicate-safe and posted through Finance; and API/Web tests plus institution UAT pass. Keep the Laravel modular monolith; do not introduce microservices for this scope.
+
+**Subsequent module order (subject to pilot priorities):** after storage and External & Visiting Faculty, resume the remaining External Examiner workflow and then HR & Employee Lifecycle/Payroll → Library → Hostel → Transport → Research & Grants → Alumni → Grievance/Student Welfare → Governance/Committees → LMS. Training & Placement remains explicitly deferred unless the product owner changes scope.
 
 # PART E — PROGRESSIVE WEB APP (PWA) DELIVERY REGISTER
 
-## 40. PWA product definition and scope
+## 41. PWA product definition and scope
 
 The PWA is an installable, mobile-capable delivery mode of the existing React + Vite + TypeScript `ednerve-web` application. It is not a separate frontend, a replacement for the React Native/Expo application, or an independent authorization layer. It shares Web routes, API contracts, domain behavior, design tokens and Laravel backend enforcement. PWA-specific capability must be tracked separately from responsive web and native mobile completion.
 
@@ -1132,7 +1198,7 @@ The PWA is an installable, mobile-capable delivery mode of the existing React + 
 | 23 | Automated and manual testing | Manifest, service-worker, cache, auth, tenancy, offline, update, browser and regression tests. | 0% [ ] | Add tests to existing Web test strategy; do not infer coverage from build success. |
 | 24 | Production verification | HTTPS, install, update, rollback, cache invalidation and user acceptance evidence on target devices. | 0% [ ] | Mark `[P]` only with production evidence and named environment/build. |
 
-## 41. PWA security, tenancy and data rules
+## 42. PWA security, tenancy and data rules
 
 1. Laravel remains authoritative for authentication, permissions, institution isolation, validation and all consequential state transitions.
 2. One tenant remains one university or college. Browser cache keys and offline records must never permit cross-institution disclosure.
@@ -1145,7 +1211,7 @@ The PWA is an installable, mobile-capable delivery mode of the existing React + 
 9. Shared-device logout, account changes, institution context changes, permission changes and session expiry must invalidate private client state.
 10. Browser-specific capabilities must degrade gracefully; do not claim native Expo parity.
 
-## 42. PWA test and release gates
+## 43. PWA test and release gates
 
 - [ ] Manifest validates and installability is verified on the supported browser/device matrix.
 - [ ] Service worker controls only the intended application scope and precaches only approved static assets.
@@ -1158,17 +1224,17 @@ The PWA is an installable, mobile-capable delivery mode of the existing React + 
 - [ ] Accessibility, performance, security and tenant-isolation tests pass.
 - [ ] Production deployment and institution UAT evidence are recorded separately from local verification.
 
-## 43. PWA roadmap and enhancement policy
+## 44. PWA roadmap and enhancement policy
 
 Deliver in dependency order: (1) repository and browser baseline audit; (2) manifest, icons and installability; (3) service worker and static app-shell caching; (4) responsive mobile shell; (5) safe connectivity and read-only offline support; (6) update/rollback and hardening; (7) optional camera, push and background capabilities; (8) individually approved offline workflows. Advanced capabilities must not delay the secure installable foundation.
 
 The PWA and Expo application may share API contracts, domain types and acceptance semantics, but platform-specific storage, navigation, push and device integration remain separate. Do not create duplicate PWA-specific implementations of domain rules. New paid providers, infrastructure or services require Product Owner approval.
 
-## 44. External & Visiting Faculty — CHB and academic engagement
+## 45. External & Visiting Faculty — CHB and academic engagement
 
 This capability manages visiting faculty, adjunct professors, Professors of Practice and industry experts engaged for clock-hour, course, module, workshop or other institution-approved academic assignments. It is distinct from External Examiner Management, although both use the shared external-person portal and common document services.
 
-### 44.1 Scope and online workflows
+### 45.1 Scope and online workflows
 
 | # | Capability | Product acceptance requirements | Status | Remarks |
 |---:|---|---|---:|---|
@@ -1187,7 +1253,7 @@ This capability manages visiting faculty, adjunct professors, Professors of Prac
 | 13 | Approval and Finance settlement | Route claim through HoD/Principal/Accounts as configured; post approved payable and record payment/TDS references. | 0% [ ] | Finance remains authoritative for accounting and payment. |
 | 14 | Accreditation and audit reports | Export engagement, credentials, teaching hours, attendance, feedback, claims and payment evidence for authorised NAAC/NBA/audit use. | 0% [ ] | Report source, period, approval and document version; do not imply accreditation compliance automatically. |
 
-### 44.2 Shared external-person portal and roles
+### 45.2 Shared external-person portal and roles
 
 - Use invitation-based account activation. Do not provide open public registration for these roles.
 - Define distinct least-privilege roles such as `external_examiner` and `visiting_faculty`. Adjunct Professor, Professor of Practice and Industry Expert should normally be engagement categories/profile classifications, not separate roles unless a real permission difference is required.
@@ -1196,13 +1262,13 @@ This capability manages visiting faculty, adjunct professors, Professors of Prac
 - Institution administrators create and revoke invitations/assignments; backend policies remain authoritative for every endpoint and file download.
 - Use MFA or appropriate step-up verification for sensitive actions, short-lived invitation links, account recovery, session revocation and complete access audit.
 
-### 44.3 Common forms and document-template service
+### 45.3 Common forms and document-template service
 
 Provide versioned institution-configurable templates for requirement notes, profiles, appointment/acceptance letters, session logs, attendance/absentee reports, marks statements, duty certificates, feedback/scrutiny reports, clock-hour statements and honorarium/TA-DA claims. Each template must support configurable fields, required attachments, validation, generated PDF, signatures/acknowledgements, approval routing, effective dates, institution branding and archival.
 
 The online form is the primary data-entry record. Generated PDF is a controlled snapshot of the submitted/approved version, not a separate source of truth. Any material change after signature/approval creates a new version and invalidates affected sign-offs. Support electronic acknowledgement and uploaded/scanned signatures according to each institution's approved policy; do not assume every scanned signature is a legally valid digital signature.
 
-### 44.4 Recommended sidebar placement
+### 45.4 Recommended sidebar placement
 
 Use the existing role- and permission-driven institution sidebar:
 
@@ -1214,7 +1280,7 @@ Use the existing role- and permission-driven institution sidebar:
 
 The supplied Web navigation snapshot already contains a separate collapsible **EXTERNAL EXAMINER MANAGEMENT** group inside **Examination**, with the **External Examiners** item. Retain this placement as a separate group, not nested under Examination Operations. Add a new collapsible **FACULTY ENGAGEMENT** group under **Academic**, with **External & Visiting Faculty** as its first item. Keep it separate from the permanent Faculty Workload/Faculty records and from Training & Placement. The external person's portal should be a role-specific workspace, not an institution-admin sidebar entry exposed to every user.
 
-### 44.5 Delivery plan and dependencies
+### 45.5 Delivery plan and dependencies
 
 | Phase | Shared foundation / External Examiner deliverables | External & Visiting Faculty deliverables | Exit criteria |
 |---:|---|---|---|
@@ -1226,7 +1292,7 @@ The supplied Web navigation snapshot already contains a separate collapsible **E
 | 5 — Claims and Finance | Examiner honorarium/TA-DA claim, approvals and Finance settlement. | Clock-hour statement, honorarium claim, approvals and Finance settlement. | Duplicate-safe Finance posting, maker-checker, payment/TDS references and audit reconciliation. |
 | 6 — Reports and rollout | Examiner workload, document completion, claims and payment reports; institution pilot/UAT. | CHB hours, faculty engagement, feedback and accreditation/audit evidence reports; institution pilot/UAT. | API/Web tests, role-based UAT, migration/rollback evidence and production sign-off. |
 
-### 44.6 Key business and security controls
+### 45.6 Key business and security controls
 
 1. Institution-specific templates, rates, approval chains and document checklists; do not hard-code JSPM/SPPU policy as universal.
 2. Rate masters must be effective-dated and retain the exact rate/basis applied to each claim.

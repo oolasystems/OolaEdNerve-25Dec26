@@ -319,6 +319,16 @@ class EnsureInstitutionUser
             return 'notifications.deliveries.view';
         }
 
+        if (str_starts_with($path, 'visiting-faculty')) {
+            if (preg_match('#^visiting-faculty/(appointments|subject-allocations|workload|attendance)/\d+/(approve|submit|verify)$#', $path)) {
+                return 'visiting_faculty.manage';
+            }
+            if (preg_match('#^visiting-faculty/claims/\d+/(submit|verify|approve)$#', $path)) {
+                return 'visiting_faculty.manage';
+            }
+            return $read ? 'visiting_faculty.view' : 'visiting_faculty.manage';
+        }
+
         return null;
     }
 }

@@ -17,13 +17,13 @@ class UserSeeder extends Seeder
             FILTER_VALIDATE_BOOLEAN
         );
 
-        if (! $seedDemoUsers) {
-            $this->command?->warn(
-                'Demo users were not seeded. Set SEED_DEMO_USERS=true to enable demo-user seeding.'
-            );
+        // if (! $seedDemoUsers) {
+        //     $this->command?->warn(
+        //         'Demo users were not seeded. Set SEED_DEMO_USERS=true to enable demo-user seeding.'
+        //     );
 
-            return;
-        }
+        //     return;
+        // }
 
         DB::transaction(function () {
 

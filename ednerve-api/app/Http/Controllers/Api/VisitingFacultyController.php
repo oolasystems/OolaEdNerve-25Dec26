@@ -3,164 +3,160 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
-use App\Models\ExternalPersonEmailChange;
-use App\Models\ExternalPersonProfile;
-use App\Models\User;
+use App\Models\VisitingFacultyCategory;
+use App\Models\VisitingFacultyAppointment;
+use App\Models\VisitingFacultyQualification;
+use App\Models\VisitingFacultyDocument;
+use App\Services\VisitingFacultyService;
 use App\Services\AuditService;
+use App\Services\NotificationService;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Mail;
-use Illuminate\Support\Str;
+use Illuminate\Validation\Rule;
 
 class VisitingFacultyController extends Controller
 {
+    public function __construct(
+        protected VisitingFacultyService $vfService,
+        protected AuditService $audit,
+        protected NotificationService $notification,
+    ) {}
+
     private function institution(Request $request): int { return (int) $request->user()->institution_id; }
 
     private function authorizeView(Request $request): void
     {
         abort_unless($request->user()->isInstitutionAdmin()
-            || $request->user()->hasPermission('external_people.view')
-            || $request->user()->hasPermission('external_people.manage')
+            || $request->user()->hasPermission('visiting_faculty.view')
+            || $request->user()->hasPermission('visiting_faculty.manage')
             || $request->user()->hasPermission('external_examiners.view'), 403);
     }
 
     private function authorizeManage(Request $request): void
     {
         abort_unless($request->user()->isInstitutionAdmin()
-            || $request->user()->hasPermission('external_people.manage')
+            || $request->user()->hasPermission('visiting_faculty.manage')
             || $request->user()->hasPermission('external_examiners.manage'), 403);
     }
 
     public function index(Request $request)
     {
-        $this->authorizeView($request);
-        $people = ExternalPersonProfile::where('institution_id', $this->institution($request))
-            ->where('person_type', 'visiting_faculty')
-            ->with('user:id,name,email,email_verified_at')
-            ->withCount('invitations')
-            ->orderBy('name')->get();
-
-        return response()->json(['visiting_faculty' => $people]);
+        return response()->json(['visiting_faculty' => $this->vfService->listCategories($request)]);
     }
 
     public function store(Request $request)
     {
-        $this->authorizeManage($request);
-        $iid = $this->institution($request);
-        $data = $request->validate([
-            'name' => 'required|string|max:180',
-            'email' => 'required|email|max:190',
-            'phone' => 'nullable|string|max:40',
-            'designation' => 'nullable|string|max:160',
-            'organisation' => 'nullable|string|max:180',
-            'department' => 'nullable|string|max:160',
-            'qualification' => 'nullable|string|max:255',
-            'expertise' => 'nullable|string|max:5000',
-            'city' => 'nullable|string|max:100',
-            'state' => 'nullable|string|max:100',
-            'country' => 'nullable|string|max:100',
-            'is_active' => 'sometimes|boolean',
-        ]);
-        $email = strtolower(trim($data['email']));
-        abort_if(User::where('email', $email)->exists(), 422, 'This email is already registered to an account.');
-        abort_if(ExternalPersonProfile::where('institution_id', $iid)->where('contact_email', $email)->exists(), 422, 'This email is already used by an external person in this institution.');
-
-        $person = ExternalPersonProfile::create([
-            ...collect($data)->except('email')->all(),
-            'institution_id' => $iid,
-            'person_type' => 'visiting_faculty',
-            'contact_email' => $email,
-            'is_active' => $data['is_active'] ?? true,
-        ]);
-
-        app(AuditService::class)->record($request, 'visiting_faculty.created', 'external_people', $person, null, ['name' => $person->name, 'email' => $email], 'Visiting Faculty profile created.', $iid);
-        return response()->json(['person' => $person->load('user'), 'message' => 'Visiting Faculty profile created.'], 201);
+        return response()->json(['person' => $this->vfService->createCategory($request)], 201);
     }
 
     public function update(Request $request, int $id)
     {
-        $this->authorizeManage($request);
-        $iid = $this->institution($request);
-        $person = ExternalPersonProfile::where('institution_id', $iid)
-            ->where('person_type', 'visiting_faculty')->with('user')->findOrFail($id);
-
-        $data = $request->validate([
-            'name' => 'sometimes|required|string|max:180',
-            'email' => 'sometimes|required|email|max:190',
-            'phone' => 'nullable|string|max:40',
-            'designation' => 'nullable|string|max:160',
-            'organisation' => 'nullable|string|max:180',
-            'department' => 'nullable|string|max:160',
-            'qualification' => 'nullable|string|max:255',
-            'expertise' => 'nullable|string|max:5000',
-            'city' => 'nullable|string|max:100',
-            'state' => 'nullable|string|max:100',
-            'country' => 'nullable|string|max:100',
-            'is_active' => 'sometimes|boolean',
-        ]);
-
-        $oldEmail = $person->user?->email ?? $person->contact_email;
-        $newEmail = isset($data['email']) ? strtolower(trim($data['email'])) : null;
-        $emailChange = null;
-        $superseded = collect();
-
-        DB::transaction(function () use ($person, $data, $iid, $request, $oldEmail, $newEmail, &$emailChange, &$superseded) {
-            $locked = ExternalPersonProfile::where('institution_id', $iid)->whereKey($person->id)->lockForUpdate()->firstOrFail();
-            $user = $locked->user_id ? User::whereKey($locked->user_id)->lockForUpdate()->first() : null;
-
-            if ($newEmail && strcasecmp($oldEmail, $newEmail) !== 0) {
-                abort_if(User::where('email', $newEmail)->when($user, fn ($q) => $q->where('id', '!=', $user->id))->exists(), 422, 'This email is already registered to another account.');
-                abort_if(ExternalPersonProfile::where('institution_id', $iid)->where('contact_email', $newEmail)->where('id', '!=', $locked->id)->exists(), 422, 'This email is already used by another external person in this institution.');
-
-                if ($user) {
-                    $superseded = ExternalPersonEmailChange::where('external_person_id', $locked->id)->whereNull('verified_at')->whereNull('superseded_at')->whereNull('expired_at')->get();
-                    foreach ($superseded as $change) $change->update(['superseded_at' => now()]);
-                    $user->forceFill(['email' => $newEmail, 'email_verified_at' => null])->save();
-                    $token = Str::random(64);
-                    $emailChange = ExternalPersonEmailChange::create([
-                        'institution_id' => $iid, 'external_person_id' => $locked->id, 'user_id' => $user->id,
-                        'old_email' => $oldEmail, 'new_email' => $newEmail, 'requested_by' => $request->user()->id,
-                        'token_hash' => hash('sha256', $token), 'expires_at' => now()->addMinutes(60),
-                    ]);
-                    $emailChange->setAttribute('plain_token', $token);
-                }
-                $locked->contact_email = $newEmail;
-            }
-
-            $locked->fill(collect($data)->except('email')->all())->save();
-        });
-
-        foreach ($superseded as $change) {
-            app(AuditService::class)->record($request, 'external_person.email_change.superseded', 'external_people', $change, ['email' => $change->old_email], ['email' => $change->new_email], 'Pending verification superseded.', $iid);
-        }
-
-        if ($emailChange) {
-            $url = rtrim(config('services.frontend_url') ?: config('app.url'), '/') . '/external/verify-email?token=' . urlencode($emailChange->getAttribute('plain_token'));
-            try {
-                Mail::raw("A change to your OolaEdNerve sign-in email was requested. Verify the new address within 60 minutes:\n\n{$url}\n\nIf you did not expect this change, contact your institution administrator.", fn ($message) => $message->to($newEmail)->subject('Verify your new OolaEdNerve email address'));
-            } catch (\Throwable $e) {
-                report($e);
-                app(AuditService::class)->record($request, 'external_person.email_change.delivery_failed', 'external_people', $person, ['email' => $oldEmail], ['email' => $newEmail], 'Verification email delivery failed.', $iid);
-                return response()->json(['message' => 'The new email is set but verification delivery failed. Contact the administrator before using it to sign in.'], 503);
-            }
-            app(AuditService::class)->record($request, 'external_person.email_change.requested', 'external_people', $person, ['email' => $oldEmail], ['email' => $newEmail, 'verification_expires_at' => $emailChange->expires_at?->toISOString()], 'New sign-in email set; verification sent.', $iid);
-        }
-
-        app(AuditService::class)->record($request, 'visiting_faculty.updated', 'external_people', $person, null, ['changed_fields' => array_keys($data)], 'Visiting Faculty profile updated.', $iid);
-        return response()->json([
-            'person' => $person->fresh()->load('user'),
-            'email_verification_pending' => (bool) $emailChange,
-            'message' => $emailChange ? 'Profile updated. Verification link sent to the new email address.' : 'Visiting Faculty profile updated.',
-        ]);
+        return response()->json(['person' => $this->vfService->updateCategory($request, $id)]);
     }
 
     public function deactivate(Request $request, int $id)
     {
-        $this->authorizeManage($request);
-        $person = ExternalPersonProfile::where('institution_id', $this->institution($request))
-            ->where('person_type', 'visiting_faculty')->findOrFail($id);
-        $person->update(['is_active' => false]);
-        app(AuditService::class)->record($request, 'visiting_faculty.deactivated', 'external_people', $person, ['is_active' => true], ['is_active' => false], 'Visiting Faculty profile deactivated.', $this->institution($request));
-        return response()->json(['message' => 'Visiting Faculty profile deactivated.', 'person' => $person->fresh()]);
+        $this->vfService->deleteCategory($request, $id);
+        return response()->json(['message' => 'Visiting faculty category deleted.']);
+    }
+
+    public function categories(Request $request)
+    {
+        return response()->json(['categories' => $this->vfService->listCategories($request)]);
+    }
+
+    public function storeCategory(Request $request)
+    {
+        return response()->json(['category' => $this->vfService->createCategory($request)], 201);
+    }
+
+    public function updateCategory(Request $request, int $id)
+    {
+        return response()->json(['category' => $this->vfService->updateCategory($request, $id)]);
+    }
+
+    public function deleteCategory(Request $request, int $id)
+    {
+        $this->vfService->deleteCategory($request, $id);
+        return response()->json(['message' => 'Category deleted.']);
+    }
+
+    public function appointments(Request $request)
+    {
+        return response()->json(['appointments' => $this->vfService->listAppointments($request)]);
+    }
+
+    public function storeAppointment(Request $request)
+    {
+        return response()->json(['appointment' => $this->vfService->createAppointment($request)], 201);
+    }
+
+    public function updateAppointment(Request $request, int $id)
+    {
+        $iid = (int) $request->user()->institution_id;
+        $appointment = \App\Models\VisitingFacultyAppointment::where('institution_id', $iid)->findOrFail($id);
+        $data = $request->validate([
+            'status' => 'sometimes|string|max:40',
+            'department' => 'sometimes|string|max:100',
+            'designation' => 'sometimes|string|max:100',
+            'approved_hours_per_week' => 'sometimes|integer|min:0|max:60',
+            'monthly_honorarium' => 'sometimes|numeric|min:0',
+            'end_date' => 'sometimes|nullable|date',
+            'contract_validity_to' => 'sometimes|nullable|date',
+            'notes' => 'sometimes|nullable|string',
+        ]);
+        $appointment->update($data);
+        app(AuditService::class)->record($request, 'visiting_faculty.appointment.updated', 'visiting_faculty_appointments', $appointment, null, ['status' => $appointment->status], 'Visiting faculty appointment updated.', $iid);
+        return response()->json(['appointment' => $appointment->fresh()]);
+    }
+
+    public function approveAppointment(Request $request, int $id)
+    {
+        return response()->json(['appointment' => $this->vfService->approveAppointment($request, $id)]);
+    }
+
+    public function deactivateAppointment(Request $request, int $id)
+    {
+        return response()->json(['appointment' => $this->vfService->deactivateAppointment($request, $id)]);
+    }
+
+    public function qualifications(Request $request, int $personId)
+    {
+        return response()->json(['qualifications' => $this->vfService->listQualifications($request, $personId)]);
+    }
+
+    public function storeQualification(Request $request, int $personId)
+    {
+        return response()->json(['qualification' => $this->vfService->addQualification($request, $personId)], 201);
+    }
+
+    public function updateQualification(Request $request, int $personId, int $qualificationId)
+    {
+        return response()->json(['qualification' => $this->vfService->updateQualification($request, $personId, $qualificationId)]);
+    }
+
+    public function deleteQualification(Request $request, int $personId, int $qualificationId)
+    {
+        $this->vfService->removeQualification($request, $personId, $qualificationId);
+        return response()->json(['message' => 'Qualification removed.']);
+    }
+
+    public function documents(Request $request, int $personId)
+    {
+        return response()->json(['documents' => $this->vfService->listDocuments($request, $personId)]);
+    }
+
+    public function uploadDocument(Request $request)
+    {
+        return response()->json(['document' => $this->vfService->uploadDocument($request)], 201);
+    }
+
+    public function verifyDocument(Request $request, int $id)
+    {
+        return response()->json(['document' => $this->vfService->verifyDocument($request, $id)]);
+    }
+
+    public function downloadDocument(Request $request, int $id)
+    {
+        return $this->vfService->downloadDocument($request, $id);
     }
 }

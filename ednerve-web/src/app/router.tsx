@@ -86,7 +86,7 @@ const StudentServicePage = lazy(
   () => import("../modules/students/pages/StudentServicePage")
 );
 const ExternalExaminerManagementPage = lazy(() => import("../modules/examinations/pages/ExternalExaminerManagementPage"));
-const VisitingFacultyPage = lazy(() => import("../modules/examinations/pages/VisitingFacultyPage"));
+const VisitingFacultyPage = lazy(() => import("../modules/academic/pages/VisitingFacultyPage"));
 const ExternalExaminerFormsPage = lazy(() => import("../modules/examinations/pages/ExternalExaminerFormsPage"));
 const ExternalExaminerOperationsPage = lazy(() => import("../modules/examinations/pages/ExternalExaminerOperationsPage"));
 const ExternalExaminerWorkspacePage = lazy(() => import("../modules/examinations/pages/ExternalExaminerWorkspacePage"));
@@ -528,8 +528,12 @@ export const router = createBrowserRouter([
             element: suspense(<ExternalExaminerManagementPage />),
           },
           {
-            path: "examinations/visiting-faculty",
+            path: "academic/visiting-faculty",
             element: suspense(<VisitingFacultyPage />),
+          },
+          {
+            path: "examinations/visiting-faculty",
+            element: <Navigate to="/institution/academic/visiting-faculty" replace />,
           },
           {
             path: "examinations/external-examiner-forms",

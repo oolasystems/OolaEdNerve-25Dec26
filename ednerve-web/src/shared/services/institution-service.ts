@@ -260,4 +260,38 @@ export const institutionService = {
     );
     return response.data;
   },
+
+  // ---------- Institution branding (logo) ----------
+  async uploadLogo(file: File): Promise<{
+    message: string;
+    logo_path: string | null;
+    logo_url: string | null;
+    file_id: number;
+    institution: unknown;
+  }> {
+    const form = new FormData();
+    form.append("logo", file);
+
+    const response = await apiClient.post(
+      "/institution/logo",
+      form,
+      {
+        headers: {
+          "Content-Type": "multipart/form-data",
+        },
+      }
+    );
+    return response.data;
+  },
+
+  async removeLogo(): Promise<{
+    message: string;
+    logo_path: null;
+    logo_url: null;
+    institution: unknown;
+  }> {
+    const response = await apiClient.delete("/institution/logo");
+    return response.data;
+  },
 };
+

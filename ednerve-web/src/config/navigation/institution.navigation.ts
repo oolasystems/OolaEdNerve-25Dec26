@@ -282,57 +282,67 @@ export const institutionNavigation: NavigationAreaConfig[] = [
           },
         ],
       },
-      {
-        id: "academic-operations",
-        collapsible: true,
-        title: "ACADEMIC OPERATIONS",
-        items: [
           {
-            id: "academic-sections",
-            label: "Sections & Batches",
-            icon: LayoutGrid,
-            route: "/institution/academic/sections",
-            description:
-              
-              "Organise students into academic batches, sections, and groups for institutional teaching and administration.",
-            accountTypes: ["institution"],
-            permissions: ["academic.sessions.view"],
+            id: "academic-operations",
+            collapsible: true,
+            title: "ACADEMIC OPERATIONS",
+            items: [
+              {
+                id: "academic-sections",
+                label: "Sections & Batches",
+                icon: LayoutGrid,
+                route: "/institution/academic/sections",
+                description:
+                  
+                  "Organise students into academic batches, sections, and groups for institutional teaching and administration.",
+                accountTypes: ["institution"],
+                permissions: ["academic.sessions.view"],
+              },
+              {
+                id: "academic-subject-registrations",
+                label: "Subject Registration",
+                icon: ClipboardList,
+                route: "/institution/academic/subject-registrations",
+                description:
+                  
+                  "Manage individual student subject registrations, including compulsory selections, electives, additions, drops, and adjustments.",
+                accountTypes: ["institution"],
+                permissions: ["academic.programmes.view"],
+              },
+              {
+                id: "academic-faculty-workload",
+                label: "Teaching & Workload",
+                icon: Briefcase,
+                route: "/institution/academic/faculty-workload",
+                description:
+                  
+                  "Assign faculty members to subjects, manage teaching responsibilities, and monitor academic workload allocations.",
+                accountTypes: ["institution"],
+                permissions: ["academic.programmes.view"],
+              },
+              {
+                id: "academic-lesson-plans",
+                label: "Lesson Plans",
+                icon: BookMarked,
+                route: "/institution/academic/lesson-plans",
+                description:
+                  
+                  "Prepare teaching plans, define syllabus coverage, and track planned versus completed classroom learning activities.",
+                accountTypes: ["institution"],
+                permissions: ["academic.programmes.view"],
+              },
+              {
+                id: "visiting-faculty",
+                label: "Visiting Faculty",
+                icon: Users,
+                route: "/institution/academic/visiting-faculty",
+                description:
+                  "Manage visiting faculty profiles, categories, appointments, qualifications, documents, workload, attendance, claims, and remuneration.",
+                accountTypes: ["institution"],
+                permissions: ["visiting_faculty.view"],
+              },
+            ],
           },
-          {
-            id: "academic-subject-registrations",
-            label: "Subject Registration",
-            icon: ClipboardList,
-            route: "/institution/academic/subject-registrations",
-            description:
-              
-              "Manage individual student subject registrations, including compulsory selections, electives, additions, drops, and adjustments.",
-            accountTypes: ["institution"],
-            permissions: ["academic.programmes.view"],
-          },
-          {
-            id: "academic-faculty-workload",
-            label: "Teaching & Workload",
-            icon: Briefcase,
-            route: "/institution/academic/faculty-workload",
-            description:
-              
-              "Assign faculty members to subjects, manage teaching responsibilities, and monitor academic workload allocations.",
-            accountTypes: ["institution"],
-            permissions: ["academic.programmes.view"],
-          },
-          {
-            id: "academic-lesson-plans",
-            label: "Lesson Plans",
-            icon: BookMarked,
-            route: "/institution/academic/lesson-plans",
-            description:
-              
-              "Prepare teaching plans, define syllabus coverage, and track planned versus completed classroom learning activities.",
-            accountTypes: ["institution"],
-            permissions: ["academic.programmes.view"],
-          },
-        ],
-      },
     ],
   },
 
@@ -739,50 +749,41 @@ export const institutionNavigation: NavigationAreaConfig[] = [
           },
         ],
       },
-      {
-        id: "external-examiner-management",
-        collapsible: true,
-        title: "EXTERNAL EXAMINER MANAGEMENT",
-        items: [
           {
             id: "external-examiner-management",
-            label: "External Examiners",
-            icon: Users,
-            route: "/institution/examinations/external-examiners",
-            description:
-              "Maintain examiner contacts, manage practical/project/viva assignments, invitations, scheduling and honorarium claims.",
-            accountTypes: ["institution"],
-            permissions: ["external_examiners.view"],
+            collapsible: true,
+            title: "EXTERNAL EXAMINER MANAGEMENT",
+            items: [
+              {
+                id: "external-examiner-management",
+                label: "External Examiners",
+                icon: Users,
+                route: "/institution/examinations/external-examiners",
+                description:
+                  "Maintain examiner contacts, manage practical/project/viva assignments, invitations, scheduling and honorarium claims.",
+                accountTypes: ["institution"],
+                permissions: ["external_examiners.view"],
+              },
+              {
+                id: "external-examiner-forms",
+                label: "Forms & Documents",
+                icon: FileText,
+                route: "/institution/examinations/external-examiner-forms",
+                description: "Online examination forms, submitted records and verification queue.",
+                accountTypes: ["institution"],
+                permissions: ["external_examiners.view"],
+              },
+              {
+                id: "external-examiner-operations",
+                label: "Reports & Configuration",
+                icon: ChartBar,
+                route: "/institution/examinations/external-examiner-operations",
+                description: "Operational reports, verified records, sign-offs and institution-specific remuneration rates.",
+                accountTypes: ["institution"],
+                permissions: ["external_examiners.view"],
+              },
+            ],
           },
-          {
-            id: "visiting-faculty-management",
-            label: "Visiting Faculty",
-            icon: Users,
-            route: "/institution/examinations/visiting-faculty",
-            description: "Maintain visiting faculty profiles, portal access and verified contact details.",
-            accountTypes: ["institution"],
-            permissions: ["external_examiners.view"],
-          },
-          {
-            id: "external-examiner-forms",
-            label: "Forms & Documents",
-            icon: FileText,
-            route: "/institution/examinations/external-examiner-forms",
-            description: "Online examination forms, submitted records and verification queue.",
-            accountTypes: ["institution"],
-            permissions: ["external_examiners.view"],
-          },
-          {
-            id: "external-examiner-operations",
-            label: "Reports & Configuration",
-            icon: ChartBar,
-            route: "/institution/examinations/external-examiner-operations",
-            description: "Operational reports, verified records, sign-offs and institution-specific remuneration rates.",
-            accountTypes: ["institution"],
-            permissions: ["external_examiners.view"],
-          },
-        ],
-      },
       {
         id: "evaluation-results",
         collapsible: true,

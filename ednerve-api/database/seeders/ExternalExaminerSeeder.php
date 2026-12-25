@@ -142,10 +142,5 @@ class ExternalExaminerSeeder extends Seeder
                 ]
             );
         });
-
-        $this->command?->info('External examiner account: '.self::EMAIL);
-        $this->command?->info('Password: same as configured seeding.default_password (shared with UserSeeder).');
-        $this->command?->info('Institution: '.$institution->name.' ('.$institution->code.')');
-        $this->command?->info('Assignment: B.Tech Practical Examination');
     }
 }

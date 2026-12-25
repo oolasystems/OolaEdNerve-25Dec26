@@ -34,3 +34,7 @@ export type { CheckboxProps, RadioProps, SwitchProps } from "./ChoiceControls";
 export { SegmentedControl } from "./SegmentedControl";
 export type { SegmentedControlProps, SegmentedOption } from "./SegmentedControl";
 export { ControlGallery } from "./ControlGallery";
+
+// File upload
+export { FileUpload } from "./FileUpload";
+export type { FileUploadProps } from "./FileUpload";

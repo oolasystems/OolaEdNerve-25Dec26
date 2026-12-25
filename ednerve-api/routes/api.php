@@ -29,6 +29,12 @@ use App\Http\Controllers\Api\ExternalExaminerController;
 use App\Http\Controllers\Api\VisitingFacultyController;
 use App\Http\Controllers\Api\ExternalPersonPortalController;
 use App\Http\Controllers\Api\ExternalExaminerWorkflowController;
+use App\Http\Controllers\Api\FileController;
+use App\Http\Controllers\Api\VisitingFacultyClaimController;
+use App\Http\Controllers\Api\VisitingFacultyRateSettingController;
+use App\Http\Controllers\Api\VisitingFacultySubjectAllocationController;
+use App\Http\Controllers\Api\VisitingFacultyWorkloadController;
+use App\Http\Controllers\Api\VisitingFacultyAttendanceController;
 use App\Http\Controllers\Api\ExamDutySwapController;
 use App\Http\Controllers\Api\ExaminationController;
 use App\Http\Controllers\Api\ExamInfrastructureController;
@@ -193,11 +199,20 @@ Route::post('/auth/password/setup', [AuthController::class, 'setupPassword'])
 
 // Personal account endpoints are available to all authenticated User accounts,
  // including external examiners and visiting faculty.
-Route::middleware('auth:sanctum')->group(function () {
-    Route::patch('/auth/password', [UserAccountController::class, 'changePassword']);
-    Route::post('/auth/profile-photo', [UserAccountController::class, 'uploadProfilePhoto']);
-    Route::delete('/auth/profile-photo', [UserAccountController::class, 'removeProfilePhoto']);
-});
+ Route::middleware('auth:sanctum')->group(function () {
+     Route::patch('/auth/password', [UserAccountController::class, 'changePassword']);
+     Route::post('/auth/profile-photo', [UserAccountController::class, 'uploadProfilePhoto']);
+     Route::delete('/auth/profile-photo', [UserAccountController::class, 'removeProfilePhoto']);
+
+     // Shared file storage (authenticated, tenant-scoped in controller).
+     Route::get('/files', [FileController::class, 'index'])->name('files.index');
+     Route::post('/files/upload', [FileController::class, 'upload'])->name('files.upload');
+     Route::get('/files/{id}', [FileController::class, 'show'])->whereNumber('id')->name('files.show');
+     Route::get('/files/{id}/preview', [FileController::class, 'preview'])->whereNumber('id')->name('files.preview');
+     Route::get('/files/{id}/download', [FileController::class, 'download'])->whereNumber('id')->name('files.download');
+     Route::put('/files/{id}', [FileController::class, 'replace'])->whereNumber('id')->name('files.replace');
+     Route::delete('/files/{id}', [FileController::class, 'destroy'])->whereNumber('id')->name('files.destroy');
+ });
 
 Route::middleware(['auth:sanctum', 'institution.account'])->group(function () {
 
@@ -332,6 +347,8 @@ Route::middleware(['auth:sanctum', 'institution.account'])->group(function () {
         // Current institution
         Route::get('/institution', [InstitutionController::class, 'show']);
         Route::patch('/institution', [InstitutionController::class, 'updateProfile']);
+        Route::post('/institution/logo', [InstitutionController::class, 'uploadLogo']);
+        Route::delete('/institution/logo', [InstitutionController::class, 'removeLogo']);
 
         // Universal role catalogue
         Route::get('/roles', [RoleController::class, 'index']);
@@ -635,6 +652,64 @@ Route::middleware(['auth:sanctum', 'institution.account'])->group(function () {
         Route::post('/visiting-faculty', [VisitingFacultyController::class, 'store']);
         Route::patch('/visiting-faculty/{id}', [VisitingFacultyController::class, 'update'])->whereNumber('id');
         Route::delete('/visiting-faculty/{id}', [VisitingFacultyController::class, 'deactivate'])->whereNumber('id');
+
+        // Visiting Faculty Categories
+        Route::get('/visiting-faculty/categories', [VisitingFacultyController::class, 'categories']);
+        Route::post('/visiting-faculty/categories', [VisitingFacultyController::class, 'storeCategory']);
+        Route::patch('/visiting-faculty/categories/{id}', [VisitingFacultyController::class, 'updateCategory'])->whereNumber('id');
+        Route::delete('/visiting-faculty/categories/{id}', [VisitingFacultyController::class, 'deleteCategory'])->whereNumber('id');
+
+        // Visiting Faculty Appointments
+        Route::get('/visiting-faculty/appointments', [VisitingFacultyController::class, 'appointments']);
+        Route::post('/visiting-faculty/appointments', [VisitingFacultyController::class, 'storeAppointment']);
+        Route::patch('/visiting-faculty/appointments/{id}', [VisitingFacultyController::class, 'updateAppointment'])->whereNumber('id');
+        Route::post('/visiting-faculty/appointments/{id}/approve', [VisitingFacultyController::class, 'approveAppointment'])->whereNumber('id');
+        Route::delete('/visiting-faculty/appointments/{id}', [VisitingFacultyController::class, 'deactivateAppointment'])->whereNumber('id');
+
+        // Visiting Faculty Qualifications
+        Route::get('/visiting-faculty/{personId}/qualifications', [VisitingFacultyController::class, 'qualifications'])->whereNumber('personId');
+        Route::post('/visiting-faculty/{personId}/qualifications', [VisitingFacultyController::class, 'storeQualification'])->whereNumber('personId');
+        Route::patch('/visiting-faculty/{personId}/qualifications/{qualificationId}', [VisitingFacultyController::class, 'updateQualification'])->whereNumber('personId')->whereNumber('qualificationId');
+        Route::delete('/visiting-faculty/{personId}/qualifications/{qualificationId}', [VisitingFacultyController::class, 'deleteQualification'])->whereNumber('personId')->whereNumber('qualificationId');
+
+        // Visiting Faculty Documents
+        Route::get('/visiting-faculty/{personId}/documents', [VisitingFacultyController::class, 'documents'])->whereNumber('personId');
+        Route::post('/visiting-faculty/documents', [VisitingFacultyController::class, 'uploadDocument']);
+        Route::patch('/visiting-faculty/documents/{id}/verify', [VisitingFacultyController::class, 'verifyDocument'])->whereNumber('id');
+        Route::get('/visiting-faculty/documents/{id}/download', [VisitingFacultyController::class, 'downloadDocument'])->whereNumber('id');
+
+        // Visiting Faculty Subject Allocations
+        Route::get('/visiting-faculty/appointments/{appointmentId}/subject-allocations', [VisitingFacultySubjectAllocationController::class, 'list'])->whereNumber('appointmentId');
+        Route::post('/visiting-faculty/appointments/{appointmentId}/subject-allocations', [VisitingFacultySubjectAllocationController::class, 'store'])->whereNumber('appointmentId');
+        Route::patch('/visiting-faculty/appointments/{appointmentId}/subject-allocations/{allocationId}', [VisitingFacultySubjectAllocationController::class, 'update'])->whereNumber('appointmentId')->whereNumber('allocationId');
+        Route::delete('/visiting-faculty/appointments/{appointmentId}/subject-allocations/{allocationId}', [VisitingFacultySubjectAllocationController::class, 'destroy'])->whereNumber('appointmentId')->whereNumber('allocationId');
+
+        // Visiting Faculty Workload
+        Route::get('/visiting-faculty/appointments/{appointmentId}/workload', [VisitingFacultyWorkloadController::class, 'list'])->whereNumber('appointmentId');
+        Route::post('/visiting-faculty/appointments/{appointmentId}/workload', [VisitingFacultyWorkloadController::class, 'store'])->whereNumber('appointmentId');
+        Route::patch('/visiting-faculty/appointments/{appointmentId}/workload/{workloadId}', [VisitingFacultyWorkloadController::class, 'update'])->whereNumber('appointmentId')->whereNumber('workloadId');
+        Route::delete('/visiting-faculty/appointments/{appointmentId}/workload/{workloadId}', [VisitingFacultyWorkloadController::class, 'destroy'])->whereNumber('appointmentId')->whereNumber('workloadId');
+
+        // Visiting Faculty Attendance
+        Route::get('/visiting-faculty/appointments/{appointmentId}/attendance', [VisitingFacultyAttendanceController::class, 'list'])->whereNumber('appointmentId');
+        Route::post('/visiting-faculty/appointments/{appointmentId}/attendance', [VisitingFacultyAttendanceController::class, 'store'])->whereNumber('appointmentId');
+        Route::patch('/visiting-faculty/appointments/{appointmentId}/attendance/{attendanceId}', [VisitingFacultyAttendanceController::class, 'update'])->whereNumber('appointmentId')->whereNumber('attendanceId');
+        Route::delete('/visiting-faculty/appointments/{appointmentId}/attendance/{attendanceId}', [VisitingFacultyAttendanceController::class, 'destroy'])->whereNumber('appointmentId')->whereNumber('attendanceId');
+
+        // Visiting Faculty Claims
+        Route::get('/visiting-faculty/claims', [VisitingFacultyClaimController::class, 'index']);
+        Route::post('/visiting-faculty/claims', [VisitingFacultyClaimController::class, 'store']);
+        Route::get('/visiting-faculty/claims/{id}', [VisitingFacultyClaimController::class, 'show'])->whereNumber('id');
+        Route::post('/visiting-faculty/claims/{id}/submit', [VisitingFacultyClaimController::class, 'submit'])->whereNumber('id');
+        Route::post('/visiting-faculty/claims/{id}/verify', [VisitingFacultyClaimController::class, 'verify'])->whereNumber('id');
+        Route::post('/visiting-faculty/claims/{id}/approve', [VisitingFacultyClaimController::class, 'approve'])->whereNumber('id');
+        Route::post('/visiting-faculty/claims/{id}/lines', [VisitingFacultyClaimController::class, 'storeLine'])->whereNumber('id');
+
+        // Visiting Faculty Rate Settings
+        Route::get('/visiting-faculty/rate-settings', [VisitingFacultyRateSettingController::class, 'index']);
+        Route::post('/visiting-faculty/rate-settings', [VisitingFacultyRateSettingController::class, 'store']);
+        Route::patch('/visiting-faculty/rate-settings/{id}', [VisitingFacultyRateSettingController::class, 'update'])->whereNumber('id');
+        Route::delete('/visiting-faculty/rate-settings/{id}', [VisitingFacultyRateSettingController::class, 'destroy'])->whereNumber('id');
         Route::get('/external-examiners', [ExternalExaminerController::class, 'index']);
         Route::post('/external-examiners', [ExternalExaminerController::class, 'storeExaminer']);
         Route::patch('/external-examiners/{id}', [ExternalExaminerController::class, 'updateExaminer'])->whereNumber('id');

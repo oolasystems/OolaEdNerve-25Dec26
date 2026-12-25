@@ -74,6 +74,7 @@ export const ROUTE_PATHS = {
         `/institution/academic/programmes/${programmeId}/subjects`,
       programmeCourseStructure: (programmeId: number | string) =>
         `/institution/academic/programmes/${programmeId}/course-structure`,
+      visitingFaculty: "/institution/academic/visiting-faculty",
     },
     notifications: {
       root: "/institution/notifications",
